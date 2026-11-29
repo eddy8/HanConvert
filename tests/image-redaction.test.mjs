@@ -128,3 +128,9 @@ test("zoomed images can be panned without fighting the box and brush tools", asy
     assert.match(html, /"panHint":"[^"]*H[^"]*"/u, prefix || "zh-CN");
   }
 });
+
+test("mobile browser-toolbar resizing does not change the image fit scale", async () => {
+  const source = await readFile(path.join(projectRoot, "image-redaction.js"), "utf8");
+  assert.match(source, /window\.matchMedia\("\(max-width: 720px\)"\)\.matches\s*\?\s*Infinity/u);
+  assert.match(source, /let the frame scroll vertically for tall images/u);
+});
