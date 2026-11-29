@@ -432,7 +432,13 @@
   function updateCanvasSize() {
     if (!elements.canvas.width) return;
     const availableWidth = Math.max(280, elements.canvasFrame.clientWidth - 28);
-    const availableHeight = Math.max(260, Math.min(window.innerHeight - 250, 760));
+    // Mobile browser chrome expands and collapses while the page scrolls. If the
+    // fit scale also depends on innerHeight, that resize makes the image appear
+    // to zoom even though the user only scrolled the page. On mobile, fit to the
+    // stable canvas width and let the frame scroll vertically for tall images.
+    const availableHeight = window.matchMedia("(max-width: 720px)").matches
+      ? Infinity
+      : Math.max(260, Math.min(window.innerHeight - 250, 760));
     state.fitScale = Math.min(1, availableWidth / elements.canvas.width, availableHeight / elements.canvas.height);
     elements.canvas.style.width = `${Math.round(elements.canvas.width * state.fitScale * state.zoom)}px`;
     elements.canvas.style.height = `${Math.round(elements.canvas.height * state.fitScale * state.zoom)}px`;
