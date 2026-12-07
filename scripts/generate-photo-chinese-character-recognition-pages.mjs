@@ -1,3 +1,4 @@
+import { toolFollowUps } from "./tool-workflow-examples.mjs";
 import { preserveToolLinks } from "./static-tool-links.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -416,7 +417,7 @@ function renderPage(locale) {
       </section>
 
       <section class="seo-band standalone-info" aria-labelledby="photoFeatureTitle">
-        <div class="section-heading"><p class="section-kicker">${page.featureKicker}</p><h2 id="photoFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div>
+        <div class="section-heading"><p class="section-kicker">${page.featureKicker}</p><h2 id="photoFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p><p class="seo-intro">${toolFollowUps[slug][locale][0]}</p></div>
         <div class="seo-grid">${page.cards.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join("")}</div>
         <section class="pinyin-howto" aria-labelledby="photoHowTitle"><h2 id="photoHowTitle">${page.howTitle}</h2><ol>${page.steps.map((step) => `<li>${step}</li>`).join("")}</ol></section>
         <section class="pinyin-faq" aria-labelledby="photoFaqTitle"><h2 id="photoFaqTitle">${page.faqTitle}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</section>

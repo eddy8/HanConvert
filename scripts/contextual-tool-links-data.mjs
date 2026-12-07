@@ -1,9 +1,18 @@
+import { toolFollowUps } from "./tool-workflow-examples.mjs";
+
 // In-copy links from one tool page to another, written by scripts/sync-site-tool-directory.mjs.
 // Each rule is [page ("" for a home page), sentence fragment, words to link, target slug in the same locale]. The fragment
 // must appear in the page's <main> copy; its first occurrence is linked, once per page.
 // Only link a fragment that actually sends the reader to another tool ("search it in X", "paste it
 // into X"), not every occurrence of a common word such as 笔顺 or Pinyin.
+const localePrefixes = { "zh-CN": "", "zh-TW": "zh-tw/", en: "en/", ja: "ja/", ko: "ko/" };
+
 export const contextualToolLinks = [
+  ...Object.entries(toolFollowUps).flatMap(([slug, translations]) =>
+    Object.entries(translations).map(([locale, [text, anchor, target]]) =>
+      [`${localePrefixes[locale]}${slug}`, text, anchor, target]
+    )
+  ),
   // Simplified Chinese
   // Home FAQ answer comparing JianFan.app, Fanhuaji and OpenCC points to the full comparison article (zh-CN only).
   ["", "逐项比较见简繁转换工具对比", "简繁转换工具对比", "blog/simplified-traditional-converter-comparison"],

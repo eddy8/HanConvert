@@ -1,3 +1,4 @@
+import { workflowExamples } from "./tool-workflow-examples.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -600,7 +601,7 @@ ${page.meaning ? `                  <div><dt>${page.meaning}</dt><dd id="handwri
       </section>
 
       <section class="seo-band standalone-info" aria-labelledby="handwritingFeatureTitle">
-        <div class="section-heading"><p class="section-kicker">${page.seoKicker}</p><h2 id="handwritingFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div>
+        <div class="section-heading"><p class="section-kicker">${page.seoKicker}</p><h2 id="handwritingFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p><p class="seo-intro">${workflowExamples[slug][locale]}</p></div>
         <div class="seo-grid">
 ${page.cards.map(([title, text]) => `          <article><h3>${title}</h3><p>${text}</p></article>`).join("\n")}
         </div>
