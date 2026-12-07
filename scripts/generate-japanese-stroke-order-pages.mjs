@@ -1,3 +1,5 @@
+import { toolFollowUps } from "./tool-workflow-examples.mjs";
+import { preserveToolLinks } from "./static-tool-links.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -136,7 +138,7 @@ ${alternates}
           </aside>
         </div>
       </section>
-      <section class="seo-band standalone-info" aria-labelledby="jpStrokeFeatureTitle"><div class="section-heading"><p class="section-kicker">${page.featureKicker}</p><h2 id="jpStrokeFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div><div class="seo-grid">${page.cards.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join("")}</div><section class="pinyin-faq" aria-labelledby="jpStrokeFaqTitle"><h2 id="jpStrokeFaqTitle">${page.faqTitle}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</section><p class="section-kicker pinyin-related-kicker">${page.related}</p><nav class="landing-links" aria-label="${page.relatedAria}">${relatedLinks}</nav></section>
+      <section class="seo-band standalone-info" aria-labelledby="jpStrokeFeatureTitle"><div class="section-heading"><p class="section-kicker">${page.featureKicker}</p><h2 id="jpStrokeFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p><p class="seo-intro">${toolFollowUps[slug][locale][0]}</p></div><div class="seo-grid">${page.cards.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join("")}</div><section class="pinyin-faq" aria-labelledby="jpStrokeFaqTitle"><h2 id="jpStrokeFaqTitle">${page.faqTitle}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</section><p class="section-kicker pinyin-related-kicker">${page.related}</p><nav class="landing-links" aria-label="${page.relatedAria}">${relatedLinks}</nav></section>
     </main>
     <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localPath(locale, "about")}">${meta.about}</a><a href="${localPath(locale, "contact")}">${meta.contact}</a><a href="${localPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
   </body>
@@ -146,7 +148,8 @@ ${alternates}
 for (const locale of Object.keys(locales)) {
   const directory = path.join(root, locales[locale].prefix, slug);
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), `${buildPage(locale)}\n`);
+  const target = path.join(directory, "index.html");
+  await writeFile(target, await preserveToolLinks(`${buildPage(locale)}\n`, target));
 }
 
 console.log("Generated 5 multilingual Japanese stroke-order pages.");

@@ -1,3 +1,5 @@
+import { preserveToolLinks } from "./static-tool-links.mjs";
+import { workflowExamples } from "./tool-workflow-examples.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -525,7 +527,7 @@ ${gridOptions}
       </section>
 
       <section class="seo-band standalone-info" aria-labelledby="worksheetFeatureTitle">
-        <div class="section-heading"><p class="section-kicker">${page.seoKicker}</p><h2 id="worksheetFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div>
+        <div class="section-heading"><p class="section-kicker">${page.seoKicker}</p><h2 id="worksheetFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p><p class="seo-intro">${workflowExamples[slug][locale]}</p></div>
         <div class="seo-grid">
 ${page.cards.map(([title, text]) => `          <article><h3>${title}</h3><p>${text}</p></article>`).join("\n")}
         </div>
@@ -550,7 +552,8 @@ ${buildScenarioCluster(locale, "worksheet")}
 for (const locale of Object.keys(locales)) {
   const directory = path.join(projectRoot, locales[locale].prefix, slug);
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), `${buildPage(locale)}\n`);
+  const target = path.join(directory, "index.html");
+  await writeFile(target, await preserveToolLinks(`${buildPage(locale)}\n`, target));
 }
 
 console.log("Generated 5 multilingual Han character worksheet pages.");
