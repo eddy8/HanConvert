@@ -141,7 +141,7 @@ test("reads the layout and components of an ideographic description sequence", (
   assert.deepEqual(JSON.parse(JSON.stringify(describeStructure("⿻十八"))), { type: "single", parts: [] });
 });
 
-test("Chinese handwriting pages add the text box, radical and structure rows, Zhuyin on zh-TW and meaning on English", async () => {
+test("Chinese handwriting pages add the text box, radical and structure rows, Zhuyin on zh-TW and study definitions in each locale", async () => {
   for (const prefix of ["", "zh-tw/", "en/", "ja/", "ko/"]) {
     const html = await readFile(new URL(`../${prefix}chinese-handwriting-recognition/index.html`, import.meta.url), "utf8");
     assert.match(html, /<script defer src="\/vendor\/pinyin-pro\.js"><\/script>\n    <script defer src="\/traditional-pinyin\.js"><\/script>/, `${prefix || "zh-CN"} loads the Traditional reading table`);
@@ -149,7 +149,7 @@ test("Chinese handwriting pages add the text box, radical and structure rows, Zh
       assert.ok(html.includes(`id="${id}"`), `${prefix || "zh-CN"} ${id}`);
     }
     assert.equal(html.includes('id="handwritingResultZhuyin"'), prefix === "zh-tw/", `${prefix} zhuyin row`);
-    assert.equal(html.includes('id="handwritingResultMeaning"'), prefix === "en/", `${prefix} meaning row`);
+    assert.ok(html.includes('id="handwritingResultMeaning"'), `${prefix} meaning row`);
   }
 });
 

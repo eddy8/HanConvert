@@ -10999,3 +10999,367 @@ main :is(p, li) > a:not([class]):hover {
   cursor: default;
   opacity: 0.45;
 }
+
+/* Chinese handwriting: lookup and practice stay next to the drawing pad. */
+.study-card {
+  grid-template-columns: minmax(120px, 26%) minmax(0, 1fr);
+  gap: 14px 20px;
+  align-items: start;
+  scroll-margin-top: var(--mirror-banner-height, 0px);
+}
+
+.study-card [hidden],
+.study-book[hidden],
+.study-message:empty {
+  display: none !important;
+}
+
+.study-card .handwriting-result-content,
+.study-card .handwriting-result-content dl div,
+.study-book {
+  min-width: 0;
+}
+
+.study-card .handwriting-result-content dl div {
+  grid-template-columns: minmax(74px, 24%) minmax(0, 1fr);
+  gap: 8px;
+  padding-block: 4px;
+}
+
+.study-card .handwriting-result-character {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 1;
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
+  background:
+    linear-gradient(transparent calc(50% - .5px), var(--paper-grid-axis) 50%, transparent calc(50% + .5px)),
+    linear-gradient(90deg, transparent calc(50% - .5px), var(--paper-grid-axis) 50%, transparent calc(50% + .5px)),
+    var(--glyph-paper);
+}
+
+#studyAnimation,
+#studyAnimation svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.study-heading, .study-reading, #studyList, #studySharePanel, .study-examples > div > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.study-heading {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.study-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.study-card button, .study-card a, .study-book a, .study-book button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--ink);
+  font: 600 .88rem/1.35 var(--font-ui);
+  text-decoration: none;
+  transition: background-color 120ms, border-color 120ms;
+}
+
+.study-card button:hover, .study-card a:hover, .study-book a:hover, .study-book button:hover,
+.study-card [aria-pressed="true"], #studyPractice, #studySheet {
+  background: rgba(var(--ac), .1);
+  color: var(--accent-ink);
+  border-color: rgba(var(--ac), .48);
+}
+
+.study-card button:not(.primary-action):active, .study-book button:active {
+  background: rgba(var(--ac), .18);
+}
+
+.study-card button svg, .study-card a svg, .study-book svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+#studySave[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+#studyPlay {
+  margin-top: 8px;
+  width: 100%;
+}
+
+#studyListen {
+  color: var(--accent-ink);
+  background: transparent;
+  border-color: transparent;
+  padding: 4px 6px;
+  min-height: 32px;
+}
+
+#studyListen:hover, #studyListen[aria-pressed="true"] {
+  background: rgba(var(--ac), .12);
+}
+
+.study-card > :not(.study-glyph, .handwriting-result-content) {
+  grid-column: 1 / -1;
+}
+
+.study-card .handwriting-result-actions {
+  margin-top: 0;
+  gap: 7px;
+}
+
+.study-examples {
+  display: grid;
+  gap: 7px;
+}
+
+.study-examples > div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.study-examples > div > span {
+  color: var(--muted);
+  flex: none;
+  min-width: 3em;
+  font-size: .83rem;
+}
+
+#studyWords small {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+#studySentence button {
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+  padding: 4px 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+#studySentence button:hover, #studySentence button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+#studyShareText {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 9px;
+  color: var(--muted);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.study-book {
+  order: 8;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+#studyList button {
+  font: 1.5rem var(--font-handwriting);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#studyCount, #studyStorage, .study-message, .handwriting-hint.study-note {
+  font-size: .8rem;
+  line-height: 1.55;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 6px 0 0;
+}
+
+.handwriting-hint.study-note {
+  margin-inline: auto;
+  max-width: 390px;
+  order: 10;
+}
+
+.study-embedded {
+  padding: 12px;
+}
+
+.study-embedded .study-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html.has-mirror-banner .study-embedded {
+  padding-top: 12px;
+}
+
+html:has(.study-embedded) #mirrorSpeedBanner,
+.study-widget .handwriting-compose,
+.study-widget #handwritingAppend,
+.study-widget .study-note,
+.study-widget .standalone-tool-head > div:first-child {
+  display: none;
+}
+
+.study-widget .handwriting-board {
+  width: min(100%, 290px);
+}
+
+.study-widget .handwriting-tool, .study-widget .handwriting-workspace {
+  padding: 0;
+}
+
+.study-widget .handwriting-workspace {
+  padding-top: 10px;
+}
+
+.study-widget .study-card {
+  margin-top: 12px;
+  scroll-margin: 0;
+}
+
+.study-embedded #studySave, .study-embedded .handwriting-result-actions {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .study-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .study-card .study-glyph {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .study-card .study-glyph .handwriting-result-character {
+    width: 108px;
+    flex: none;
+    font-size: 4.6rem;
+  }
+
+  #studyPlay {
+    margin: 0;
+    width: auto;
+  }
+
+  .study-card button, .study-card a, .study-book a, #studyListen {
+    min-height: 42px;
+  }
+
+  .study-card .handwriting-result-actions > * {
+    flex: 1 1 29%;
+    padding-inline: 6px;
+    text-align: center;
+  }
+
+  .study-examples > div {
+    flex-wrap: wrap;
+    gap: 5px 9px;
+  }
+}
+
+#studyJump {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  #studyJump:not([hidden]) {
+    display: flex;
+    order: 4;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 390px);
+    margin: 0 auto;
+    min-height: 42px;
+    padding: 6px 10px;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: rgba(var(--ac), .07);
+    color: var(--accent-ink);
+    text-align: left;
+    font-size: .88rem;
+  }
+
+  #studyJump strong {
+    font-size: 1rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  #studyJump span { flex: none; }
+  #studyJump:not([hidden]) + .handwriting-remote-action { margin-top: -8px; }
+}
+
+@media (max-width: 620px) {
+  #studyWords > div {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #studyWords > div > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 2px;
+    gap: 2px;
+    font-size: 1rem;
+  }
+
+  #studyWords small {
+    margin: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep a shared card compact inside a narrow lesson column. */
+.study-embedded .study-card {
+  gap: 8px 16px;
+}
+
+.study-embedded .study-heading,
+.study-embedded .handwriting-result-content dl div:has(#handwritingResultUnicode) {
+  display: none;
+}
+
+.study-embedded .study-card .handwriting-result-content dl div {
+  min-height: 34px;
+  padding-block: 2px;
+}
+
+.study-embedded .study-message {
+  margin: 0;
+}

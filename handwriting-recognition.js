@@ -209,10 +209,8 @@
   const body = document.body;
   const locale = body.dataset.locale || "zh-CN";
   const pageSlug = body.dataset.pageSlug || "chinese-handwriting-recognition";
-  const supportsRemoteFallback = [
-    "chinese-handwriting-recognition",
-    "korean-hanja-handwriting-recognition"
-  ].includes(pageSlug);
+  const supportsRemoteFallback = pageSlug === "korean-hanja-handwriting-recognition"
+    || (pageSlug === "chinese-handwriting-recognition" && window.self === window.top);
   const usesKoreanReadings = body.dataset.readingSource === "korean";
   const canvas = document.querySelector("#handwritingCanvas");
   const board = document.querySelector("#handwritingBoard");
@@ -248,6 +246,7 @@
   const textReading = document.querySelector("#handwritingTextReading");
   const textReadingValue = document.querySelector("#handwritingTextReadingValue");
   const structureLabels = readJson("handwritingStructureLabels");
+  const shardNames = readJson("handwritingLookupShards");
   const lookupShards = new Map();
   const MAX_TEXT_LENGTH = 200;
   let traditionalTableRequested = false;
@@ -269,6 +268,21 @@
   let lookupTimer;
   let remoteLookupController;
 
+  const study = !usesKoreanReadings && window.HandwritingStudy?.create({
+    locale,
+    labels: readJson("studyLabels"),
+    openCharacter
+  });
+  if (study) {
+    const openShared = () => {
+      const character = window.HandwritingStudy.cardCharacter(window.location.hash);
+      if (character) openCharacter(character);
+    };
+    window.addEventListener("hashchange", openShared);
+    openShared();
+    if (study.embedded) return;
+  }
+
   setupLocaleSelector();
   setupCanvas();
   setupControls();
@@ -276,6 +290,14 @@
   resizeCanvas();
   updateStrokeControls();
   startWorker();
+
+  function openCharacter(character) {
+    // A review card is independent of the drawing. Keep unfinished strokes.
+    cancelLookup();
+    setRemoteActionVisible(false);
+    selectCandidate(character);
+    if (!study.embedded) requestAnimationFrame(study.focusCard);
+  }
 
   function readJson(id) {
     try {
@@ -383,9 +405,13 @@
   function lookupShard(character) {
     const codePoint = character.codePointAt(0);
     const shard = (codePoint >> 8).toString(16).padStart(2, "0");
+    if (Array.isArray(shardNames) && !shardNames.includes(shard)) return {};
     if (!lookupShards.has(shard)) {
       lookupShards.set(shard, fetch(`/data/han-character-lookup/${shard}.json`)
-        .then((response) => (response.ok ? response.json() : {}))
+        .then((response) => {
+          if (!response.ok) throw new Error("Dictionary unavailable");
+          return response.json();
+        })
         .catch(() => {
           lookupShards.delete(shard);
           return {};
@@ -409,7 +435,11 @@
         ? [label, structure.parts.join(" + ")].filter(Boolean).join(" · ") || "-"
         : "-";
     }
-    if (resultMeaning) resultMeaning.textContent = record?.g || "-";
+    if (study) {
+      study.define(record);
+      resultStrokes.textContent = record?.s || "-";
+      if (resultPinyin.textContent === "-" && record?.p?.length) resultPinyin.textContent = record.p.join(" / ");
+    } else if (resultMeaning) resultMeaning.textContent = record?.g || "-";
   }
 
   function setupLocaleSelector() {
@@ -420,7 +450,8 @@
       localStorage.setItem("jianfan-locale", nextLocale);
       localStorage.setItem("jianfan-locale-manual", "1");
       const base = localePaths[nextLocale] || "/";
-      window.location.href = `${base}${pageSlug}/`.replace("//", "/") + window.location.search;
+      const card = study && selectedCharacter ? "#card=" + encodeURIComponent(selectedCharacter) : "";
+      window.location.href = `${base}${pageSlug}/`.replace("//", "/") + window.location.search + card;
     });
   }
 
@@ -605,10 +636,15 @@
     clearButton.disabled = count === 0;
   }
 
-  function clearDrawing({ keepResult = false } = {}) {
+  function cancelLookup() {
     window.clearTimeout(lookupTimer);
+    lookupRequestId += 1;
     remoteLookupController?.abort();
     remoteLookupController = undefined;
+  }
+
+  function clearDrawing({ keepResult = false } = {}) {
+    cancelLookup();
     strokes = [];
     currentStroke = undefined;
     // After adding a character its details stay visible, so Copy and the lookup links keep working;
@@ -620,6 +656,7 @@
     candidates.replaceChildren();
     candidateEmpty.hidden = false;
     if (!keepResult) result.hidden = true;
+    if (!keepResult && study) study.reset();
     setRemoteActionVisible(false);
     if (workerReady) setStatus("ready", "ready");
   }
@@ -737,6 +774,9 @@
     matches = matches.slice(0, CANDIDATE_LIMIT);
     candidates.replaceChildren();
     if (!matches.length) {
+      selectedCharacter = "";
+      if (appendButton) appendButton.disabled = true;
+      if (study) study.reset();
       candidateEmpty.hidden = false;
       result.hidden = true;
       setStatus("noMatch", "error");
@@ -770,6 +810,7 @@
     if (appendButton) appendButton.disabled = false;
     resultCharacter.textContent = character;
     const readings = usesKoreanReadings ? "" : getReadings(character);
+    if (study) study.select(character, readings);
     resultPinyin.textContent = usesKoreanReadings ? "…" : (readings || "-");
     if (resultZhuyin) {
       resultZhuyin.textContent = readings.split(" / ").map(core.pinyinToZhuyin).filter(Boolean).join(" / ") || "-";
@@ -780,6 +821,9 @@
     strokeLink.href = `${localePaths[locale]}${usesKoreanReadings ? "korean-hanja-dictionary" : "chinese-stroke-order"}/?character=${encodeURIComponent(character)}`;
     pinyinLink.href = `${localePaths[locale]}${usesKoreanReadings ? "korean-name-hanja" : "chinese-to-pinyin"}/?character=${encodeURIComponent(character)}`;
     structureLink.href = `${localePaths[locale]}chinese-character-lookup/?character=${encodeURIComponent(character)}`;
+    // The study card reads the stroke count from our local dictionary. Only
+    // fetch the full stroke paths when the user starts an animation.
+    if (study) return;
 
     if (usesKoreanReadings) {
       const koreanRows = [resultGloss, resultMeaning, resultRadical, resultNameUse].filter(Boolean);
