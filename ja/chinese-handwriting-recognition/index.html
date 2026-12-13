@@ -21,6 +21,7 @@
     <script src="/theme.js"></script>
     <script defer src="/vendor/pinyin-pro.js"></script>
     <script defer src="/traditional-pinyin.js"></script>
+    <script defer src="/handwriting-study.js"></script>
     <script defer src="/handwriting-recognition.js"></script>
     <!-- seo-schema:start -->
     <script type="application/ld+json">
@@ -97,6 +98,11 @@
                 "@type": "HowToStep",
                 "position": 4,
                 "text": "複数の字を入力するときは、「入力欄に追加」で1字ずつつなげ、最後にまとめてコピーします。"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "text": "「発音を聞く」で中国語の発音を、「筆順を再生」で書き方を確認できます。一部の漢字には熟語や例文もあります。熟語を押すと発音を聞けます。"
               }
             ]
           },
@@ -165,7 +171,23 @@
                 "name": "手書きデータは送信されますか？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "送信されません。照合はブラウザー内で行い、公開認識ファイルと選択した文字の筆順データだけをリモートから取得します。"
+                  "text": "通常は端末内で認識します。候補がない場合やオンライン認識を選んだ場合は、その字の筆画の座標を当サイト経由で外部の認識サービスに送ります。筆順再生時には該当する字の公開データを取得します。オンライン音声では読み上げる文字が音声サービスに送られることがあります。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "調べた漢字をまとめて練習できますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "「この字を練習」で1字ずつ、または単語帳の「練習プリントを作る」でまとめて練習できます。単語帳は最大40字で、ブラウザーのデータを消すと削除されます。共有する字カードには選んだ1字だけが含まれます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "授業用のサイトに手書き欄を置けますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "漢字を選び、「字カードを共有」から「字カードを埋め込む」または「手書き欄を埋め込む」を選びます。コピーしたコードを iframe 対応のページに貼り付けてください。埋め込み版は端末内でのみ認識し、単語帳を読み込みません。"
                 }
               }
             ]
@@ -192,7 +214,7 @@
     </header>
     <main id="main">
       <section class="tool-hero handwriting-tool-hero" aria-labelledby="pageTitle">
-        <div><p class="section-kicker">手書き入力 · 漢字候補 · 読み方と筆順</p><h1 id="pageTitle">漢字手書き検索</h1><p class="lede">読み方が分からず入力できない漢字を、見たままマスに書いて検索できます。候補から文字を選ぶと、中国語のピンイン、画数、Unicode、筆順を確認できます。候補を入力欄に追加すれば、続けて手書き入力することもできます。</p></div>
+        <div><p class="section-kicker">手書き入力 · 漢字候補 · 読み方と筆順</p><h1 id="pageTitle">漢字手書き検索</h1><p class="lede">読み方が分からない中国語の漢字を、見たままマスに書いてください。候補を選ぶと、ピンインや画数、発音、筆順を確認できます。単語帳から練習プリントを作ったり、入力欄に漢字を追加して続けて書いたりできます。</p></div>
         <div class="handwriting-hero-signal" aria-hidden="true"><span>?</span><i></i><strong>漢</strong></div>
       </section>
 
@@ -220,33 +242,66 @@
             <div class="handwriting-compose"><div class="handwriting-compose-head"><label for="handwritingText">入力した文字</label><button id="handwritingTextCopy" type="button" disabled>コピー</button><button id="handwritingTextClear" type="button" disabled>クリア</button></div><input id="handwritingText" type="text" lang="ja" autocomplete="off" spellcheck="false" maxlength="200" placeholder="候補を選んで「入力欄に追加」で続けて入力" /><p class="handwriting-compose-reading" id="handwritingTextReading" hidden><span>ピンイン</span><strong id="handwritingTextReadingValue"></strong></p></div>
             <div class="handwriting-samples"><span>サンプル</span><button type="button" data-handwriting-sample="人" aria-label="サンプル 人">人</button><button type="button" data-handwriting-sample="大" aria-label="サンプル 大">大</button><button type="button" data-handwriting-sample="木" aria-label="サンプル 木">木</button><button type="button" data-handwriting-sample="中" aria-label="サンプル 中">中</button></div>
             <p class="handwriting-hint">中央に大きく、一般的な筆順で1画ずつはっきり書くと認識しやすくなります。</p>
+            <p class="handwriting-hint study-note">候補がない場合やオンライン認識を選んだ場合は、筆画の座標を当サイト経由で外部の認識サービスに送ります。読み上げにはオンライン音声が使われる場合があります。</p>
           </section>
 
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">漢字の候補</h3><p>1画書くごとに候補が更新されます。最も近い漢字を選んでください。</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="漢字の候補"></div>
             <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">最初の1画を書くと、漢字候補がここに表示されます。</p>
+            <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>漢字情報 ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>候補が合いませんか？</span><button id="handwritingRemoteLookup" type="button">オンライン認識を試す</button></div>
-            <article class="handwriting-result" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
-              <div class="handwriting-result-character" id="handwritingResultCharacter"></div>
+            <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
+              <div class="study-glyph">
+                <div class="handwriting-result-character"><span id="handwritingResultCharacter"></span><div id="studyAnimation" hidden></div></div>
+                <button type="button" id="studyPlay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" /></svg><span>筆順を再生</span></button>
+              </div>
               <div class="handwriting-result-content">
-                <p class="section-kicker">漢字情報</p>
-                <h3 id="handwritingResultTitle">漢字情報</h3>
+                <div class="study-heading">
+                  <h3 id="handwritingResultTitle" tabindex="-1">漢字情報</h3>
+                  <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>単語帳に追加</span></button>
+                </div>
                 <dl>
-                  <div><dt>中国語ピンイン</dt><dd id="handwritingResultPinyin">-</dd></div>
+                  <div><dt>中国語ピンイン</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>発音を聞く</span></button></dd></div>
+                  <div id="studyDefinition" hidden><dt>意味</dt><dd id="handwritingResultMeaning"></dd></div>
                   <div><dt>部首</dt><dd id="handwritingResultRadical">-</dd></div>
                   <div><dt>構成</dt><dd id="handwritingResultStructure">-</dd></div>
                   <div><dt>画数</dt><dd id="handwritingResultStrokes">-</dd></div>
                   <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
                 </dl>
-                <div class="handwriting-result-actions">
-                  <button class="primary-action" id="handwritingCopy" type="button">漢字をコピー</button>
-                  <a id="handwritingStrokeLink" href="/ja/chinese-stroke-order/">筆順を見る</a>
-                  <a id="handwritingPinyinLink" href="/ja/chinese-to-pinyin/">ピンインを調べる</a>
-                  <a id="handwritingStructureLink" href="/ja/chinese-character-lookup/">構成を見る</a>
-                </div>
               </div>
+              <div class="study-examples" hidden>
+                <div id="studyWords" hidden><span>熟語</span><div lang="zh"></div></div>
+                <div id="studySentence" hidden><span>例文</span><div lang="zh"></div></div>
+              </div>
+              <div class="handwriting-result-actions">
+                <button class="primary-action" id="handwritingCopy" type="button">漢字をコピー</button>
+                <a id="studySheet" href="/ja/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>この字を練習</a>
+                <button id="studyShare" type="button" aria-controls="studySharePanel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2" /></svg>字カードを共有</button>
+                <a id="handwritingStrokeLink" href="/ja/chinese-stroke-order/">筆順を見る</a>
+                <a id="handwritingPinyinLink" href="/ja/chinese-to-pinyin/">ピンインを調べる</a>
+                <a id="handwritingStructureLink" href="/ja/chinese-character-lookup/">構成を見る</a>
+              </div>
+              <div id="studySharePanel" hidden>
+                <button type="button" id="studyLink">リンクをコピー</button>
+                <button type="button" id="studyEmbed">字カードを埋め込む</button>
+                <button type="button" id="studyWidget">手書き欄を埋め込む</button>
+                <input type="text" id="studyShareText" readonly aria-label="字カードを共有" />
+              </div>
+              <p class="study-message" role="status" id="studyMessage"></p>
+              <p class="study-message" id="studyFrameNote" hidden>読み上げにはオンライン音声が使われる場合があります。</p>
+              <a id="studyOpen" hidden target="_blank" rel="noopener" href="/ja/chinese-handwriting-recognition/">JianFan.app · 手書きで検索 ↗</a>
             </article>
+            <section class="study-book" id="studyBook" aria-labelledby="studyBookTitle" hidden>
+              <div class="study-heading">
+                <h3 id="studyBookTitle">単語帳 <small id="studyCount"></small></h3>
+                <a id="studyPractice" href="/ja/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>練習プリントを作る</a>
+              </div>
+              <div id="studyList"></div>
+              <p id="studyStorage">このブラウザーに保存。漢字を押すと復習できます。</p>
+            </section>
+            <script type="application/json" id="studyLabels">{"listen":"発音を聞く","play":"筆順を再生","stop":"停止","save":"単語帳に追加","saved":"保存済み","remove":"単語帳から削除","notebook":"単語帳","local":"このブラウザーに保存。漢字を押すと復習できます。","practice":"練習プリントを作る","sheet":"この字を練習","share":"字カードを共有","link":"リンクをコピー","embed":"字カードを埋め込む","widget":"手書き欄を埋め込む","frameNote":"読み上げにはオンライン音声が使われる場合があります。","shared":"リンクをコピーしました","embedded":"埋め込みコードをコピーしました","meaning":"意味","gloss":"意味（英語）","words":"熟語","sentence":"例文","open":"手書きで検索","voiceError":"再生できません。端末の中国語音声の設定を確認してください。","strokeError":"筆順を読み込めません。再試行するか筆順ページを開いてください。","full":"単語帳がいっぱいです。先に1字削除してください。","temporary":"保存できません。再読み込みすると単語帳が消えます。","copyError":"下のテキストを手動でコピーしてください。"}</script>
+            <script type="application/json" id="handwritingLookupShards">["2e","34","35","37","38","39","3b","3c","3f","43","45","46","47","48","49","4c","4d","4e","4f","50","51","52","53","54","55","56","57","58","59","5a","5b","5c","5d","5e","5f","60","61","62","63","64","65","66","67","68","69","6a","6b","6c","6d","6e","6f","70","71","72","73","74","75","76","77","78","79","7a","7b","7c","7d","7e","7f","80","81","82","83","84","85","86","87","88","89","8a","8b","8c","8d","8e","8f","90","91","92","93","94","95","96","97","98","99","9a","9b","9c","9d","9e","9f"]</script>
             <script type="application/json" id="handwritingStructureLabels">{"single":"単体","leftRight":"左右","topBottom":"上下","leftMiddleRight":"左中右","topMiddleBottom":"上中下","surround":"囲み","surroundFromAbove":"上からの囲み","surroundFromBelow":"下からの囲み","surroundFromLeft":"左からの囲み","surroundFromUpperLeft":"左上からの囲み","surroundFromUpperRight":"右上からの囲み","surroundFromLowerLeft":"左下からの囲み"}</script>
           </section>
         </div>
@@ -257,13 +312,14 @@
         <div class="seo-grid">
           <article><h3>書きながら候補を更新</h3><p>1画ごとに最大10文字の候補を表示します。書き間違えた場合は直前の1画だけを戻せます。</p></article>
           <article><h3>読み方・画数・筆順へ</h3><p>候補を選ぶと中国語のピンイン、部首、構成、画数、Unicodeを表示し、そのままコピーまたは筆順検索できます。</p></article>
-          <article><h3>ブラウザー内で認識</h3><p>筆画の座標は JianFan.app のサーバーへ送信されず、公開 WebAssembly コンポーネントが端末内で照合します。</p></article>
+          <article><h3>ブラウザー内で認識</h3><p>まず端末内で照合します。候補がない場合やオンライン認識を選んだ場合にのみ、筆画の座標を送信します。</p></article>
         </div>
         <section class="word-howto" aria-labelledby="handwritingHowTitle"><h2 id="handwritingHowTitle">漢字を手書きで検索する方法</h2><ol>
             <li>マウスやタッチ操作で、マスの中央に漢字を1画ずつ書きます。</li>
             <li>自動更新される候補から最も近い漢字を選びます。</li>
             <li>中国語のピンインや画数を確認し、必要に応じて筆順を開きます。</li>
             <li>複数の字を入力するときは、「入力欄に追加」で1字ずつつなげ、最後にまとめてコピーします。</li>
+            <li>「発音を聞く」で中国語の発音を、「筆順を再生」で書き方を確認できます。一部の漢字には熟語や例文もあります。熟語を押すと発音を聞けます。</li>
           </ol></section>
         <section class="pinyin-faq" aria-labelledby="handwritingFaqTitle"><h2 id="handwritingFaqTitle">漢字手書き検索のよくある質問</h2>
           <details><summary>読めない中国語の漢字のピンインを調べるには？</summary><p>漢字を手書きして一番近い候補を選ぶと、ピンイン・総画数・Unicodeが表示され、書き順や字形構成も続けて確認できます。</p></details>
@@ -273,7 +329,9 @@
           <details><summary>正しい筆順で書く必要がありますか？</summary><p>筆画の方向・位置・数を照合するため、一般的な筆順で大きくはっきり書くと精度が上がります。多少の違いでも候補が出る場合があります。</p></details>
           <details><summary>日本語の漢字も検索できますか？</summary><p>中国語の簡体字・繁体字を中心に9,000字以上を収録しています。共通する漢字は検索できますが、日本独自の字体や一部の異体字は未収録の場合があります。</p></details>
           <details><summary>写真や手書き文章を認識できますか？</summary><p>できません。手書きパッドに書いた漢字1文字を検索する機能で、写真OCRや文章の連続認識には対応していません。</p></details>
-          <details><summary>手書きデータは送信されますか？</summary><p>送信されません。照合はブラウザー内で行い、公開認識ファイルと選択した文字の筆順データだけをリモートから取得します。</p></details>
+          <details><summary>手書きデータは送信されますか？</summary><p>通常は端末内で認識します。候補がない場合やオンライン認識を選んだ場合は、その字の筆画の座標を当サイト経由で外部の認識サービスに送ります。筆順再生時には該当する字の公開データを取得します。オンライン音声では読み上げる文字が音声サービスに送られることがあります。</p></details>
+          <details><summary>調べた漢字をまとめて練習できますか？</summary><p>「この字を練習」で1字ずつ、または単語帳の「練習プリントを作る」でまとめて練習できます。単語帳は最大40字で、ブラウザーのデータを消すと削除されます。共有する字カードには選んだ1字だけが含まれます。</p></details>
+          <details><summary>授業用のサイトに手書き欄を置けますか？</summary><p>漢字を選び、「字カードを共有」から「字カードを埋め込む」または「手書き欄を埋め込む」を選びます。コピーしたコードを iframe 対応のページに貼り付けてください。埋め込み版は端末内でのみ認識し、単語帳を読み込みません。</p></details>
         </section>
         <p class="section-kicker pinyin-related-kicker">関連する漢字ツール</p>
         <nav class="landing-links" aria-label="関連する漢字・文字ツール">

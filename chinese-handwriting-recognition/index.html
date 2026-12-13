@@ -21,6 +21,7 @@
     <script src="/theme.js"></script>
     <script defer src="/vendor/pinyin-pro.js"></script>
     <script defer src="/traditional-pinyin.js"></script>
+    <script defer src="/handwriting-study.js"></script>
     <script defer src="/handwriting-recognition.js"></script>
     <!-- seo-schema:start -->
     <script type="application/ld+json">
@@ -97,6 +98,11 @@
                 "@type": "HowToStep",
                 "position": 4,
                 "text": "要输入多个字时，点击“加入输入框”逐字拼接，输入框下方会显示整段拼音，最后一次复制整段文字。"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "text": "点「听读音」听普通话，点「笔顺动画」逐笔看写法。部分字还配有组词和例句，可点词语听读音。"
               }
             ]
           },
@@ -165,7 +171,23 @@
                 "name": "我的手写内容会上传吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "不会。笔画匹配在浏览器中运行，页面只会远程加载公开的识别组件和所选汉字的笔顺数据。"
+                  "text": "默认在本机识别。本地没有候选或主动选择远程识别时，当前字的笔画坐标会经本站转交第三方识别。播放笔顺时按字加载公开数据。朗读使用系统语音，在线语音可能将朗读内容发给语音服务商。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "手写查到的字怎么做成练习纸？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "选中汉字后点「练这个字」，或逐个加入生字本，再点「生成字帖」一起练习。生字本最多保存 40 个不同的字，清除浏览器数据也会清空生字本。分享字卡只包含当前字，不含笔迹或生字本。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "怎么把字卡或手写板放到教学网站？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "选字后打开「分享字卡」，选择「嵌入字卡」或「嵌入手写板」，将复制的代码粘贴到支持 iframe 的网页里。字卡展示所选的字，手写板让学生在网页内写字查询。嵌入版只在本地识别，不读取生字本。"
                 }
               }
             ]
@@ -192,7 +214,7 @@
     </header>
     <main id="main">
       <section class="tool-hero handwriting-tool-hero" aria-labelledby="pageTitle">
-        <div><p class="section-kicker">手写识别 · 候选汉字 · 拼音笔顺</p><h1 id="pageTitle">手写汉字识别与在线查字</h1><p class="lede">不知道一个汉字怎么读、也无法输入时，照着字形在田字格中写出来。系统会即时给出相似候选字，选中后可查看拼音、部首、结构和笔顺；把字逐个加入输入框，还能连续手写输入一段文字。</p></div>
+        <div><p class="section-kicker">手写识别 · 候选汉字 · 拼音笔顺</p><h1 id="pageTitle">手写汉字识别与在线查字</h1><p class="lede">遇到不会读、打不出的汉字，照着字形写在田字格里。选字后可以听读音、看拼音和部首、播放笔顺动画，还能把生字做成字帖。想连续手写输入，就把选中的字逐个加入输入框。</p></div>
         <div class="handwriting-hero-signal" aria-hidden="true"><span>?</span><i></i><strong>漢</strong></div>
       </section>
 
@@ -220,33 +242,66 @@
             <div class="handwriting-compose"><div class="handwriting-compose-head"><label for="handwritingText">已输入的文字</label><button id="handwritingTextCopy" type="button" disabled>复制</button><button id="handwritingTextClear" type="button" disabled>清空</button></div><input id="handwritingText" type="text" lang="zh-CN" autocomplete="off" spellcheck="false" maxlength="200" placeholder="选中候选后点“加入输入框”，可连续手写输入" /><p class="handwriting-compose-reading" id="handwritingTextReading" hidden><span>拼音</span><strong id="handwritingTextReadingValue"></strong></p></div>
             <div class="handwriting-samples"><span>试用示例</span><button type="button" data-handwriting-sample="人" aria-label="试用示例 人">人</button><button type="button" data-handwriting-sample="大" aria-label="试用示例 大">大</button><button type="button" data-handwriting-sample="木" aria-label="试用示例 木">木</button><button type="button" data-handwriting-sample="中" aria-label="试用示例 中">中</button></div>
             <p class="handwriting-hint">请尽量写大、写在中央，并按常见笔顺逐笔书写。</p>
+            <p class="handwriting-hint study-note">本地没有候选或选择远程识别时，笔画坐标会经本站转交第三方识别。朗读可能使用设备的在线语音服务。</p>
           </section>
 
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">识别候选字</h3><p>每完成一笔都会自动更新，点击最接近的汉字继续查询。</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="识别候选字"></div>
             <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">写下第一笔后，候选汉字会显示在这里。</p>
+            <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>查字结果 ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>识别结果有误？</span><button id="handwritingRemoteLookup" type="button">试试远程识别</button></div>
-            <article class="handwriting-result" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
-              <div class="handwriting-result-character" id="handwritingResultCharacter"></div>
+            <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
+              <div class="study-glyph">
+                <div class="handwriting-result-character"><span id="handwritingResultCharacter"></span><div id="studyAnimation" hidden></div></div>
+                <button type="button" id="studyPlay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" /></svg><span>笔顺动画</span></button>
+              </div>
               <div class="handwriting-result-content">
-                <p class="section-kicker">查字结果</p>
-                <h3 id="handwritingResultTitle">查字结果</h3>
+                <div class="study-heading">
+                  <h3 id="handwritingResultTitle" tabindex="-1">查字结果</h3>
+                  <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>加入生字本</span></button>
+                </div>
                 <dl>
-                  <div><dt>拼音</dt><dd id="handwritingResultPinyin">-</dd></div>
+                  <div><dt>拼音</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>听读音</span></button></dd></div>
+                  <div id="studyDefinition" hidden><dt>字义</dt><dd id="handwritingResultMeaning"></dd></div>
                   <div><dt>部首</dt><dd id="handwritingResultRadical">-</dd></div>
                   <div><dt>结构</dt><dd id="handwritingResultStructure">-</dd></div>
                   <div><dt>笔画数</dt><dd id="handwritingResultStrokes">-</dd></div>
                   <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
                 </dl>
-                <div class="handwriting-result-actions">
-                  <button class="primary-action" id="handwritingCopy" type="button">复制汉字</button>
-                  <a id="handwritingStrokeLink" href="/chinese-stroke-order/">查看笔顺</a>
-                  <a id="handwritingPinyinLink" href="/chinese-to-pinyin/">查询拼音</a>
-                  <a id="handwritingStructureLink" href="/chinese-character-lookup/">查看结构</a>
-                </div>
               </div>
+              <div class="study-examples" hidden>
+                <div id="studyWords" hidden><span>组词</span><div lang="zh"></div></div>
+                <div id="studySentence" hidden><span>例句</span><div lang="zh"></div></div>
+              </div>
+              <div class="handwriting-result-actions">
+                <button class="primary-action" id="handwritingCopy" type="button">复制汉字</button>
+                <a id="studySheet" href="/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>练这个字</a>
+                <button id="studyShare" type="button" aria-controls="studySharePanel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2" /></svg>分享字卡</button>
+                <a id="handwritingStrokeLink" href="/chinese-stroke-order/">查看笔顺</a>
+                <a id="handwritingPinyinLink" href="/chinese-to-pinyin/">查询拼音</a>
+                <a id="handwritingStructureLink" href="/chinese-character-lookup/">查看结构</a>
+              </div>
+              <div id="studySharePanel" hidden>
+                <button type="button" id="studyLink">复制链接</button>
+                <button type="button" id="studyEmbed">嵌入字卡</button>
+                <button type="button" id="studyWidget">嵌入手写板</button>
+                <input type="text" id="studyShareText" readonly aria-label="分享字卡" />
+              </div>
+              <p class="study-message" role="status" id="studyMessage"></p>
+              <p class="study-message" id="studyFrameNote" hidden>朗读可能使用在线语音服务。</p>
+              <a id="studyOpen" hidden target="_blank" rel="noopener" href="/chinese-handwriting-recognition/">JianFan.app · 手写查字 ↗</a>
             </article>
+            <section class="study-book" id="studyBook" aria-labelledby="studyBookTitle" hidden>
+              <div class="study-heading">
+                <h3 id="studyBookTitle">生字本 <small id="studyCount"></small></h3>
+                <a id="studyPractice" href="/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>生成字帖</a>
+              </div>
+              <div id="studyList"></div>
+              <p id="studyStorage">仅保存在此浏览器，点字复习</p>
+            </section>
+            <script type="application/json" id="studyLabels">{"listen":"听读音","play":"笔顺动画","stop":"停止","save":"加入生字本","saved":"已收藏","remove":"移出生字本","notebook":"生字本","local":"仅保存在此浏览器，点字复习","practice":"生成字帖","sheet":"练这个字","share":"分享字卡","link":"复制链接","embed":"嵌入字卡","widget":"嵌入手写板","frameNote":"朗读可能使用在线语音服务。","shared":"已复制字卡链接","embedded":"已复制嵌入代码","meaning":"字义","gloss":"英文释义","words":"组词","sentence":"例句","open":"手写查字","voiceError":"无法朗读，请检查设备是否已安装普通话语音。","strokeError":"笔顺数据暂不可用，可重试或打开笔顺页。","full":"生字本已满。先移出一个字，再收藏新字。","temporary":"浏览器无法保存，刷新后生字本会丢失。","copyError":"复制失败，请手动复制下方内容。"}</script>
+            <script type="application/json" id="handwritingLookupShards">["2e","34","35","37","38","39","3b","3c","3f","43","45","46","47","48","49","4c","4d","4e","4f","50","51","52","53","54","55","56","57","58","59","5a","5b","5c","5d","5e","5f","60","61","62","63","64","65","66","67","68","69","6a","6b","6c","6d","6e","6f","70","71","72","73","74","75","76","77","78","79","7a","7b","7c","7d","7e","7f","80","81","82","83","84","85","86","87","88","89","8a","8b","8c","8d","8e","8f","90","91","92","93","94","95","96","97","98","99","9a","9b","9c","9d","9e","9f"]</script>
             <script type="application/json" id="handwritingStructureLabels">{"single":"独体字","leftRight":"左右结构","topBottom":"上下结构","leftMiddleRight":"左中右结构","topMiddleBottom":"上中下结构","surround":"全包围结构","surroundFromAbove":"上三包围结构","surroundFromBelow":"下三包围结构","surroundFromLeft":"左三包围结构","surroundFromUpperLeft":"左上包围结构","surroundFromUpperRight":"右上包围结构","surroundFromLowerLeft":"左下包围结构"}</script>
           </section>
         </div>
@@ -257,13 +312,14 @@
         <div class="seo-grid">
           <article><h3>边写边显示候选字</h3><p>每完成一笔自动更新匹配结果，最多显示 10 个相似汉字，选错时可以撤销上一笔。</p></article>
           <article><h3>候选字信息直接可用</h3><p>选中汉字后显示全部常见拼音、部首、字形结构、笔画数和 Unicode，并可复制或继续查看动态笔顺。</p></article>
-          <article><h3>浏览器本地识别</h3><p>笔画坐标不会上传到 JianFan.app 服务器，公开的 WebAssembly 识别组件在浏览器中完成匹配。</p></article>
+          <article><h3>浏览器本地识别</h3><p>默认在浏览器中匹配笔画。没有本地候选或点击远程识别时，才发送笔画坐标。</p></article>
         </div>
         <section class="word-howto" aria-labelledby="handwritingHowTitle"><h2 id="handwritingHowTitle">如何在线手写查字</h2><ol>
             <li>用鼠标、触屏或手写笔在田字格中央逐笔写下汉字。</li>
             <li>从自动更新的候选结果中选择最接近的字。</li>
             <li>查看拼音、部首和结构，或进入<a href="/chinese-stroke-order/">笔顺页面</a>继续查询。</li>
             <li>要输入多个字时，点击“加入输入框”逐字拼接，输入框下方会显示整段拼音，最后一次复制整段文字。</li>
+            <li>点「听读音」听普通话，点「笔顺动画」逐笔看写法。部分字还配有组词和例句，可点词语听读音。</li>
           </ol></section>
         <section class="pinyin-faq" aria-labelledby="handwritingFaqTitle"><h2 id="handwritingFaqTitle">手写汉字识别常见问题</h2>
           <details><summary>不认识的字怎么查拼音？</summary><p>手写这个字并点击最接近的候选，页面会显示拼音、部首、字形结构、总笔画数和 Unicode，还可以继续查看笔顺。</p></details>
@@ -273,7 +329,9 @@
           <details><summary>不按正确笔顺也能识别吗？</summary><p>识别会参考笔画方向、位置和数量。少量笔顺偏差可能仍能找到候选，但按常见笔顺、把字写大并保持结构清楚通常更准确。</p></details>
           <details><summary>支持简体字和繁体字吗？</summary><p>支持 9,000 多个常见简体字与繁体字。极少数生僻字、异体字或日本特有字形可能没有结果。</p></details>
           <details><summary>这是拍照识字或手写文字 OCR 吗？</summary><p>不是。本页用于一次手写并识别一个汉字，不处理照片，也不识别连续手写句子。</p></details>
-          <details><summary>我的手写内容会上传吗？</summary><p>不会。笔画匹配在浏览器中运行，页面只会远程加载公开的识别组件和所选汉字的笔顺数据。</p></details>
+          <details><summary>我的手写内容会上传吗？</summary><p>默认在本机识别。本地没有候选或主动选择远程识别时，当前字的笔画坐标会经本站转交第三方识别。播放笔顺时按字加载公开数据。朗读使用系统语音，在线语音可能将朗读内容发给语音服务商。</p></details>
+          <details><summary>手写查到的字怎么做成练习纸？</summary><p>选中汉字后点「练这个字」，或逐个加入生字本，再点「生成字帖」一起练习。生字本最多保存 40 个不同的字，清除浏览器数据也会清空生字本。分享字卡只包含当前字，不含笔迹或生字本。</p></details>
+          <details><summary>怎么把字卡或手写板放到教学网站？</summary><p>选字后打开「分享字卡」，选择「嵌入字卡」或「嵌入手写板」，将复制的代码粘贴到支持 iframe 的网页里。字卡展示所选的字，手写板让学生在网页内写字查询。嵌入版只在本地识别，不读取生字本。</p></details>
         </section>
         <p class="section-kicker pinyin-related-kicker">相关汉字工具</p>
         <nav class="landing-links" aria-label="相关汉字与文字工具">

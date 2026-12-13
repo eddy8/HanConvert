@@ -1,5 +1,6 @@
+import { studyCopy } from "./handwriting-study-content.mjs";
 import { workflowExamples } from "./tool-workflow-examples.mjs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { preserveToolLinks } from "./static-tool-links.mjs";
@@ -7,6 +8,7 @@ import { preserveToolLinks } from "./static-tool-links.mjs";
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://jianfan.app";
 const slug = "chinese-handwriting-recognition";
+const { shards } = JSON.parse(await readFile(new URL("../data/han-character-lookup/manifest.json", import.meta.url), "utf8"));
 const sampleCharacters = ["人", "大", "木", "中"];
 
 const locales = {
@@ -24,7 +26,7 @@ const content = {
     alternateNames: ["在线手写查字", "汉字手写输入", "汉字手写查询"],
     eyebrow: "手写识别 · 候选汉字 · 拼音笔顺",
     heading: "手写汉字识别与在线查字",
-    lede: "不知道一个汉字怎么读、也无法输入时，照着字形在田字格中写出来。系统会即时给出相似候选字，选中后可查看拼音、部首、结构和笔顺；把字逐个加入输入框，还能连续手写输入一段文字。",
+    lede: "遇到不会读、打不出的汉字，照着字形写在田字格里。选字后可以听读音、看拼音和部首、播放笔顺动画，还能把生字做成字帖。想连续手写输入，就把选中的字逐个加入输入框。",
     toolTitle: "在田字格中手写一个汉字",
     drawTitle: "手写输入",
     strokeCount: "已写 {count} 笔",
@@ -77,7 +79,7 @@ const content = {
     cards: [
       ["边写边显示候选字", "每完成一笔自动更新匹配结果，最多显示 10 个相似汉字，选错时可以撤销上一笔。"],
       ["候选字信息直接可用", "选中汉字后显示全部常见拼音、部首、字形结构、笔画数和 Unicode，并可复制或继续查看动态笔顺。"],
-      ["浏览器本地识别", "笔画坐标不会上传到 JianFan.app 服务器，公开的 WebAssembly 识别组件在浏览器中完成匹配。"]
+      ["浏览器本地识别", studyCopy["zh-CN"].card]
     ],
     howTitle: "如何在线手写查字",
     steps: ["用鼠标、触屏或手写笔在田字格中央逐笔写下汉字。", "从自动更新的候选结果中选择最接近的字。", "查看拼音、部首和结构，或进入笔顺页面继续查询。", "要输入多个字时，点击“加入输入框”逐字拼接，输入框下方会显示整段拼音，最后一次复制整段文字。"],
@@ -90,7 +92,7 @@ const content = {
       ["不按正确笔顺也能识别吗？", "识别会参考笔画方向、位置和数量。少量笔顺偏差可能仍能找到候选，但按常见笔顺、把字写大并保持结构清楚通常更准确。"],
       ["支持简体字和繁体字吗？", "支持 9,000 多个常见简体字与繁体字。极少数生僻字、异体字或日本特有字形可能没有结果。"],
       ["这是拍照识字或手写文字 OCR 吗？", "不是。本页用于一次手写并识别一个汉字，不处理照片，也不识别连续手写句子。"],
-      ["我的手写内容会上传吗？", "不会。笔画匹配在浏览器中运行，页面只会远程加载公开的识别组件和所选汉字的笔顺数据。"]
+      ["我的手写内容会上传吗？", studyCopy["zh-CN"].privacy]
     ],
     related: "相关汉字工具",
     relatedAria: "相关汉字与文字工具",
@@ -102,7 +104,7 @@ const content = {
     alternateNames: ["線上手寫查字", "手寫國字辨識", "漢字手寫輸入"],
     eyebrow: "手寫辨識 · 候選漢字 · 拼音筆順",
     heading: "手寫漢字辨識與線上查字",
-    lede: "遇到不知道讀音、也無法輸入的國字時，直接照著字形寫在田字格中。系統會即時列出相似候選字，選取後可查看注音、拼音、部首與筆順；把字逐一加入輸入框，還能連續手寫輸入一段文字。",
+    lede: "遇到不會唸、打不出來的國字，照著字形寫在田字格裡。選字後可聽發音、查注音、拼音和部首、看筆順動畫，也能將生字做成練習紙。想連續手寫輸入，就把選取的字逐一加入輸入框。",
     toolTitle: "在田字格中手寫一個漢字",
     drawTitle: "手寫輸入",
     strokeCount: "已寫 {count} 畫",
@@ -156,7 +158,7 @@ const content = {
     cards: [
       ["邊寫邊顯示候選字", "每完成一畫就自動更新結果，最多顯示 10 個相似漢字，寫錯時可復原上一畫。"],
       ["候選字資料直接查看", "選取漢字後顯示注音、拼音、部首、字形結構、筆畫數和 Unicode，並可複製或繼續查看動態筆順。"],
-      ["在瀏覽器本機辨識", "筆畫座標不會上傳到 JianFan.app 伺服器，公開 WebAssembly 元件會在瀏覽器中完成比對。"]
+      ["在瀏覽器本機辨識", studyCopy["zh-TW"].card]
     ],
     howTitle: "如何線上手寫查字",
     steps: ["用滑鼠、觸控螢幕或手寫筆在田字格中央逐畫寫下漢字。", "從自動更新的候選結果中選取最接近的字。", "查看注音、拼音與部首，或前往筆順頁面繼續查詢。", "要輸入多個字時，點選「加入輸入框」逐字拼接，輸入框下方會顯示整段注音與拼音，最後一次複製整段文字。"],
@@ -170,7 +172,7 @@ const content = {
       ["不依正確筆順也能辨識嗎？", "辨識會參考筆畫方向、位置和數量。少量筆順差異可能仍有候選，但依一般筆順、寫大並保持結構清楚通常更準確。"],
       ["支援繁體字和簡體字嗎？", "支援 9,000 多個常見繁體字與簡體字，少數罕用字、異體字或日本特有字形可能沒有結果。"],
       ["這是拍照辨識或手寫文字 OCR 嗎？", "不是。本頁一次辨識一個手寫漢字，不處理照片，也不辨識連續手寫句子。"],
-      ["手寫內容會上傳嗎？", "不會。筆畫比對在瀏覽器中執行，只會從遠端載入公開辨識元件及所選漢字的筆順資料。"]
+      ["手寫內容會上傳嗎？", studyCopy["zh-TW"].privacy]
     ],
     related: "相關漢字工具",
     relatedAria: "相關漢字與文字工具",
@@ -182,7 +184,7 @@ const content = {
     alternateNames: ["Chinese Handwriting Input", "Draw Chinese Character", "Chinese Character Lookup by Drawing", "Find Chinese Character by Drawing", "Search Chinese Characters by Drawing", "Draw Hanzi Online"],
     eyebrow: "DRAW HANZI · RECOGNIZE · LOOK UP",
     heading: "Chinese Handwriting Recognition",
-    lede: "Cannot pronounce or type a Chinese character? Draw its shape in the writing grid to get likely Hanzi matches, then check its meaning, Pinyin, radical and stroke order. Add each match to the text box to write a whole phrase.",
+    lede: "Draw a Chinese character to find its meaning, Pinyin and radical. Listen to Mandarin, watch the stroke order or save characters for a printable worksheet. To type a phrase, add each match to the text box.",
     toolTitle: "Draw one Chinese character in the grid",
     drawTitle: "Handwriting input",
     strokeCount: "{count} strokes drawn",
@@ -206,7 +208,6 @@ const content = {
     textCopy: "Copy",
     textClear: "Clear",
     textReading: "Pinyin",
-    meaning: "Meaning",
     radical: "Radical",
     structure: "Structure",
     structureLabels: {"single": "single component", "leftRight": "left–right", "topBottom": "top–bottom", "leftMiddleRight": "left–middle–right", "topMiddleBottom": "top–middle–bottom", "surround": "full enclosure", "surroundFromAbove": "enclosed from above", "surroundFromBelow": "enclosed from below", "surroundFromLeft": "enclosed from the left", "surroundFromUpperLeft": "enclosed from the upper left", "surroundFromUpperRight": "enclosed from the upper right", "surroundFromLowerLeft": "enclosed from the lower left"},
@@ -236,7 +237,7 @@ const content = {
     cards: [
       ["Live character candidates", "The list refreshes after each completed stroke and shows up to ten likely Hanzi. Undo the last stroke whenever the shape goes wrong."],
       ["Useful character details", "Choose a match to see its English meaning, common Pinyin readings, radical, structure, stroke count and Unicode, then copy it or open the animated stroke-order lookup."],
-      ["Recognition runs in your browser", "Stroke coordinates are not uploaded to JianFan.app. A public WebAssembly component performs the matching on your device."]
+      ["Recognition runs in your browser", studyCopy["en"].card]
     ],
     howTitle: "How to use Chinese handwriting input",
     steps: ["Draw one Chinese character in the centre of the grid, one stroke at a time.", "Choose the closest Hanzi from the automatically updated matches.", "Check its meaning and Pinyin, or continue to the animated stroke-order page.", "To type several characters, choose Add to text after each one; the Pinyin of the phrase appears below the text box, and you can copy it all at once."],
@@ -252,7 +253,7 @@ const content = {
       ["Does stroke order affect recognition?", "The matcher uses stroke direction, position and count. Small stroke-order differences may still work, but a large, clear character written in the usual order normally produces better matches."],
       ["Does it recognize Simplified and Traditional Chinese?", "It covers more than 9,000 common Simplified and Traditional characters. A few rare variants or Japanese-only forms may be unavailable."],
       ["Can it recognize a photo or a handwritten sentence?", "No. This tool recognizes one character drawn on the writing pad. It is not photo OCR or continuous handwriting recognition."],
-      ["Is my handwriting uploaded?", "No. Matching runs in the browser. Only the public recognition files and stroke-order data for a selected character are requested remotely."]
+      ["Is my handwriting uploaded?", studyCopy["en"].privacy]
     ],
     related: "Related Chinese tools",
     relatedAria: "Related Chinese character and text tools",
@@ -264,7 +265,7 @@ const content = {
     alternateNames: ["漢字手書き検索", "手書き漢字認識", "漢字を手書きで検索"],
     eyebrow: "手書き入力 · 漢字候補 · 読み方と筆順",
     heading: "漢字手書き検索",
-    lede: "読み方が分からず入力できない漢字を、見たままマスに書いて検索できます。候補から文字を選ぶと、中国語のピンイン、画数、Unicode、筆順を確認できます。候補を入力欄に追加すれば、続けて手書き入力することもできます。",
+    lede: "読み方が分からない中国語の漢字を、見たままマスに書いてください。候補を選ぶと、ピンインや画数、発音、筆順を確認できます。単語帳から練習プリントを作ったり、入力欄に漢字を追加して続けて書いたりできます。",
     toolTitle: "マスの中に漢字を1文字書いてください",
     drawTitle: "手書き入力",
     strokeCount: "{count}画入力",
@@ -317,7 +318,7 @@ const content = {
     cards: [
       ["書きながら候補を更新", "1画ごとに最大10文字の候補を表示します。書き間違えた場合は直前の1画だけを戻せます。"],
       ["読み方・画数・筆順へ", "候補を選ぶと中国語のピンイン、部首、構成、画数、Unicodeを表示し、そのままコピーまたは筆順検索できます。"],
-      ["ブラウザー内で認識", "筆画の座標は JianFan.app のサーバーへ送信されず、公開 WebAssembly コンポーネントが端末内で照合します。"]
+      ["ブラウザー内で認識", studyCopy["ja"].card]
     ],
     howTitle: "漢字を手書きで検索する方法",
     steps: ["マウスやタッチ操作で、マスの中央に漢字を1画ずつ書きます。", "自動更新される候補から最も近い漢字を選びます。", "中国語のピンインや画数を確認し、必要に応じて筆順を開きます。", "複数の字を入力するときは、「入力欄に追加」で1字ずつつなげ、最後にまとめてコピーします。"],
@@ -330,7 +331,7 @@ const content = {
       ["正しい筆順で書く必要がありますか？", "筆画の方向・位置・数を照合するため、一般的な筆順で大きくはっきり書くと精度が上がります。多少の違いでも候補が出る場合があります。"],
       ["日本語の漢字も検索できますか？", "中国語の簡体字・繁体字を中心に9,000字以上を収録しています。共通する漢字は検索できますが、日本独自の字体や一部の異体字は未収録の場合があります。"],
       ["写真や手書き文章を認識できますか？", "できません。手書きパッドに書いた漢字1文字を検索する機能で、写真OCRや文章の連続認識には対応していません。"],
-      ["手書きデータは送信されますか？", "送信されません。照合はブラウザー内で行い、公開認識ファイルと選択した文字の筆順データだけをリモートから取得します。"]
+      ["手書きデータは送信されますか？", studyCopy["ja"].privacy]
     ],
     related: "関連する漢字ツール",
     relatedAria: "関連する漢字・文字ツール",
@@ -342,7 +343,7 @@ const content = {
     alternateNames: ["한자 필기 인식", "손글씨 한자 찾기", "한자 그려서 찾기"],
     eyebrow: "손글씨 입력 · 한자 후보 · 병음과 필순",
     heading: "한자 필기 인식·손글씨 한자 찾기",
-    lede: "읽는 법을 몰라 입력하기 어려운 한자를 보이는 모양대로 칸 안에 써 보세요. 비슷한 후보를 고르면 중국어 병음, 획수, Unicode와 필순을 확인할 수 있습니다.고른 글자를 입력란에 추가하면 여러 글자를 이어서 입력할 수 있습니다.",
+    lede: "읽는 법을 모르는 중국어 한자를 보이는 대로 써 보세요. 후보를 고르면 병음과 획수를 확인하고 발음을 듣거나 필순을 볼 수 있습니다. 단어장에 모아 연습장을 만들거나 입력란에 한 글자씩 이어서 쓸 수도 있습니다.",
     toolTitle: "격자 안에 한자를 한 글자 써 보세요",
     drawTitle: "손글씨 입력",
     strokeCount: "{count}획 입력",
@@ -395,7 +396,7 @@ const content = {
     cards: [
       ["필획마다 후보 갱신", "한 획을 마칠 때마다 최대 10개의 비슷한 한자를 표시하며 잘못 쓴 경우 마지막 한 획만 되돌릴 수 있습니다."],
       ["병음·획수·필순 조회", "후보를 선택하면 중국어 병음, 부수, 구조, 획수와 Unicode를 확인하고 복사하거나 필순 페이지로 이동할 수 있습니다."],
-      ["브라우저에서 로컬 인식", "필획 좌표는 JianFan.app 서버로 전송되지 않으며 공개 WebAssembly 구성 요소가 기기에서 직접 비교합니다."]
+      ["브라우저에서 로컬 인식", studyCopy["ko"].card]
     ],
     howTitle: "손글씨로 한자 찾는 방법",
     steps: ["마우스나 터치로 격자 중앙에 한자를 한 획씩 씁니다.", "자동으로 바뀌는 후보 중 가장 가까운 한자를 선택합니다.", "중국어 병음과 획수를 확인하거나 필순 페이지를 엽니다.", "여러 글자를 입력할 때는 ‘입력란에 추가’로 한 글자씩 이어 붙인 뒤 한꺼번에 복사합니다."],
@@ -408,13 +409,19 @@ const content = {
       ["정확한 필순으로 써야 하나요?", "인식기는 필획 방향, 위치와 개수를 참고합니다. 조금 달라도 후보가 나올 수 있지만 일반적인 필순으로 크고 또렷하게 쓰면 더 정확합니다."],
       ["한국에서 쓰는 한자도 찾을 수 있나요?", "중국어 간체와 번체를 중심으로 9,000자 이상을 지원합니다. 공통 한자는 검색할 수 있지만 한국·일본 고유 자형이나 일부 이체자는 없을 수 있습니다."],
       ["사진이나 손글씨 문장도 인식하나요?", "아니요. 이 도구는 입력판에 쓴 한자 한 글자를 찾으며 사진 OCR이나 연속 문장 인식은 지원하지 않습니다."],
-      ["손글씨 데이터가 전송되나요?", "전송되지 않습니다. 후보 비교는 브라우저에서 실행되고 공개 인식 파일과 선택한 글자의 필순 데이터만 원격으로 요청합니다."]
+      ["손글씨 데이터가 전송되나요?", studyCopy["ko"].privacy]
     ],
     related: "관련 한자 도구",
     relatedAria: "관련 한자 및 텍스트 도구",
     footerText: "JianFan.app는 브라우저에서 실행되는 한자 필기 인식, 중국어 병음, 필순 및 텍스트 변환 도구를 제공합니다."
   }
 };
+
+for (const [locale, page] of Object.entries(content)) {
+  const copy = studyCopy[locale];
+  page.steps.push(copy.guide);
+  page.faqs.push(copy.faq, copy.teacher);
+}
 
 const relatedLabels = {
   "zh-CN": [[slug, "手写汉字识别"], ["photo-chinese-character-recognition", "在线拍照汉字识别"], ["chinese-character-lookup", "汉字查询与结构拆解"], ["chinese-stroke-order", "汉字笔顺查询"], ["chinese-to-pinyin", "汉字转拼音"], ["han-character-worksheet", "汉字练习纸"], ["character-counter", "在线字数统计"], ["japanese-chinese-kanji-converter", "日中汉字三体转换"], ["kanji-to-romaji", "日文汉字转罗马字"], ["japanese-characters", "日文字符复制"], ["word-to-txt", "Word 转 TXT"]],
@@ -501,6 +508,7 @@ ${alternates}
     <script src="/theme.js"></script>
     <script defer src="/vendor/pinyin-pro.js"></script>
     <script defer src="/traditional-pinyin.js"></script>
+    <script defer src="/handwriting-study.js"></script>
     <script defer src="/handwriting-recognition.js"></script>
     <!-- seo-schema:start -->
     <script type="application/ld+json">
@@ -509,7 +517,21 @@ ${JSON.stringify(buildSchema(locale, page), null, 2).split("\n").map((line) => `
     <!-- seo-schema:end -->`;
 }
 
+const icons = {
+  play: "M7 4l12 8-12 8z",
+  sound: "M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14",
+  bookmark: "M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z",
+  sheet: "M4 3h16v18H4z M4 12h16M12 3v18",
+  share: "M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"
+};
+
+function icon(name) {
+  return `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}" /></svg>`;
+}
+
 function buildPage(locale) {
+  const study = studyCopy[locale];
+  const { note, card, privacy, guide, faq, teacher, ...labels } = study;
   const meta = locales[locale];
   const page = content[locale];
   const localeOptions = Object.entries(locales)
@@ -568,33 +590,66 @@ ${localeOptions}
             <div class="handwriting-compose"><div class="handwriting-compose-head"><label for="handwritingText">${page.composeLabel}</label><button id="handwritingTextCopy" type="button" disabled>${page.textCopy}</button><button id="handwritingTextClear" type="button" disabled>${page.textClear}</button></div><input id="handwritingText" type="text" lang="${meta.lang}" autocomplete="off" spellcheck="false" maxlength="200" placeholder="${escapeHtml(page.composePlaceholder)}" /><p class="handwriting-compose-reading" id="handwritingTextReading" hidden><span>${page.textReading}</span><strong id="handwritingTextReadingValue"></strong></p></div>
             <div class="handwriting-samples"><span>${page.samples}</span>${sampleCharacters.map((character) => `<button type="button" data-handwriting-sample="${character}" aria-label="${escapeHtml(`${page.samples} ${character}`)}">${character}</button>`).join("")}</div>
             <p class="handwriting-hint">${page.drawHint}</p>
+            <p class="handwriting-hint study-note">${study.note}</p>
           </section>
 
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">${page.candidateTitle}</h3><p>${page.candidateHint}</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="${escapeHtml(page.candidateTitle)}"></div>
             <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">${page.candidateEmpty}</p>
+            <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>${page.resultTitle} ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>${page.remoteHint}</span><button id="handwritingRemoteLookup" type="button">${page.remoteAction}</button></div>
-            <article class="handwriting-result" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
-              <div class="handwriting-result-character" id="handwritingResultCharacter"></div>
+            <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
+              <div class="study-glyph">
+                <div class="handwriting-result-character"><span id="handwritingResultCharacter"></span><div id="studyAnimation" hidden></div></div>
+                <button type="button" id="studyPlay">${icon("play")}<span>${study.play}</span></button>
+              </div>
               <div class="handwriting-result-content">
-                <p class="section-kicker">${page.resultTitle}</p>
-                <h3 id="handwritingResultTitle">${page.resultTitle}</h3>
+                <div class="study-heading">
+                  <h3 id="handwritingResultTitle" tabindex="-1">${page.resultTitle}</h3>
+                  <button id="studySave" type="button" aria-pressed="false">${icon("bookmark")}<span>${study.save}</span></button>
+                </div>
                 <dl>
-${page.meaning ? `                  <div><dt>${page.meaning}</dt><dd id="handwritingResultMeaning">-</dd></div>\n` : ""}${page.zhuyin ? `                  <div><dt>${page.zhuyin}</dt><dd id="handwritingResultZhuyin">-</dd></div>\n` : ""}                  <div><dt>${page.pinyin}</dt><dd id="handwritingResultPinyin">-</dd></div>
+                  <div><dt>${page.pinyin}</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button">${icon("sound")}<span>${study.listen}</span></button></dd></div>
+${page.zhuyin ? `                  <div><dt>${page.zhuyin}</dt><dd id="handwritingResultZhuyin">-</dd></div>\n` : ""}                  <div id="studyDefinition" hidden><dt>${study.meaning}</dt><dd id="handwritingResultMeaning"></dd></div>
                   <div><dt>${page.radical}</dt><dd id="handwritingResultRadical">-</dd></div>
                   <div><dt>${page.structure}</dt><dd id="handwritingResultStructure">-</dd></div>
                   <div><dt>${page.strokes}</dt><dd id="handwritingResultStrokes">-</dd></div>
-                  <div><dt>${page.unicode}</dt><dd id="handwritingResultUnicode">-</dd></div>
+                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
                 </dl>
-                <div class="handwriting-result-actions">
-                  <button class="primary-action" id="handwritingCopy" type="button">${page.copy}</button>
-                  <a id="handwritingStrokeLink" href="${localizedPath(locale, "chinese-stroke-order")}">${page.strokeLink}</a>
-                  <a id="handwritingPinyinLink" href="${localizedPath(locale, "chinese-to-pinyin")}">${page.pinyinLink}</a>
-                  <a id="handwritingStructureLink" href="${localizedPath(locale, "chinese-character-lookup")}">${page.structureLink}</a>
-                </div>
               </div>
+              <div class="study-examples" hidden>
+                <div id="studyWords" hidden><span>${study.words}</span><div lang="zh"></div></div>
+                <div id="studySentence" hidden><span>${study.sentence}</span><div lang="zh"></div></div>
+              </div>
+              <div class="handwriting-result-actions">
+                <button class="primary-action" id="handwritingCopy" type="button">${page.copy}</button>
+                <a id="studySheet" href="${localizedPath(locale, "han-character-worksheet")}" target="_blank" rel="noopener">${icon("sheet")}${study.sheet}</a>
+                <button id="studyShare" type="button" aria-controls="studySharePanel" aria-expanded="false">${icon("share")}${study.share}</button>
+                <a id="handwritingStrokeLink" href="${localizedPath(locale, "chinese-stroke-order")}">${page.strokeLink}</a>
+                <a id="handwritingPinyinLink" href="${localizedPath(locale, "chinese-to-pinyin")}">${page.pinyinLink}</a>
+                <a id="handwritingStructureLink" href="${localizedPath(locale, "chinese-character-lookup")}">${page.structureLink}</a>
+              </div>
+              <div id="studySharePanel" hidden>
+                <button type="button" id="studyLink">${study.link}</button>
+                <button type="button" id="studyEmbed">${study.embed}</button>
+                <button type="button" id="studyWidget">${study.widget}</button>
+                <input type="text" id="studyShareText" readonly aria-label="${study.share}" />
+              </div>
+              <p class="study-message" role="status" id="studyMessage"></p>
+              <p class="study-message" id="studyFrameNote" hidden>${study.frameNote}</p>
+              <a id="studyOpen" hidden target="_blank" rel="noopener" href="${localizedPath(locale, slug)}">JianFan.app · ${study.open} ↗</a>
             </article>
+            <section class="study-book" id="studyBook" aria-labelledby="studyBookTitle" hidden>
+              <div class="study-heading">
+                <h3 id="studyBookTitle">${study.notebook} <small id="studyCount"></small></h3>
+                <a id="studyPractice" href="${localizedPath(locale, "han-character-worksheet")}" target="_blank" rel="noopener">${icon("sheet")}${study.practice}</a>
+              </div>
+              <div id="studyList"></div>
+              <p id="studyStorage">${study.local}</p>
+            </section>
+            <script type="application/json" id="studyLabels">${JSON.stringify(labels)}</script>
+            <script type="application/json" id="handwritingLookupShards">${JSON.stringify(shards)}</script>
             <script type="application/json" id="handwritingStructureLabels">${JSON.stringify(page.structureLabels)}</script>
           </section>
         </div>

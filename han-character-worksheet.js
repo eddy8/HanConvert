@@ -606,16 +606,19 @@
     }
     window.print();
   });
+  // A saved list travels in the fragment, outside HTTP requests and referrers.
+  const practice = new URLSearchParams(window.location.hash.slice(1)).get("practice");
   elements.localeSelect.addEventListener("change", () => {
     const locale = elements.localeSelect.value;
     localStorage.setItem("jianfan-locale", locale);
     localStorage.setItem("jianfan-locale-manual", "1");
     const characters = core.extractHanCharacters(elements.input.value, { dedupe: false }).join("");
     const searchParams = new URLSearchParams(window.location.search);
-    if (characters) searchParams.set("character", characters);
+    if (characters && !practice) searchParams.set("character", characters);
     else searchParams.delete("character");
     const query = searchParams.size ? `?${searchParams.toString()}` : "";
-    window.location.assign(`/${localePrefixes[locale]}han-character-worksheet/${query}`);
+    const fragment = practice && characters ? "#practice=" + encodeURIComponent(characters) : "";
+    window.location.assign(`/${localePrefixes[locale]}han-character-worksheet/${query}${fragment}`);
   });
 
   const searchParams = new URLSearchParams(window.location.search);
@@ -628,7 +631,7 @@
   if (["0", "1"].includes(searchParams.get("pinyin"))) elements.showPinyin.checked = searchParams.get("pinyin") === "1";
   if (["0", "1"].includes(searchParams.get("strokes"))) elements.showStrokeOrder.checked = searchParams.get("strokes") === "1";
   updateControlReadouts();
-  const requestedCharacters = searchParams.get("character");
+  const requestedCharacters = practice || searchParams.get("character");
   elements.input.value = core.extractHanCharacters(requestedCharacters || "", { dedupe: false }).join("") || body.dataset.sampleText;
   renderWorksheet();
   if (!useJapaneseStandard) {

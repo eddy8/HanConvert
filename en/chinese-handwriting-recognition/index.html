@@ -21,6 +21,7 @@
     <script src="/theme.js"></script>
     <script defer src="/vendor/pinyin-pro.js"></script>
     <script defer src="/traditional-pinyin.js"></script>
+    <script defer src="/handwriting-study.js"></script>
     <script defer src="/handwriting-recognition.js"></script>
     <!-- seo-schema:start -->
     <script type="application/ld+json">
@@ -100,6 +101,11 @@
                 "@type": "HowToStep",
                 "position": 4,
                 "text": "To type several characters, choose Add to text after each one; the Pinyin of the phrase appears below the text box, and you can copy it all at once."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "text": "Choose Listen to hear Mandarin or Play strokes to watch the character being written. Some characters also have example words and sentences. Tap a word to hear it."
               }
             ]
           },
@@ -192,7 +198,23 @@
                 "name": "Is my handwriting uploaded?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Matching runs in the browser. Only the public recognition files and stroke-order data for a selected character are requested remotely."
+                  "text": "Recognition starts on your device. If there are no local matches or you request remote recognition, JianFan.app forwards the current character’s stroke coordinates to a third party. Playing an animation loads public stroke data for that character. Online voices may send the spoken text to your speech provider."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a worksheet from handwritten characters?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Practice writing for one character, or save up to 40 different characters and choose Make worksheet. Clearing browser data removes your saved list. Shared cards include only the selected character, without handwriting or your list."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I add the writing pad to a class website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select a character and open Share card. Choose Embed card for a single character or Embed writing pad for an interactive lookup. Paste the code into a page that allows iframes. Embedded recognition runs locally and cannot access your saved list."
                 }
               }
             ]
@@ -219,7 +241,7 @@
     </header>
     <main id="main">
       <section class="tool-hero handwriting-tool-hero" aria-labelledby="pageTitle">
-        <div><p class="section-kicker">DRAW HANZI · RECOGNIZE · LOOK UP</p><h1 id="pageTitle">Chinese Handwriting Recognition</h1><p class="lede">Cannot pronounce or type a Chinese character? Draw its shape in the writing grid to get likely Hanzi matches, then check its meaning, Pinyin, radical and stroke order. Add each match to the text box to write a whole phrase.</p></div>
+        <div><p class="section-kicker">DRAW HANZI · RECOGNIZE · LOOK UP</p><h1 id="pageTitle">Chinese Handwriting Recognition</h1><p class="lede">Draw a Chinese character to find its meaning, Pinyin and radical. Listen to Mandarin, watch the stroke order or save characters for a printable worksheet. To type a phrase, add each match to the text box.</p></div>
         <div class="handwriting-hero-signal" aria-hidden="true"><span>?</span><i></i><strong>漢</strong></div>
       </section>
 
@@ -247,34 +269,66 @@
             <div class="handwriting-compose"><div class="handwriting-compose-head"><label for="handwritingText">Your text</label><button id="handwritingTextCopy" type="button" disabled>Copy</button><button id="handwritingTextClear" type="button" disabled>Clear</button></div><input id="handwritingText" type="text" lang="en" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Select a candidate, then Add to text to write a phrase" /><p class="handwriting-compose-reading" id="handwritingTextReading" hidden><span>Pinyin</span><strong id="handwritingTextReadingValue"></strong></p></div>
             <div class="handwriting-samples"><span>Try a sample</span><button type="button" data-handwriting-sample="人" aria-label="Try a sample 人">人</button><button type="button" data-handwriting-sample="大" aria-label="Try a sample 大">大</button><button type="button" data-handwriting-sample="木" aria-label="Try a sample 木">木</button><button type="button" data-handwriting-sample="中" aria-label="Try a sample 中">中</button></div>
             <p class="handwriting-hint">Write large and near the centre. Following the usual stroke order improves recognition.</p>
+            <p class="handwriting-hint study-note">If local matching finds no candidates or you choose remote recognition, we forward stroke coordinates to a third party. Speech may use an online voice.</p>
           </section>
 
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">Character matches</h3><p>Matches update after every stroke. Select the character that best fits your drawing.</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="Character matches"></div>
             <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">Draw the first stroke to see likely Chinese characters.</p>
+            <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>Character details ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>Results not right?</span><button id="handwritingRemoteLookup" type="button">Try remote recognition</button></div>
-            <article class="handwriting-result" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
-              <div class="handwriting-result-character" id="handwritingResultCharacter"></div>
+            <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
+              <div class="study-glyph">
+                <div class="handwriting-result-character"><span id="handwritingResultCharacter"></span><div id="studyAnimation" hidden></div></div>
+                <button type="button" id="studyPlay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" /></svg><span>Play strokes</span></button>
+              </div>
               <div class="handwriting-result-content">
-                <p class="section-kicker">Character details</p>
-                <h3 id="handwritingResultTitle">Character details</h3>
+                <div class="study-heading">
+                  <h3 id="handwritingResultTitle" tabindex="-1">Character details</h3>
+                  <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>Save character</span></button>
+                </div>
                 <dl>
-                  <div><dt>Meaning</dt><dd id="handwritingResultMeaning">-</dd></div>
-                  <div><dt>Pinyin</dt><dd id="handwritingResultPinyin">-</dd></div>
+                  <div><dt>Pinyin</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>Listen</span></button></dd></div>
+                  <div id="studyDefinition" hidden><dt>Meaning</dt><dd id="handwritingResultMeaning"></dd></div>
                   <div><dt>Radical</dt><dd id="handwritingResultRadical">-</dd></div>
                   <div><dt>Structure</dt><dd id="handwritingResultStructure">-</dd></div>
                   <div><dt>Stroke count</dt><dd id="handwritingResultStrokes">-</dd></div>
                   <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
                 </dl>
-                <div class="handwriting-result-actions">
-                  <button class="primary-action" id="handwritingCopy" type="button">Copy character</button>
-                  <a id="handwritingStrokeLink" href="/en/chinese-stroke-order/">View stroke order</a>
-                  <a id="handwritingPinyinLink" href="/en/chinese-to-pinyin/">Check Pinyin</a>
-                  <a id="handwritingStructureLink" href="/en/chinese-character-lookup/">View structure</a>
-                </div>
               </div>
+              <div class="study-examples" hidden>
+                <div id="studyWords" hidden><span>Words</span><div lang="zh"></div></div>
+                <div id="studySentence" hidden><span>Example</span><div lang="zh"></div></div>
+              </div>
+              <div class="handwriting-result-actions">
+                <button class="primary-action" id="handwritingCopy" type="button">Copy character</button>
+                <a id="studySheet" href="/en/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>Practice writing</a>
+                <button id="studyShare" type="button" aria-controls="studySharePanel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2" /></svg>Share card</button>
+                <a id="handwritingStrokeLink" href="/en/chinese-stroke-order/">View stroke order</a>
+                <a id="handwritingPinyinLink" href="/en/chinese-to-pinyin/">Check Pinyin</a>
+                <a id="handwritingStructureLink" href="/en/chinese-character-lookup/">View structure</a>
+              </div>
+              <div id="studySharePanel" hidden>
+                <button type="button" id="studyLink">Copy link</button>
+                <button type="button" id="studyEmbed">Embed card</button>
+                <button type="button" id="studyWidget">Embed writing pad</button>
+                <input type="text" id="studyShareText" readonly aria-label="Share card" />
+              </div>
+              <p class="study-message" role="status" id="studyMessage"></p>
+              <p class="study-message" id="studyFrameNote" hidden>Speech may use an online voice.</p>
+              <a id="studyOpen" hidden target="_blank" rel="noopener" href="/en/chinese-handwriting-recognition/">JianFan.app · Draw a character ↗</a>
             </article>
+            <section class="study-book" id="studyBook" aria-labelledby="studyBookTitle" hidden>
+              <div class="study-heading">
+                <h3 id="studyBookTitle">Saved characters <small id="studyCount"></small></h3>
+                <a id="studyPractice" href="/en/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>Make worksheet</a>
+              </div>
+              <div id="studyList"></div>
+              <p id="studyStorage">Stored in this browser. Tap a character to review it.</p>
+            </section>
+            <script type="application/json" id="studyLabels">{"listen":"Listen","play":"Play strokes","stop":"Stop","save":"Save character","saved":"Saved","remove":"Remove from saved characters","notebook":"Saved characters","local":"Stored in this browser. Tap a character to review it.","practice":"Make worksheet","sheet":"Practice writing","share":"Share card","link":"Copy link","embed":"Embed card","widget":"Embed writing pad","frameNote":"Speech may use an online voice.","shared":"Card link copied","embedded":"Embed code copied","meaning":"Meaning","gloss":"Meaning","words":"Words","sentence":"Example","open":"Draw a character","voiceError":"No audio. Check that a Mandarin voice is installed on your device.","strokeError":"Stroke data unavailable. Retry or open the stroke order page.","full":"Remove a saved character to make room for another.","temporary":"Storage unavailable. Saved characters will be lost on reload.","copyError":"Copy failed. Select and copy the text below."}</script>
+            <script type="application/json" id="handwritingLookupShards">["2e","34","35","37","38","39","3b","3c","3f","43","45","46","47","48","49","4c","4d","4e","4f","50","51","52","53","54","55","56","57","58","59","5a","5b","5c","5d","5e","5f","60","61","62","63","64","65","66","67","68","69","6a","6b","6c","6d","6e","6f","70","71","72","73","74","75","76","77","78","79","7a","7b","7c","7d","7e","7f","80","81","82","83","84","85","86","87","88","89","8a","8b","8c","8d","8e","8f","90","91","92","93","94","95","96","97","98","99","9a","9b","9c","9d","9e","9f"]</script>
             <script type="application/json" id="handwritingStructureLabels">{"single":"single component","leftRight":"left–right","topBottom":"top–bottom","leftMiddleRight":"left–middle–right","topMiddleBottom":"top–middle–bottom","surround":"full enclosure","surroundFromAbove":"enclosed from above","surroundFromBelow":"enclosed from below","surroundFromLeft":"enclosed from the left","surroundFromUpperLeft":"enclosed from the upper left","surroundFromUpperRight":"enclosed from the upper right","surroundFromLowerLeft":"enclosed from the lower left"}</script>
           </section>
         </div>
@@ -285,13 +339,14 @@
         <div class="seo-grid">
           <article><h3>Live character candidates</h3><p>The list refreshes after each completed stroke and shows up to ten likely Hanzi. Undo the last stroke whenever the shape goes wrong.</p></article>
           <article><h3>Useful character details</h3><p>Choose a match to see its English meaning, common Pinyin readings, radical, structure, stroke count and Unicode, then copy it or open the animated stroke-order lookup.</p></article>
-          <article><h3>Recognition runs in your browser</h3><p>Stroke coordinates are not uploaded to JianFan.app. A public WebAssembly component performs the matching on your device.</p></article>
+          <article><h3>Recognition runs in your browser</h3><p>Matching starts in your browser. Stroke coordinates are sent only if there are no local matches or you choose remote recognition.</p></article>
         </div>
         <section class="word-howto" aria-labelledby="handwritingHowTitle"><h2 id="handwritingHowTitle">How to use Chinese handwriting input</h2><ol>
             <li>Draw one Chinese character in the centre of the grid, one stroke at a time.</li>
             <li>Choose the closest Hanzi from the automatically updated matches.</li>
             <li>Check its meaning and Pinyin, or continue to the animated stroke-order page.</li>
             <li>To type several characters, choose Add to text after each one; the Pinyin of the phrase appears below the text box, and you can copy it all at once.</li>
+            <li>Choose Listen to hear Mandarin or Play strokes to watch the character being written. Some characters also have example words and sentences. Tap a word to hear it.</li>
           </ol></section>
         <section class="pinyin-faq" aria-labelledby="handwritingFaqTitle"><h2 id="handwritingFaqTitle">Chinese handwriting recognition questions</h2>
           <details><summary>How do I find the Pinyin of a character I cannot read?</summary><p>Draw the character and select the closest candidate. The result shows its English meaning, Pinyin, radical, structure, total strokes and Unicode, with a link to stroke order.</p></details>
@@ -304,7 +359,9 @@
           <details><summary>Does stroke order affect recognition?</summary><p>The matcher uses stroke direction, position and count. Small stroke-order differences may still work, but a large, clear character written in the usual order normally produces better matches.</p></details>
           <details><summary>Does it recognize Simplified and Traditional Chinese?</summary><p>It covers more than 9,000 common Simplified and Traditional characters. A few rare variants or Japanese-only forms may be unavailable.</p></details>
           <details><summary>Can it recognize a photo or a handwritten sentence?</summary><p>No. This tool recognizes one character drawn on the writing pad. It is not photo OCR or continuous handwriting recognition.</p></details>
-          <details><summary>Is my handwriting uploaded?</summary><p>No. Matching runs in the browser. Only the public recognition files and stroke-order data for a selected character are requested remotely.</p></details>
+          <details><summary>Is my handwriting uploaded?</summary><p>Recognition starts on your device. If there are no local matches or you request remote recognition, JianFan.app forwards the current character’s stroke coordinates to a third party. Playing an animation loads public stroke data for that character. Online voices may send the spoken text to your speech provider.</p></details>
+          <details><summary>How do I make a worksheet from handwritten characters?</summary><p>Choose Practice writing for one character, or save up to 40 different characters and choose Make worksheet. Clearing browser data removes your saved list. Shared cards include only the selected character, without handwriting or your list.</p></details>
+          <details><summary>Can I add the writing pad to a class website?</summary><p>Select a character and open Share card. Choose Embed card for a single character or Embed writing pad for an interactive lookup. Paste the code into a page that allows iframes. Embedded recognition runs locally and cannot access your saved list.</p></details>
         </section>
         <p class="section-kicker pinyin-related-kicker">Related Chinese tools</p>
         <nav class="landing-links" aria-label="Related Chinese character and text tools">

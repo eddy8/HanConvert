@@ -21,6 +21,7 @@
     <script src="/theme.js"></script>
     <script defer src="/vendor/pinyin-pro.js"></script>
     <script defer src="/traditional-pinyin.js"></script>
+    <script defer src="/handwriting-study.js"></script>
     <script defer src="/handwriting-recognition.js"></script>
     <!-- seo-schema:start -->
     <script type="application/ld+json">
@@ -97,6 +98,11 @@
                 "@type": "HowToStep",
                 "position": 4,
                 "text": "여러 글자를 입력할 때는 ‘입력란에 추가’로 한 글자씩 이어 붙인 뒤 한꺼번에 복사합니다."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "text": "‘발음 듣기’로 중국어 발음을 듣고 ‘필순 재생’으로 쓰는 순서를 확인하세요. 일부 글자에는 단어와 예문이 있습니다. 단어를 누르면 발음을 들을 수 있습니다."
               }
             ]
           },
@@ -165,7 +171,23 @@
                 "name": "손글씨 데이터가 전송되나요?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "전송되지 않습니다. 후보 비교는 브라우저에서 실행되고 공개 인식 파일과 선택한 글자의 필순 데이터만 원격으로 요청합니다."
+                  "text": "기기에서 먼저 인식합니다. 후보가 없거나 온라인 인식을 선택하면 해당 글자의 획 좌표를 이 사이트를 통해 외부 인식 서비스로 보냅니다. 필순 재생 시 해당 글자의 공개 데이터를 불러옵니다. 온라인 음성은 읽을 내용을 음성 서비스에 보낼 수 있습니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "찾은 한자를 한꺼번에 연습할 수 있나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "‘이 글자 연습’으로 한 글자를 연습하거나 단어장에서 ‘연습장 만들기’를 누르세요. 서로 다른 글자를 최대 40자까지 저장할 수 있으며 브라우저 데이터를 지우면 단어장도 삭제됩니다. 공유 카드에는 선택한 한 글자만 포함됩니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "수업용 사이트에 필기판을 넣을 수 있나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "한자를 고르고 ‘글자 카드 공유’에서 ‘글자 카드 삽입’ 또는 ‘필기판 삽입’을 누르세요. 복사한 코드를 iframe을 지원하는 페이지에 붙여 넣으면 됩니다. 삽입된 도구는 기기에서만 인식하며 단어장을 읽지 않습니다."
                 }
               }
             ]
@@ -192,7 +214,7 @@
     </header>
     <main id="main">
       <section class="tool-hero handwriting-tool-hero" aria-labelledby="pageTitle">
-        <div><p class="section-kicker">손글씨 입력 · 한자 후보 · 병음과 필순</p><h1 id="pageTitle">한자 필기 인식·손글씨 한자 찾기</h1><p class="lede">읽는 법을 몰라 입력하기 어려운 한자를 보이는 모양대로 칸 안에 써 보세요. 비슷한 후보를 고르면 중국어 병음, 획수, Unicode와 필순을 확인할 수 있습니다.고른 글자를 입력란에 추가하면 여러 글자를 이어서 입력할 수 있습니다.</p></div>
+        <div><p class="section-kicker">손글씨 입력 · 한자 후보 · 병음과 필순</p><h1 id="pageTitle">한자 필기 인식·손글씨 한자 찾기</h1><p class="lede">읽는 법을 모르는 중국어 한자를 보이는 대로 써 보세요. 후보를 고르면 병음과 획수를 확인하고 발음을 듣거나 필순을 볼 수 있습니다. 단어장에 모아 연습장을 만들거나 입력란에 한 글자씩 이어서 쓸 수도 있습니다.</p></div>
         <div class="handwriting-hero-signal" aria-hidden="true"><span>?</span><i></i><strong>漢</strong></div>
       </section>
 
@@ -220,33 +242,66 @@
             <div class="handwriting-compose"><div class="handwriting-compose-head"><label for="handwritingText">입력한 글자</label><button id="handwritingTextCopy" type="button" disabled>복사</button><button id="handwritingTextClear" type="button" disabled>지우기</button></div><input id="handwritingText" type="text" lang="ko" autocomplete="off" spellcheck="false" maxlength="200" placeholder="후보를 고른 뒤 ‘입력란에 추가’로 이어서 입력" /><p class="handwriting-compose-reading" id="handwritingTextReading" hidden><span>병음</span><strong id="handwritingTextReadingValue"></strong></p></div>
             <div class="handwriting-samples"><span>예시</span><button type="button" data-handwriting-sample="人" aria-label="예시 人">人</button><button type="button" data-handwriting-sample="大" aria-label="예시 大">大</button><button type="button" data-handwriting-sample="木" aria-label="예시 木">木</button><button type="button" data-handwriting-sample="中" aria-label="예시 中">中</button></div>
             <p class="handwriting-hint">글자를 중앙에 크게 쓰고 일반적인 필순에 따라 한 획씩 또렷하게 입력하세요.</p>
+            <p class="handwriting-hint study-note">기기에서 후보를 찾지 못하거나 온라인 인식을 선택하면 획 좌표를 이 사이트를 통해 외부 인식 서비스로 보냅니다. 발음 듣기는 온라인 음성을 사용할 수 있습니다.</p>
           </section>
 
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">인식 후보 한자</h3><p>한 획을 마칠 때마다 후보가 바뀝니다. 가장 비슷한 한자를 선택하세요.</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="인식 후보 한자"></div>
             <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">첫 획을 쓰면 한자 후보가 여기에 표시됩니다.</p>
+            <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>한자 정보 ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>인식 결과가 정확하지 않나요?</span><button id="handwritingRemoteLookup" type="button">온라인 인식 시도</button></div>
-            <article class="handwriting-result" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
-              <div class="handwriting-result-character" id="handwritingResultCharacter"></div>
+            <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
+              <div class="study-glyph">
+                <div class="handwriting-result-character"><span id="handwritingResultCharacter"></span><div id="studyAnimation" hidden></div></div>
+                <button type="button" id="studyPlay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" /></svg><span>필순 재생</span></button>
+              </div>
               <div class="handwriting-result-content">
-                <p class="section-kicker">한자 정보</p>
-                <h3 id="handwritingResultTitle">한자 정보</h3>
+                <div class="study-heading">
+                  <h3 id="handwritingResultTitle" tabindex="-1">한자 정보</h3>
+                  <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>단어장에 추가</span></button>
+                </div>
                 <dl>
-                  <div><dt>중국어 병음</dt><dd id="handwritingResultPinyin">-</dd></div>
+                  <div><dt>중국어 병음</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>발음 듣기</span></button></dd></div>
+                  <div id="studyDefinition" hidden><dt>뜻</dt><dd id="handwritingResultMeaning"></dd></div>
                   <div><dt>부수</dt><dd id="handwritingResultRadical">-</dd></div>
                   <div><dt>구조</dt><dd id="handwritingResultStructure">-</dd></div>
                   <div><dt>총 획수</dt><dd id="handwritingResultStrokes">-</dd></div>
                   <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
                 </dl>
-                <div class="handwriting-result-actions">
-                  <button class="primary-action" id="handwritingCopy" type="button">한자 복사</button>
-                  <a id="handwritingStrokeLink" href="/ko/chinese-stroke-order/">필순 보기</a>
-                  <a id="handwritingPinyinLink" href="/ko/chinese-to-pinyin/">병음 조회</a>
-                  <a id="handwritingStructureLink" href="/ko/chinese-character-lookup/">구조 보기</a>
-                </div>
               </div>
+              <div class="study-examples" hidden>
+                <div id="studyWords" hidden><span>단어</span><div lang="zh"></div></div>
+                <div id="studySentence" hidden><span>예문</span><div lang="zh"></div></div>
+              </div>
+              <div class="handwriting-result-actions">
+                <button class="primary-action" id="handwritingCopy" type="button">한자 복사</button>
+                <a id="studySheet" href="/ko/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>이 글자 연습</a>
+                <button id="studyShare" type="button" aria-controls="studySharePanel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2" /></svg>글자 카드 공유</button>
+                <a id="handwritingStrokeLink" href="/ko/chinese-stroke-order/">필순 보기</a>
+                <a id="handwritingPinyinLink" href="/ko/chinese-to-pinyin/">병음 조회</a>
+                <a id="handwritingStructureLink" href="/ko/chinese-character-lookup/">구조 보기</a>
+              </div>
+              <div id="studySharePanel" hidden>
+                <button type="button" id="studyLink">링크 복사</button>
+                <button type="button" id="studyEmbed">글자 카드 삽입</button>
+                <button type="button" id="studyWidget">필기판 삽입</button>
+                <input type="text" id="studyShareText" readonly aria-label="글자 카드 공유" />
+              </div>
+              <p class="study-message" role="status" id="studyMessage"></p>
+              <p class="study-message" id="studyFrameNote" hidden>발음 듣기는 온라인 음성을 사용할 수 있습니다.</p>
+              <a id="studyOpen" hidden target="_blank" rel="noopener" href="/ko/chinese-handwriting-recognition/">JianFan.app · 손글씨로 찾기 ↗</a>
             </article>
+            <section class="study-book" id="studyBook" aria-labelledby="studyBookTitle" hidden>
+              <div class="study-heading">
+                <h3 id="studyBookTitle">단어장 <small id="studyCount"></small></h3>
+                <a id="studyPractice" href="/ko/han-character-worksheet/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M4 12h16M12 3v18" /></svg>연습장 만들기</a>
+              </div>
+              <div id="studyList"></div>
+              <p id="studyStorage">이 브라우저에만 저장됩니다. 글자를 눌러 복습하세요.</p>
+            </section>
+            <script type="application/json" id="studyLabels">{"listen":"발음 듣기","play":"필순 재생","stop":"정지","save":"단어장에 추가","saved":"저장됨","remove":"단어장에서 삭제","notebook":"단어장","local":"이 브라우저에만 저장됩니다. 글자를 눌러 복습하세요.","practice":"연습장 만들기","sheet":"이 글자 연습","share":"글자 카드 공유","link":"링크 복사","embed":"글자 카드 삽입","widget":"필기판 삽입","frameNote":"발음 듣기는 온라인 음성을 사용할 수 있습니다.","shared":"카드 링크를 복사했습니다","embedded":"삽입 코드를 복사했습니다","meaning":"뜻","gloss":"영어 뜻","words":"단어","sentence":"예문","open":"손글씨로 찾기","voiceError":"재생할 수 없습니다. 기기에 중국어 음성이 설치되어 있는지 확인하세요.","strokeError":"필순을 불러오지 못했습니다. 다시 시도하거나 필순 페이지를 여세요.","full":"단어장이 가득 찼습니다. 먼저 한 글자를 삭제하세요.","temporary":"저장할 수 없습니다. 새로고침하면 단어장이 사라집니다.","copyError":"아래 내용을 직접 복사하세요."}</script>
+            <script type="application/json" id="handwritingLookupShards">["2e","34","35","37","38","39","3b","3c","3f","43","45","46","47","48","49","4c","4d","4e","4f","50","51","52","53","54","55","56","57","58","59","5a","5b","5c","5d","5e","5f","60","61","62","63","64","65","66","67","68","69","6a","6b","6c","6d","6e","6f","70","71","72","73","74","75","76","77","78","79","7a","7b","7c","7d","7e","7f","80","81","82","83","84","85","86","87","88","89","8a","8b","8c","8d","8e","8f","90","91","92","93","94","95","96","97","98","99","9a","9b","9c","9d","9e","9f"]</script>
             <script type="application/json" id="handwritingStructureLabels">{"single":"독체자","leftRight":"좌우 구조","topBottom":"상하 구조","leftMiddleRight":"좌중우 구조","topMiddleBottom":"상중하 구조","surround":"에운 구조","surroundFromAbove":"위 감싸기","surroundFromBelow":"아래 감싸기","surroundFromLeft":"왼쪽 감싸기","surroundFromUpperLeft":"왼쪽 위 감싸기","surroundFromUpperRight":"오른쪽 위 감싸기","surroundFromLowerLeft":"왼쪽 아래 감싸기"}</script>
           </section>
         </div>
@@ -257,13 +312,14 @@
         <div class="seo-grid">
           <article><h3>필획마다 후보 갱신</h3><p>한 획을 마칠 때마다 최대 10개의 비슷한 한자를 표시하며 잘못 쓴 경우 마지막 한 획만 되돌릴 수 있습니다.</p></article>
           <article><h3>병음·획수·필순 조회</h3><p>후보를 선택하면 중국어 병음, 부수, 구조, 획수와 Unicode를 확인하고 복사하거나 필순 페이지로 이동할 수 있습니다.</p></article>
-          <article><h3>브라우저에서 로컬 인식</h3><p>필획 좌표는 JianFan.app 서버로 전송되지 않으며 공개 WebAssembly 구성 요소가 기기에서 직접 비교합니다.</p></article>
+          <article><h3>브라우저에서 로컬 인식</h3><p>먼저 브라우저에서 인식합니다. 후보가 없거나 온라인 인식을 선택할 때만 획 좌표를 전송합니다.</p></article>
         </div>
         <section class="word-howto" aria-labelledby="handwritingHowTitle"><h2 id="handwritingHowTitle">손글씨로 한자 찾는 방법</h2><ol>
             <li>마우스나 터치로 격자 중앙에 한자를 한 획씩 씁니다.</li>
             <li>자동으로 바뀌는 후보 중 가장 가까운 한자를 선택합니다.</li>
             <li>중국어 병음과 획수를 확인하거나 필순 페이지를 엽니다.</li>
             <li>여러 글자를 입력할 때는 ‘입력란에 추가’로 한 글자씩 이어 붙인 뒤 한꺼번에 복사합니다.</li>
+            <li>‘발음 듣기’로 중국어 발음을 듣고 ‘필순 재생’으로 쓰는 순서를 확인하세요. 일부 글자에는 단어와 예문이 있습니다. 단어를 누르면 발음을 들을 수 있습니다.</li>
           </ol></section>
         <section class="pinyin-faq" aria-labelledby="handwritingFaqTitle"><h2 id="handwritingFaqTitle">한자 필기 인식 자주 묻는 질문</h2>
           <details><summary>모르는 중국 한자의 병음은 어떻게 찾나요?</summary><p>한자를 손으로 쓰고 가장 비슷한 후보를 고르면 병음, 총 획수, Unicode가 표시되고 필순과 글자 구조도 이어서 볼 수 있습니다.</p></details>
@@ -273,7 +329,9 @@
           <details><summary>정확한 필순으로 써야 하나요?</summary><p>인식기는 필획 방향, 위치와 개수를 참고합니다. 조금 달라도 후보가 나올 수 있지만 일반적인 필순으로 크고 또렷하게 쓰면 더 정확합니다.</p></details>
           <details><summary>한국에서 쓰는 한자도 찾을 수 있나요?</summary><p>중국어 간체와 번체를 중심으로 9,000자 이상을 지원합니다. 공통 한자는 검색할 수 있지만 한국·일본 고유 자형이나 일부 이체자는 없을 수 있습니다.</p></details>
           <details><summary>사진이나 손글씨 문장도 인식하나요?</summary><p>아니요. 이 도구는 입력판에 쓴 한자 한 글자를 찾으며 사진 OCR이나 연속 문장 인식은 지원하지 않습니다.</p></details>
-          <details><summary>손글씨 데이터가 전송되나요?</summary><p>전송되지 않습니다. 후보 비교는 브라우저에서 실행되고 공개 인식 파일과 선택한 글자의 필순 데이터만 원격으로 요청합니다.</p></details>
+          <details><summary>손글씨 데이터가 전송되나요?</summary><p>기기에서 먼저 인식합니다. 후보가 없거나 온라인 인식을 선택하면 해당 글자의 획 좌표를 이 사이트를 통해 외부 인식 서비스로 보냅니다. 필순 재생 시 해당 글자의 공개 데이터를 불러옵니다. 온라인 음성은 읽을 내용을 음성 서비스에 보낼 수 있습니다.</p></details>
+          <details><summary>찾은 한자를 한꺼번에 연습할 수 있나요?</summary><p>‘이 글자 연습’으로 한 글자를 연습하거나 단어장에서 ‘연습장 만들기’를 누르세요. 서로 다른 글자를 최대 40자까지 저장할 수 있으며 브라우저 데이터를 지우면 단어장도 삭제됩니다. 공유 카드에는 선택한 한 글자만 포함됩니다.</p></details>
+          <details><summary>수업용 사이트에 필기판을 넣을 수 있나요?</summary><p>한자를 고르고 ‘글자 카드 공유’에서 ‘글자 카드 삽입’ 또는 ‘필기판 삽입’을 누르세요. 복사한 코드를 iframe을 지원하는 페이지에 붙여 넣으면 됩니다. 삽입된 도구는 기기에서만 인식하며 단어장을 읽지 않습니다.</p></details>
         </section>
         <p class="section-kicker pinyin-related-kicker">관련 한자 도구</p>
         <nav class="landing-links" aria-label="관련 한자 및 텍스트 도구">
