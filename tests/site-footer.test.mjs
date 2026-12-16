@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -40,4 +40,23 @@ test("keeps runtime footer translations aligned with static HTML", async () => {
   for (const [, footerText] of locales) {
     assert.ok(appSource.includes(`footerText: "${footerText}"`));
   }
+});
+
+test("information pages link to available tools, sources and localized footer pages", async () => {
+  const slugs = ["about", "contact", "data-sources", "privacy", "terms"];
+  const targets = new Set();
+  for (const [prefix] of locales) {
+    for (const slug of slugs) {
+      const page = path.join(prefix, slug, "index.html");
+      const html = await readFile(path.join(projectRoot, page), "utf8");
+      const footer = html.match(/<nav class="footer-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      const current = "/" + page.replace(/index\.html$/, "");
+      assert.ok(footer?.includes(`href="${current}" aria-current="page"`), page);
+      assert.doesNotMatch(html, /\{email\}|undefined/);
+      for (const [, href] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
+        targets.add(href.endsWith("/") ? href + "index.html" : href);
+      }
+    }
+  }
+  for (const target of targets) await access(path.join(projectRoot, target));
 });

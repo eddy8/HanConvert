@@ -429,7 +429,7 @@
 
   <url>
     <loc>https://jianfan.app/privacy/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
@@ -441,7 +441,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/privacy/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
@@ -453,7 +453,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/privacy/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
@@ -465,7 +465,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/privacy/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
@@ -477,7 +477,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/privacy/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
@@ -913,7 +913,7 @@
   <!-- trust-pages:start -->
   <url>
     <loc>https://jianfan.app/about/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/about/" />
@@ -925,7 +925,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/about/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/about/" />
@@ -937,7 +937,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/about/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/about/" />
@@ -949,7 +949,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/about/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/about/" />
@@ -961,7 +961,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/about/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/about/" />
@@ -973,7 +973,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/contact/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/contact/" />
@@ -985,7 +985,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/contact/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/contact/" />
@@ -997,7 +997,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/contact/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/contact/" />
@@ -1009,7 +1009,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/contact/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/contact/" />
@@ -1021,7 +1021,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/contact/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/contact/" />
@@ -1030,6 +1030,126 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/contact/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/contact/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/contact/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/data-sources/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/data-sources/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/zh-tw/data-sources/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/data-sources/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/en/data-sources/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/data-sources/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/ja/data-sources/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/data-sources/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/ko/data-sources/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/data-sources/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/data-sources/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/terms/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/terms/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/zh-tw/terms/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/terms/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/en/terms/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/terms/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/ja/terms/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/terms/" />
+  </url>
+  <url>
+    <loc>https://jianfan.app/ko/terms/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jianfan.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jianfan.app/terms/" />
   </url>
   <!-- trust-pages:end -->
   <!-- pinyin-tool:start -->
@@ -1777,7 +1897,7 @@
   <!-- photo-chinese-character-recognition:start -->
   <url>
     <loc>https://jianfan.app/photo-chinese-character-recognition/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/photo-chinese-character-recognition/" />
@@ -1789,7 +1909,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/photo-chinese-character-recognition/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/photo-chinese-character-recognition/" />
@@ -1801,7 +1921,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/photo-chinese-character-recognition/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/photo-chinese-character-recognition/" />
@@ -1813,7 +1933,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/photo-chinese-character-recognition/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/photo-chinese-character-recognition/" />
@@ -1825,7 +1945,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/photo-chinese-character-recognition/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/photo-chinese-character-recognition/" />

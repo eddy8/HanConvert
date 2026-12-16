@@ -1,7 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { preserveExistingLastmods } from "./sitemap-lastmod.mjs";
+import { trustSlugs } from "./trust-navigation.mjs";
+import { localDate, preserveExistingLastmods } from "./sitemap-lastmod.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sitemapPath = path.join(projectRoot, "sitemap.xml");
@@ -25,18 +26,22 @@ function buildEntry(slug, locale) {
   links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url("", slug)}" />`);
   return `  <url>
     <loc>${url(locale.prefix, slug)}</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>${localDate()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 ${links.join("\n")}
   </url>`;
 }
 
-const entries = ["about", "contact"].flatMap((slug) => locales.map((locale) => buildEntry(slug, locale)));
+// Privacy already has a separate block in the original sitemap.
+const entries = trustSlugs.filter(slug => slug !== "privacy").flatMap((slug) => locales.map((locale) => buildEntry(slug, locale)));
 const section = `${markerStart}\n${entries.join("\n")}\n${markerEnd}`;
 const source = await readFile(sitemapPath, "utf8");
 const updated = source.includes(markerStart)
   ? source.replace(new RegExp(`${markerStart}[\\s\\S]*?${markerEnd}`), section)
   : source.replace("</urlset>", `${section}\n</urlset>`);
-await writeFile(sitemapPath, preserveExistingLastmods(source, updated));
-console.log("Added 10 About and Contact URLs to sitemap.xml.");
+const result = preserveExistingLastmods(source, updated);
+if (process.argv.includes("--check")) {
+  if (result !== source) throw new Error("Run node scripts/sync-trust-sitemap.mjs");
+} else if (result !== source) await writeFile(sitemapPath, result);
+console.log(`Checked ${entries.length} trust URLs in sitemap.xml.`);

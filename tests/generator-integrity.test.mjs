@@ -9,6 +9,8 @@ const execFileAsync = promisify(execFile);
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 for (const script of [
+  "scripts/generate-trust-pages.mjs",
+  "scripts/sync-trust-sitemap.mjs",
   "scripts/generate-direction-pages.mjs",
   "scripts/generate-kanji-to-romaji-pages.mjs",
   "scripts/generate-word-to-txt-pages.mjs",

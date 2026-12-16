@@ -1131,11 +1131,6 @@ textarea::placeholder {
   box-shadow: none;
 }
 
-.privacy-band {
-  margin-top: 16px;
-  padding: clamp(22px, 3.4vw, 42px);
-}
-
 .section-heading {
   display: grid;
   gap: 4px;
@@ -1231,8 +1226,9 @@ textarea::placeholder {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 0 18px;
 }
 
 .site-footer a {
@@ -1244,90 +1240,143 @@ textarea::placeholder {
   text-underline-offset: 4px;
 }
 
-.privacy-content {
-  display: grid;
-  gap: 22px;
-  max-width: 980px;
-}
-
-.privacy-content article {
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.privacy-content h2 {
-  margin-bottom: 8px;
-  font-size: clamp(1.18rem, 2vw, 1.55rem);
-}
-
-.privacy-content p,
-.privacy-content li {
-  color: var(--muted);
-  line-height: 1.75;
-}
-
-.privacy-content ul {
-  margin: 0;
-  padding-left: 1.2rem;
+[data-info-page] main {
+  max-width: 1000px;
+  padding-block: clamp(14px, 4vw, 52px) 32px;
+  overflow-wrap: anywhere;
 }
 
 .privacy-language-links {
   flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 0 12px;
 }
 
 .privacy-language-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--ink);
   text-decoration: none;
 }
 
-.privacy-language-links a[aria-current] {
+.privacy-language-links a[aria-current],
+.footer-links a[aria-current] {
   color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.privacy-language-links a:hover {
+  text-decoration: underline;
 }
 
 .trust-hero {
-  grid-template-columns: minmax(0, 1100px);
-  min-height: 138px;
+  padding-bottom: 24px;
 }
 
-.trust-band {
-  border-radius: var(--radius-sm);
+.trust-hero .lede {
+  max-width: 74ch;
+  margin: 12px 0 0;
+  line-height: 1.65;
+  font-size: 1.04rem;
 }
 
-.trust-content {
-  max-width: 1100px;
+.trust-date {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
-.trust-content a {
-  color: var(--ink);
+.trust-content article {
+  display: grid;
+  grid-template-columns: minmax(0, 26%) minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.trust-content h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.trust-content p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.trust-content p + p {
+  margin-top: 8px;
+}
+
+.trust-content a,
+.contact-address a {
+  color: var(--accent-ink);
   text-decoration-color: rgba(var(--ac), 0.55);
   text-underline-offset: 4px;
 }
 
+.trust-content a:hover,
+.contact-address a:hover {
+  text-decoration-color: currentColor;
+}
+
+.trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 6px 0 -6px;
+  padding: 0;
+  list-style: none;
+}
+
+.trust-links a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+
 .contact-address {
-  display: grid;
-  gap: 7px;
-  margin: 0 0 4px;
-  padding: 4px 0 4px 18px;
-  border-left: 3px solid var(--accent);
+  margin-top: 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
   font-style: normal;
 }
 
-.contact-address span {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
+@media (max-width: 740px) {
+  .trust-content article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: 16px;
+  }
 
-.contact-address a {
-  width: fit-content;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
+  .trust-links a {
+    min-height: 44px;
+  }
 
-.contact-address p {
-  margin-bottom: 0;
+  [data-info-page] .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0 10px;
+  }
+
+  [data-info-page] .top-actions {
+    display: contents;
+  }
+
+  [data-info-page] .top-actions .privacy-language-links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding: 0;
+    gap: 0 6px;
+    border: 0;
+    background: transparent;
+    font-size: 0.85rem;
+  }
 }
 
 .tool-hero {
@@ -6519,10 +6568,6 @@ html[lang="ko"] .worksheet-sheet {
 
   .japanese-character-grid {
     grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
   }
 }
 

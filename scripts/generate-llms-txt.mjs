@@ -5,6 +5,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { trustSlugs } from "./trust-navigation.mjs";
 import { decodeHtmlText, SEO_TITLE_SUFFIX } from "./seo-metadata-rules.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,7 +37,7 @@ const lines = [
   "",
   "Every tool is available in five languages with the same path: Simplified Chinese at the site root (/<tool>/), Traditional Chinese at /zh-tw/<tool>/, English at /en/<tool>/, Japanese at /ja/<tool>/, and Korean at /ko/<tool>/. Links below use the English pages.",
   "",
-  "Text conversion, counting, formatting, and most lookups run locally in the browser. Photo OCR uploads the processed image to the JianFan.app OCR service, and Korean Hanja handwriting falls back to online recognition only when local matching finds no result. Each tool page states how it processes data.",
+  "Text conversion and image redaction run locally. Photo OCR sends the image and filename to JianFan.app and may use the original file. Chinese, Hanja and Hangul handwriting may send stroke coordinates to a third party via JianFan.app if no local match is found or you request online recognition. Online voices may send text to a speech provider. See the privacy statement for details.",
   ""
 ];
 
@@ -59,7 +60,7 @@ for (const slug of blogSlugs) {
 lines.push("");
 
 lines.push("## Optional", "");
-for (const slug of ["about", "privacy", "contact"]) {
+for (const slug of trustSlugs) {
   const { title, description } = await pageMeta(`en/${slug}/index.html`);
   lines.push(`- [${title}](${origin}/en/${slug}/): ${description}`);
 }

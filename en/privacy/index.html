@@ -6,11 +6,8 @@
     <meta name="theme-color" content="#07120f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta
-      name="description"
-      content="JianFan.app privacy statement for browser-local Chinese conversion, file text extraction, preferences, custom dictionary entries, and third-party resources."
-    />
-    <title>Privacy Statement | JianFan.app</title>
+    <meta name="description" content="See which tools work locally, when photos, strokes or text go to a service, and how to clear saved characters and dictionaries in your browser." />
+    <title>Privacy statement - Local tools and online recognition | JianFan.app</title>
     <link rel="canonical" href="https://jianfan.app/en/privacy/" />
     <link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
     <link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/privacy/" />
@@ -18,81 +15,144 @@
     <link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/privacy/" />
     <link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/privacy/" />
     <link rel="alternate" hreflang="x-default" href="https://jianfan.app/privacy/" />
+    <script src="/locale-redirect.js"></script>
     <link rel="stylesheet" href="/styles.min.css" />
     <script src="/theme.js"></script>
+    <!-- seo-schema:start -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://jianfan.app/#organization",
+            "name": "JianFan.app",
+            "url": "https://jianfan.app/",
+            "email": "admin@jianfan.app",
+            "logo": "https://jianfan.app/apple-touch-icon.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "admin@jianfan.app",
+              "contactType": "customer support",
+              "availableLanguage": [
+                "zh-CN",
+                "zh-Hant",
+                "en",
+                "ja",
+                "ko"
+              ]
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://jianfan.app/en/privacy/#webpage",
+            "url": "https://jianfan.app/en/privacy/",
+            "name": "Privacy statement - Local tools and online recognition",
+            "description": "See which tools work locally, when photos, strokes or text go to a service, and how to clear saved characters and dictionaries in your browser.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@type": "WebSite",
+              "@id": "https://jianfan.app/#website",
+              "name": "JianFan.app",
+              "url": "https://jianfan.app/"
+            },
+            "publisher": {
+              "@id": "https://jianfan.app/#organization"
+            },
+            "dateModified": "2026-12-16"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://jianfan.app/en/privacy/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://jianfan.app/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Privacy statement - Local tools and online recognition",
+                "item": "https://jianfan.app/en/privacy/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- seo-schema:end -->
   </head>
-  <body>
+  <body data-info-page="privacy" data-locale="en">
     <a class="skip-nav" href="#main">Skip to main content</a>
-
     <header class="site-header" aria-label="Site header">
-      <a class="brand" href="/en/" aria-label="JianFan.app">
-        <span class="brand-mark" aria-hidden="true">漢</span>
-        <span class="brand-text">JianFan.app</span>
-      </a>
-
-      <nav class="top-actions" aria-label="Primary">
+      <a class="brand" href="/en/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span class="brand-text">JianFan.app</span></a>
+      <nav class="top-actions" aria-label="Primary navigation">
         <a class="nav-link" href="/en/">Home</a>
-        <div class="language-picker privacy-language-links" role="group" aria-label="Privacy statement languages">
+        <div class="language-picker privacy-language-links" role="group" aria-label="Page language">
           <a href="/privacy/">简体中文</a>
           <a href="/zh-tw/privacy/">繁體中文</a>
           <a href="/en/privacy/" aria-current="page">English</a>
           <a href="/ja/privacy/">日本語</a>
           <a href="/ko/privacy/">한국어</a>
         </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button>
+      </nav>
     </header>
-
     <main id="main">
-      <section class="hero-shell" aria-labelledby="pageTitle">
+      <section class="hero-shell trust-hero" aria-labelledby="pageTitle">
         <div class="hero-copy">
-          <p class="eyebrow">Privacy Statement</p>
-          <h1 id="pageTitle">JianFan.app Privacy Statement</h1>
-          <p class="lede">Last updated: July 21, 2026. JianFan.app is a browser-local Chinese Simplified and Traditional conversion tool.</p>
+          <h1 id="pageTitle">Privacy statement</h1>
+          <p class="lede">Text conversion runs in your browser. Photo recognition uploads an image. Keep identity documents, passwords and other sensitive material out of online services.</p><p class="trust-date">Last updated <time datetime="2026-12-16">2026-12-16</time></p>
         </div>
       </section>
-
-      <section class="feature-band privacy-band" aria-label="Privacy statement content">
-        <div class="privacy-content">
-          <article>
-            <h2>Local Processing</h2>
-            <p>Text you paste, and content extracted from TXT, DOCX, PDF, Excel, and similar files, is read and converted in your current browser. JianFan.app does not upload that text or those files to our servers for processing.</p>
-          </article>
-
-          <article>
-            <h2>Information We Do Not Actively Collect</h2>
-            <p>JianFan.app currently does not require accounts and does not actively collect your name, email address, conversion text, uploaded file content, or conversion results.</p>
-          </article>
-
-          <article>
-            <h2>Local Preferences</h2>
-            <p>To remember the interface language and your custom dictionary, the site stores related settings and entries in your browser. Dictionary entries are not uploaded to our servers. You can remove them with the clear-dictionary control or by clearing browser site data.</p>
-          </article>
-
-          <!-- contact-privacy:start -->
-          <article>
-            <h2>Contacting us by email</h2>
-            <p>If you email admin@jianfan.app, we receive the email address and message content you choose to provide. This information is processed by the email service we use and is used only to read, reply to, and handle the relevant request. Do not send sensitive text or files by email.</p>
-          </article>
-          <!-- contact-privacy:end -->
-
-          <article>
-            <h2>Third-Party Resources</h2>
-            <p>To load the conversion engine and file parsing features, pages may request OpenCC and related browser scripts from a CDN. The CDN provider may process IP addresses, browser information, and request logs under its own policies.</p>
-          </article>
-
-          <article>
-            <h2>Security Note</h2>
-            <p>Although conversion runs locally in the browser, you should evaluate your browser, device, and network environment before processing highly sensitive, regulated, or confidential text.</p>
-          </article>
-
-          <article>
-            <h2>Updates</h2>
-            <p>If site features, resource loading, or data handling changes, we will update this page and show the new update date above.</p>
-          </article>
-        </div>
-      </section>
+      <div class="trust-content">
+        <article id="local">
+          <h2>What stays on my device?</h2>
+          <div>
+            <p>Script conversion, text extraction from files, image redaction, image splitting and password generation do not upload your content.</p>
+          </div>
+        </article>
+        <article id="ocr">
+          <h2>Photo recognition</h2>
+          <div>
+            <p>Starting OCR sends the image and filename to JianFan.app for recognition. The browser tries to crop and compress it. A small original file may be sent unchanged. Opening the full text in the Pinyin converter puts it in the URL.</p>
+          </div>
+        </article>
+        <article id="handwriting">
+          <h2>Handwriting</h2>
+          <div>
+            <p>Chinese, Hanja and Hangul tools match strokes locally first. If no candidate appears or you request online recognition, we forward the current character’s stroke coordinates to a third party. Japanese lookup and the embedded Chinese pad match locally.</p>
+          </div>
+        </article>
+        <article id="speech">
+          <h2>Read aloud</h2>
+          <div>
+            <p>An online voice may send the selected text to your browser or operating system’s speech provider.</p>
+          </div>
+        </article>
+        <article id="storage">
+          <h2>Clearing saved data</h2>
+          <div>
+            <p>Preferences, custom dictionaries and saved characters stay in your browser. Remove entries individually or clear site data. A shared card includes the chosen character, without your strokes or saved list.</p>
+          </div>
+        </article>
+        <article id="network">
+          <h2>Loading pages and strokes</h2>
+          <div>
+            <p>Our servers and content delivery networks (CDNs) may log your IP address, browser details and request path. Stroke requests can include the character or its code.</p>
+          </div>
+        </article>
+        <article id="requests">
+          <h2>Email and privacy requests</h2>
+          <div>
+            <p>Our email provider processes your address, message and attachments so we can respond. Retention varies by service. To ask about access, correction or deletion, email <a href="mailto:admin@jianfan.app">admin@jianfan.app</a> with the tool and approximate time of use.</p>
+            <ul class="trust-links"><li><a href="/en/contact/">Contact</a></li></ul>
+          </div>
+        </article>
+      </div>
     </main>
-
     <footer class="site-footer">
       <!-- site-tool-directory:start -->
       <nav class="site-directory" aria-label="All tools">
@@ -155,11 +215,13 @@
         </div>
       </nav>
       <!-- site-tool-directory:end -->
-      <p>JianFan.app is a browser-local Chinese Simplified and Traditional conversion tool.</p>
+      <p>JianFan.app provides online character tools for Chinese, Japanese, and Korean, including script conversion, readings, stroke order, dictionaries, handwriting, and image recognition.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/en/about/">About</a>
         <a href="/en/contact/">Contact</a>
+        <a href="/en/data-sources/">Data sources</a>
         <a href="/en/privacy/" aria-current="page">Privacy Statement</a>
+        <a href="/en/terms/">Terms of use</a>
       </nav>
     </footer>
   </body>

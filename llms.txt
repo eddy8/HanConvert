@@ -4,7 +4,7 @@
 
 Every tool is available in five languages with the same path: Simplified Chinese at the site root (/<tool>/), Traditional Chinese at /zh-tw/<tool>/, English at /en/<tool>/, Japanese at /ja/<tool>/, and Korean at /ko/<tool>/. Links below use the English pages.
 
-Text conversion, counting, formatting, and most lookups run locally in the browser. Photo OCR uploads the processed image to the JianFan.app OCR service, and Korean Hanja handwriting falls back to online recognition only when local matching finds no result. Each tool page states how it processes data.
+Text conversion and image redaction run locally. Photo OCR sends the image and filename to JianFan.app and may use the original file. Chinese, Hanja and Hangul handwriting may send stroke coordinates to a third party via JianFan.app if no local match is found or you request online recognition. Online voices may send text to a speech provider. See the privacy statement for details.
 
 ## Chinese conversion
 
@@ -85,7 +85,9 @@ Text conversion, counting, formatting, and most lookups run locally in the brows
 
 ## Optional
 
-- [About JianFan.app - Chinese and Japanese Character Tools](https://jianfan.app/en/about/): Learn what JianFan.app provides, how browser-local processing works, its OpenCC foundation, maintenance principles, and contact details.
-- [Privacy Statement](https://jianfan.app/en/privacy/): JianFan.app privacy statement for browser-local Chinese conversion, file text extraction, preferences, custom dictionary entries, and third-party resources.
-- [Contact JianFan.app - Feedback and Issue Reports](https://jianfan.app/en/contact/): Contact JianFan.app at admin@jianfan.app about conversion issues, feature suggestions, privacy, security, accessibility, or copyright.
+- [About us - Chinese, Japanese and Korean character tools](https://jianfan.app/en/about/): Learn how JianFan.app grew from a Chinese script converter into a collection of handwriting, pronunciation and worksheet tools, and how to report errors.
+- [Contact us - Report an issue or suggest a correction](https://jianfan.app/en/contact/): Report a reading, conversion or recognition error, get help using a tool, or contact JianFan.app about accessibility, privacy, teaching or copyright.
+- [Data sources and credits - Dictionaries and stroke order](https://jianfan.app/en/data-sources/): Check the dictionaries, stroke data and open-source projects behind Chinese, Japanese and Korean tools. Find licenses and learn how to report a correction.
+- [Privacy statement - Local tools and online recognition](https://jianfan.app/en/privacy/): See which tools work locally, when photos, strokes or text go to a service, and how to clear saved characters and dictionaries in your browser.
+- [Terms of use - Online tools and classroom materials](https://jianfan.app/en/terms/): Read the terms for free use of JianFan.app tools, printable worksheets and embedded cards, including content rights, service limits and third-party resources.
 - [Sitemap](https://jianfan.app/sitemap.xml): Every canonical URL with hreflang alternates and last-modified dates.

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07120f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="查询简繁转换、汉字读音、部首、笔顺、日文汉字和韩国人名用汉字的数据来源与开源许可，了解自动转换、手写匹配和图片识别的限制及纠错方法。" />
+    <title>数据来源与技术说明 - 汉字字典、笔顺与识别 | JianFan.app</title>
+    <link rel="canonical" href="https://jianfan.app/data-sources/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/data-sources/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/data-sources/" />
+    <link rel="alternate" hreflang="en" href="https://jianfan.app/en/data-sources/" />
+    <link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/data-sources/" />
+    <link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/data-sources/" />
+    <link rel="alternate" hreflang="x-default" href="https://jianfan.app/data-sources/" />
+    <script src="/locale-redirect.js"></script>
+    <link rel="stylesheet" href="/styles.min.css" />
+    <script src="/theme.js"></script>
+    <!-- seo-schema:start -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://jianfan.app/#organization",
+            "name": "JianFan.app",
+            "url": "https://jianfan.app/",
+            "email": "admin@jianfan.app",
+            "logo": "https://jianfan.app/apple-touch-icon.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "admin@jianfan.app",
+              "contactType": "customer support",
+              "availableLanguage": [
+                "zh-CN",
+                "zh-Hant",
+                "en",
+                "ja",
+                "ko"
+              ]
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://jianfan.app/data-sources/#webpage",
+            "url": "https://jianfan.app/data-sources/",
+            "name": "数据来源与技术说明 - 汉字字典、笔顺与识别",
+            "description": "查询简繁转换、汉字读音、部首、笔顺、日文汉字和韩国人名用汉字的数据来源与开源许可，了解自动转换、手写匹配和图片识别的限制及纠错方法。",
+            "inLanguage": "zh-CN",
+            "isPartOf": {
+              "@type": "WebSite",
+              "@id": "https://jianfan.app/#website",
+              "name": "JianFan.app",
+              "url": "https://jianfan.app/"
+            },
+            "publisher": {
+              "@id": "https://jianfan.app/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://jianfan.app/data-sources/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "网站首页",
+                "item": "https://jianfan.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "数据来源与技术说明 - 汉字字典、笔顺与识别",
+                "item": "https://jianfan.app/data-sources/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- seo-schema:end -->
+  </head>
+  <body data-info-page="data-sources" data-locale="zh-CN">
+    <a class="skip-nav" href="#main">跳到主要内容</a>
+    <header class="site-header" aria-label="网站页眉">
+      <a class="brand" href="/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span class="brand-text">JianFan.app</span></a>
+      <nav class="top-actions" aria-label="主要导航">
+        <a class="nav-link" href="/">网站首页</a>
+        <div class="language-picker privacy-language-links" role="group" aria-label="页面语言">
+          <a href="/data-sources/" aria-current="page">简体中文</a>
+          <a href="/zh-tw/data-sources/">繁體中文</a>
+          <a href="/en/data-sources/">English</a>
+          <a href="/ja/data-sources/">日本語</a>
+          <a href="/ko/data-sources/">한국어</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero-shell trust-hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <h1 id="pageTitle">数据来源与技术说明</h1>
+          <p class="lede">同一个字的读音和笔顺可能因语境、地区而异。下面列出主要资料和许可，方便查证。</p>
+        </div>
+      </section>
+      <div class="trust-content">
+        <article id="conversion">
+          <h2>简繁与日文新旧字体</h2>
+          <div>
+            <p>OpenCC 根据字词和地区规则转换字形与用词，不能代替翻译。</p>
+            <ul class="trust-links"><li><a href="https://github.com/BYVoid/OpenCC">OpenCC</a></li></ul>
+          </div>
+        </article>
+        <article id="dictionary">
+          <h2>部首和结构</h2>
+          <div>
+            <p>汉字查询结合 Make Me a Hanzi 字典与 Unicode Unihan。部件拆分展示字形，不代表字源。</p>
+            <ul class="trust-links"><li><a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a></li><li><a href="/vendor/makemeahanzi-LGPL-3.0.txt">LGPL 3.0</a></li><li><a href="https://www.unicode.org/reports/tr38/">Unihan · UAX #38</a></li><li><a href="/vendor/unicode-LICENSE.txt">Unicode License</a></li></ul>
+          </div>
+        </article>
+        <article id="readings">
+          <h2>拼音和例词</h2>
+          <div>
+            <p>pinyin-pro 根据上下文区分「银行」的 háng 和「行走」的 xíng。字卡部分例词选自 ivankra/hsk30。</p>
+            <ul class="trust-links"><li><a href="https://github.com/zh-lx/pinyin-pro">pinyin-pro</a></li><li><a href="/vendor/pinyin-pro-LICENSE.txt">pinyin-pro · MIT</a></li><li><a href="/vendor/pinyin-pro-data-LICENSE.txt">@pinyin-pro/data · MIT</a></li><li><a href="https://github.com/ivankra/hsk30">HSK 3.0</a></li><li><a href="/data/handwriting-words-LICENSE.txt">HSK · MIT</a></li></ul>
+          </div>
+        </article>
+        <article id="strokes">
+          <h2>笔顺</h2>
+          <div>
+            <p>中文动画使用 Hanzi Writer。日文笔顺和手写模板来自 Ulrich Apel 等人的 KanjiVG，派生轨迹沿用 CC BY-SA 3.0。</p>
+            <ul class="trust-links"><li><a href="https://hanziwriter.org/docs.html">Hanzi Writer</a></li><li><a href="https://kanjivg.tagaini.net/">KanjiVG</a></li><li><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li></ul>
+          </div>
+        </article>
+        <article id="japanese">
+          <h2>日文汉字</h2>
+          <div>
+            <p>字典索引整理自 James William Breen 和 EDRDG 的 KANJIDIC2 与 KRADFILE，沿用 CC BY-SA 4.0。词语读音由 Kuroshiro 和 Kuromoji 分析。</p>
+            <ul class="trust-links"><li><a href="https://www.edrdg.org/kanjidic/kanjd2index_legacy.html">KANJIDIC2</a></li><li><a href="https://www.edrdg.org/krad/kradinf.html">KRADFILE</a></li><li><a href="https://www.edrdg.org/edrdg/licence.html">EDRDG</a></li><li><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://github.com/hexenq/kuroshiro">Kuroshiro</a></li></ul>
+          </div>
+        </article>
+        <article id="korean">
+          <h2>韩国汉字</h2>
+          <div>
+            <p>读音和词语来自 libhangul 的 hanja.txt。人名用字采用韩国大法院公开资料，登记前请核对官方最新名单。</p>
+            <ul class="trust-links"><li><a href="https://github.com/libhangul/libhangul">libhangul</a></li><li><a href="https://efamily.scourt.go.kr/">대한민국 법원 · 전자가족관계등록시스템</a></li></ul>
+          </div>
+        </article>
+        <article id="handwriting">
+          <h2>手写识别</h2>
+          <div>
+            <p>中文与韩国汉字使用 HanziLookup。日文和韩文用 Kanji Canvas 匹配笔画。连笔和笔顺会影响候选次序。</p>
+            <ul class="trust-links"><li><a href="https://github.com/gugray/hanzi_lookup">HanziLookup</a></li><li><a href="https://github.com/asdfjkl/kanjicanvas">Kanji Canvas</a></li></ul>
+          </div>
+        </article>
+        <article id="images">
+          <h2>图片识别与打码</h2>
+          <div>
+            <p>拍照识字使用远程 OCR。图片打码在本地用 Tesseract.js 和 MediaPipe 检测文字与人脸，用 StackBlur 模糊选区。</p>
+            <ul class="trust-links"><li><a href="https://github.com/naptha/tesseract.js">Tesseract.js</a></li><li><a href="/vendor/mediapipe/LICENSE.txt">MediaPipe · Apache 2.0</a></li><li><a href="https://github.com/flozz/StackBlur">StackBlur</a></li></ul>
+          </div>
+        </article>
+        <article id="corrections">
+          <h2>授权与纠错</h2>
+          <div>
+            <p>复用资料前请查看对应许可。发现错误或署名遗漏，欢迎提供出处。</p>
+            <ul class="trust-links"><li><a href="/contact/">联系我们</a></li><li><a href="/terms/">使用条款</a></li></ul>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <!-- site-tool-directory:start -->
+      <nav class="site-directory" aria-label="全部工具">
+        <div class="site-directory-group">
+          <p class="site-directory-title">简繁转换</p>
+          <ul>
+            <li><a href="/">简繁转换</a></li>
+            <li><a href="/simplified-to-traditional/">简体转繁体</a></li>
+            <li><a href="/traditional-to-simplified/">繁体转简体</a></li>
+            <li><a href="/taiwan-traditional/">台湾繁体转换</a></li>
+            <li><a href="/hong-kong-traditional/">香港繁体转换</a></li>
+            <li><a href="/file-text-converter/">文件简繁转换</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group">
+          <p class="site-directory-title">中文汉字</p>
+          <ul>
+            <li><a href="/chinese-handwriting-recognition/">手写汉字识别</a></li>
+            <li><a href="/photo-chinese-character-recognition/">拍照识字</a></li>
+            <li><a href="/chinese-to-pinyin/">汉字转拼音</a></li>
+            <li><a href="/chinese-to-zhuyin/">汉字转注音</a></li>
+            <li><a href="/chinese-stroke-order/">汉字笔顺查询</a></li>
+            <li><a href="/chinese-character-lookup/">汉字查询与结构拆解</a></li>
+            <li><a href="/han-character-worksheet/">田字格字帖生成器</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group">
+          <p class="site-directory-title">日文汉字</p>
+          <ul>
+            <li><a href="/japanese-handwriting-recognition/">日文手写汉字识别</a></li>
+            <li><a href="/japanese-kanji-dictionary/">日本汉字查询</a></li>
+            <li><a href="/japanese-stroke-order/">日本汉字笔顺</a></li>
+            <li><a href="/kanji-to-hiragana/">日文汉字转平假名</a></li>
+            <li><a href="/kanji-to-romaji/">日文汉字转罗马字</a></li>
+            <li><a href="/japanese-kanji-converter/">日文新旧字体转换</a></li>
+            <li><a href="/japanese-chinese-kanji-converter/">日中汉字转换</a></li>
+            <li><a href="/japanese-characters/">日文字符复制</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group">
+          <p class="site-directory-title">韩文与韩国汉字</p>
+          <ul>
+            <li><a href="/korean-handwriting-recognition/">韩语手写识别</a></li>
+            <li><a href="/korean-hanja-dictionary/">韩国汉字查询</a></li>
+            <li><a href="/korean-hanja-handwriting-recognition/">韩国汉字手写识别</a></li>
+            <li><a href="/hangul-hanja-converter/">韩文汉字转换</a></li>
+            <li><a href="/korean-name-hanja/">韩国人名用汉字</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group">
+          <p class="site-directory-title">文本工具</p>
+          <ul>
+            <li><a href="/character-counter/">在线字数统计</a></li>
+            <li><a href="/word-to-txt/">Word 转 TXT</a></li>
+            <li><a href="/text-formatter/">文本格式化</a></li>
+            <li><a href="/image-redaction/">图片打码</a></li>
+            <li><a href="/image-splitter/">图片分割</a></li>
+            <li><a href="/password-generator/">密码生成器</a></li>
+          </ul>
+        </div>
+      </nav>
+      <!-- site-tool-directory:end -->
+      <p>JianFan.app 提供面向中文、日文和韩文的在线汉字工具，涵盖简繁转换、读音、笔顺、查字、手写与图片识别等功能。</p>
+      <nav class="footer-links" aria-label="页脚">
+        <a href="/about/">关于我们</a>
+        <a href="/contact/">联系我们</a>
+        <a href="/data-sources/" aria-current="page">数据来源</a>
+        <a href="/privacy/">隐私声明</a>
+        <a href="/terms/">使用条款</a>
+      </nav>
+    </footer>
+  </body>
+</html>
