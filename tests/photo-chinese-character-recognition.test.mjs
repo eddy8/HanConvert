@@ -101,7 +101,7 @@ test("findContentBounds leaves a uniform image unchanged", () => {
 test("the page targets online photo Chinese character recognition", () => {
   assert.match(pageSource, /PHOTO \/ OCR/);
   assert.match(pageSource, /<h1 id="pageTitle">在线拍照识字、图片识字<\/h1>/);
-  assert.match(pageSource, /图片会先在浏览器中自动裁剪并压缩/);
+  assert.match(pageSource, /浏览器会尝试裁剪和压缩/);
   assert.doesNotMatch(pageSource, /noindex|Demo|EXPERIMENTAL/);
   assert.doesNotMatch(pageSource, /PHOTO TO STROKES|轨迹坐标|字迹提取强度/);
 });
@@ -206,18 +206,19 @@ test("recognized text can be read aloud with a Mandarin browser voice", () => {
   assert.match(pageSource, /"speechUnavailable":"此设备或浏览器没有可用的中文朗读语音"/);
 });
 
-test("every locale discloses that online speech voices receive the text", async () => {
-  const pages = [
-    ["../photo-chinese-character-recognition/index.html", "要朗读的文字会发送给浏览器厂商的语音服务"],
-    ["../zh-tw/photo-chinese-character-recognition/index.html", "要朗讀的文字會傳送給瀏覽器廠商的語音服務"],
-    ["../en/photo-chinese-character-recognition/index.html", "the text being read is sent to the browser vendor's speech service"],
-    ["../ja/photo-chinese-character-recognition/index.html", "読み上げる文字はブラウザー提供元の音声サービスへ送信されます"],
-    ["../ko/photo-chinese-character-recognition/index.html", "읽을 텍스트가 브라우저 제공업체의 음성 서비스로 전송됩니다"]
+test("every locale warns about original files, filenames and online speech before OCR", async () => {
+  const notices = [
+    ["", ["文件名", "原图", "语音服务商"]],
+    ["zh-tw/", ["檔名", "原圖", "語音服務商"]],
+    ["en/", ["filename", "original file", "speech provider"]],
+    ["ja/", ["ファイル名", "元画像", "音声サービス"]],
+    ["ko/", ["파일명", "원본", "음성 서비스"]]
   ];
-  for (const [path, disclosure] of pages) {
+  for (const [prefix, terms] of notices) {
+    const path = `../${prefix}photo-chinese-character-recognition/index.html`;
     const source = await readFile(new URL(path, import.meta.url), "utf8");
     const privacy = source.match(/<p class="photo-ocr-privacy">([^<]*)<\/p>/)?.[1] || "";
-    assert.ok(privacy.includes(disclosure.replaceAll("'", "&#39;")) || privacy.includes(disclosure), `${path} privacy note is missing the speech disclosure`);
+    for (const term of terms) assert.ok(privacy.includes(term), `${path} privacy note is missing ${term}`);
   }
 });
 

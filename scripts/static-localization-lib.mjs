@@ -20,7 +20,7 @@ const documentLanguages = {
   ko: "ko"
 };
 
-const accessibilityLabels = {
+export const accessibilityLabels = {
   "zh-CN": { siteHeader: "网站页眉", primary: "主要导航", language: "界面语言", direction: "转换方向", actions: "转换操作", related: "相关转换页面", footer: "页脚" },
   "zh-TW": { siteHeader: "網站頁首", primary: "主要導覽", language: "介面語言", direction: "轉換方向", actions: "轉換操作", related: "相關轉換頁面", footer: "頁尾" },
   en: { siteHeader: "Site header", primary: "Primary navigation", language: "Interface language", direction: "Conversion direction", actions: "Conversion actions", related: "Related conversion pages", footer: "Footer" },

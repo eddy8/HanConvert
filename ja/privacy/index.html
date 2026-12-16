@@ -6,11 +6,8 @@
     <meta name="theme-color" content="#07120f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta
-      name="description"
-      content="JianFan.app のプライバシー声明。ブラウザー内での中国語変換、ファイルテキスト抽出、ローカル設定、カスタム辞書、外部リソースについて説明します。"
-    />
-    <title>プライバシー声明 | JianFan.app</title>
+    <meta name="description" content="文字変換、手書き検索、画像認識、読み上げの際に端末内で処理する情報と外部に送信する情報、ブラウザーに保存した単語帳や辞書の消去方法をご案内します。" />
+    <title>プライバシー声明 - 端末内の処理とオンライン認識 | JianFan.app</title>
     <link rel="canonical" href="https://jianfan.app/ja/privacy/" />
     <link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/privacy/" />
     <link rel="alternate" hreflang="zh-Hant" href="https://jianfan.app/zh-tw/privacy/" />
@@ -18,81 +15,144 @@
     <link rel="alternate" hreflang="ja" href="https://jianfan.app/ja/privacy/" />
     <link rel="alternate" hreflang="ko" href="https://jianfan.app/ko/privacy/" />
     <link rel="alternate" hreflang="x-default" href="https://jianfan.app/privacy/" />
+    <script src="/locale-redirect.js"></script>
     <link rel="stylesheet" href="/styles.min.css" />
     <script src="/theme.js"></script>
+    <!-- seo-schema:start -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://jianfan.app/#organization",
+            "name": "JianFan.app",
+            "url": "https://jianfan.app/",
+            "email": "admin@jianfan.app",
+            "logo": "https://jianfan.app/apple-touch-icon.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "admin@jianfan.app",
+              "contactType": "customer support",
+              "availableLanguage": [
+                "zh-CN",
+                "zh-Hant",
+                "en",
+                "ja",
+                "ko"
+              ]
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://jianfan.app/ja/privacy/#webpage",
+            "url": "https://jianfan.app/ja/privacy/",
+            "name": "プライバシー声明 - 端末内の処理とオンライン認識",
+            "description": "文字変換、手書き検索、画像認識、読み上げの際に端末内で処理する情報と外部に送信する情報、ブラウザーに保存した単語帳や辞書の消去方法をご案内します。",
+            "inLanguage": "ja",
+            "isPartOf": {
+              "@type": "WebSite",
+              "@id": "https://jianfan.app/#website",
+              "name": "JianFan.app",
+              "url": "https://jianfan.app/"
+            },
+            "publisher": {
+              "@id": "https://jianfan.app/#organization"
+            },
+            "dateModified": "2026-12-16"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://jianfan.app/ja/privacy/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "ホーム",
+                "item": "https://jianfan.app/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "プライバシー声明 - 端末内の処理とオンライン認識",
+                "item": "https://jianfan.app/ja/privacy/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- seo-schema:end -->
   </head>
-  <body>
+  <body data-info-page="privacy" data-locale="ja">
     <a class="skip-nav" href="#main">メインコンテンツへ移動</a>
-
-    <header class="site-header" aria-label="Site header">
-      <a class="brand" href="/ja/" aria-label="JianFan.app">
-        <span class="brand-mark" aria-hidden="true">漢</span>
-        <span class="brand-text">JianFan.app</span>
-      </a>
-
-      <nav class="top-actions" aria-label="Primary">
+    <header class="site-header" aria-label="サイトヘッダー">
+      <a class="brand" href="/ja/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span class="brand-text">JianFan.app</span></a>
+      <nav class="top-actions" aria-label="メインナビゲーション">
         <a class="nav-link" href="/ja/">ホーム</a>
-        <div class="language-picker privacy-language-links" role="group" aria-label="プライバシー声明の言語">
+        <div class="language-picker privacy-language-links" role="group" aria-label="ページ言語">
           <a href="/privacy/">简体中文</a>
           <a href="/zh-tw/privacy/">繁體中文</a>
           <a href="/en/privacy/">English</a>
           <a href="/ja/privacy/" aria-current="page">日本語</a>
           <a href="/ko/privacy/">한국어</a>
         </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button>
+      </nav>
     </header>
-
     <main id="main">
-      <section class="hero-shell" aria-labelledby="pageTitle">
+      <section class="hero-shell trust-hero" aria-labelledby="pageTitle">
         <div class="hero-copy">
-          <p class="eyebrow">プライバシー声明</p>
-          <h1 id="pageTitle">JianFan.app プライバシー声明</h1>
-          <p class="lede">最終更新日：2026 年 7 月 21 日。JianFan.app はブラウザー内で動作する中国語簡繁変換ツールです。</p>
+          <h1 id="pageTitle">プライバシー声明</h1>
+          <p class="lede">文字変換はブラウザー内で行います。写真からの文字認識には画像を送信します。身分証明書やパスワードなどの機密情報は送信しないでください。</p><p class="trust-date">最終更新日 <time datetime="2026-12-16">2026-12-16</time></p>
         </div>
       </section>
-
-      <section class="feature-band privacy-band" aria-label="プライバシー声明本文">
-        <div class="privacy-content">
-          <article>
-            <h2>ローカル処理</h2>
-            <p>貼り付けたテキスト、また TXT、DOCX、PDF、Excel などのファイルから抽出される内容は、現在のブラウザー内で読み取られ変換されます。JianFan.app はそれらのテキストやファイルを当社サーバーへアップロードして処理しません。</p>
-          </article>
-
-          <article>
-            <h2>積極的に収集しない情報</h2>
-            <p>JianFan.app は現在、アカウント登録を必要とせず、氏名、メールアドレス、変換テキスト、アップロードファイルの内容、変換結果を積極的に収集しません。</p>
-          </article>
-
-          <article>
-            <h2>ローカル設定</h2>
-            <p>表示言語とカスタム辞書を保持するため、サイトは関連する設定と語句をブラウザー内に保存します。辞書の語句が当サイトのサーバーへ送信されることはありません。辞書の消去操作またはブラウザーのサイトデータ削除で消去できます。</p>
-          </article>
-
-          <!-- contact-privacy:start -->
-          <article>
-            <h2>メールでのお問い合わせ</h2>
-            <p>admin@jianfan.app へメールを送信した場合、送信者が提供したメールアドレスと本文を受け取ります。これらの情報は利用するメールサービスで処理され、内容の確認、返信、関連事項への対応にのみ使用します。機密性の高い文章やファイルはメールで送信しないでください。</p>
-          </article>
-          <!-- contact-privacy:end -->
-
-          <article>
-            <h2>第三者リソース</h2>
-            <p>変換エンジンとファイル解析機能を読み込むため、ページは CDN から OpenCC および関連するブラウザー用スクリプトを取得する場合があります。CDN 事業者は、自社ポリシーに従って IP アドレス、ブラウザー情報、リクエストログを処理することがあります。</p>
-          </article>
-
-          <article>
-            <h2>セキュリティ上の注意</h2>
-            <p>変換はブラウザー内で実行されますが、高度に機密性の高い情報、規制対象の情報、または専門的な守秘義務が必要な文章を扱う場合は、ブラウザー、端末、ネットワーク環境を確認したうえで利用してください。</p>
-          </article>
-
-          <article>
-            <h2>更新</h2>
-            <p>サイト機能、リソースの読み込み方法、データ処理方法に変更があった場合、本ページを更新し、上部に新しい更新日を表示します。</p>
-          </article>
-        </div>
-      </section>
+      <div class="trust-content">
+        <article id="local">
+          <h2>端末内で処理するもの</h2>
+          <div>
+            <p>簡繁変換、ファイルからのテキスト抽出、画像のモザイク加工や分割、パスワード生成では、入力内容をアップロードしません。</p>
+          </div>
+        </article>
+        <article id="ocr">
+          <h2>画像の文字認識</h2>
+          <div>
+            <p>認識を開始すると、画像とファイル名が当サイトの OCR サービスに送信されます。切り抜きや圧縮を試みますが、小さい画像は元のまま送る場合があります。全文をピンイン変換に送ると、認識した文字が URL に含まれます。</p>
+          </div>
+        </article>
+        <article id="handwriting">
+          <h2>手書き検索</h2>
+          <div>
+            <p>中国語、韓国の漢字、ハングルはまず端末内で照合します。候補がない場合やオンライン認識を選んだ場合、当サイトを経由してその一文字の筆跡の座標を外部の認識サービスに送ります。日本語と埋め込み用の中国語手書きパッドは端末内で照合します。</p>
+          </div>
+        </article>
+        <article id="speech">
+          <h2>読み上げ</h2>
+          <div>
+            <p>オンライン音声を使う場合、読み上げる文章がブラウザーや OS の音声サービスに送信されることがあります。</p>
+          </div>
+        </article>
+        <article id="storage">
+          <h2>保存内容の消去</h2>
+          <div>
+            <p>設定、ユーザー辞書、単語帳はブラウザーに保存します。項目ごとに削除するか、サイトデータを消去してください。共有カードに含まれるのは選んだ漢字だけです。</p>
+          </div>
+        </article>
+        <article id="network">
+          <h2>ページと筆順の読み込み</h2>
+          <div>
+            <p>当サイトや配信事業者（CDN）が IP アドレス、ブラウザー情報、リクエスト先を記録することがあります。筆順の取得先には文字や文字コードが含まれる場合があります。</p>
+          </div>
+        </article>
+        <article id="requests">
+          <h2>メールと開示等のご相談</h2>
+          <div>
+            <p>返信のため、メール事業者が送信元アドレス、本文、添付ファイルを処理します。保存期間はサービスごとに異なります。開示、訂正、削除のご相談はツール名とおおよその利用日時を添えて <a href="mailto:admin@jianfan.app">admin@jianfan.app</a> までお寄せください。</p>
+            <ul class="trust-links"><li><a href="/ja/contact/">お問い合わせ</a></li></ul>
+          </div>
+        </article>
+      </div>
     </main>
-
     <footer class="site-footer">
       <!-- site-tool-directory:start -->
       <nav class="site-directory" aria-label="ツール一覧">
@@ -155,11 +215,13 @@
         </div>
       </nav>
       <!-- site-tool-directory:end -->
-      <p>JianFan.app はブラウザー内で動作する中国語簡繁変換ツールです。</p>
-      <nav class="footer-links" aria-label="Footer">
+      <p>JianFan.app は、中国語・日本語・韓国語の漢字ツールを提供しています。簡繁変換、読み方、筆順、漢字検索、手書き・画像認識などをオンラインで利用できます。</p>
+      <nav class="footer-links" aria-label="フッター">
         <a href="/ja/about/">JianFan.app について</a>
         <a href="/ja/contact/">お問い合わせ</a>
+        <a href="/ja/data-sources/">データの出典</a>
         <a href="/ja/privacy/" aria-current="page">プライバシー声明</a>
+        <a href="/ja/terms/">利用規約</a>
       </nav>
     </footer>
   </body>

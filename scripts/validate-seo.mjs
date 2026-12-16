@@ -19,6 +19,9 @@ import {
 import { getPageContext, loadLocalizationData, localizeConverterHtml } from "./static-localization-lib.mjs";
 import { experimentMetadataFindings, isExperimentPage } from "./static-page-policy.mjs";
 
+import { directoryLocales } from "./site-tool-directory-data.mjs";
+import { trustTypes, trustSlugs, navigation } from "./trust-navigation.mjs";
+
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteOrigin = "https://jianfan.app";
 const maxTitleLength = 90;
@@ -191,8 +194,9 @@ for (const htmlPath of await findHtmlFiles(projectRoot)) {
   if (/(?:src|href)="\/[^"]+\?(?:v|version)=/i.test(html)) {
     throw new Error(`${relativePath}: static asset URL contains a version query`);
   }
-  for (const slug of ["about", "contact", "privacy"]) {
-    if (!new RegExp(`href="/[^"]*${slug}/"`).test(html)) {
+  const footer = html.match(/<nav class="footer-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  for (const slug of trustSlugs) {
+    if (!footer.includes(`href="/${directoryLocales[locale].prefix}${slug}/"`)) {
       throw new Error(`${relativePath}: missing ${slug} footer link`);
     }
   }
@@ -385,7 +389,7 @@ for (const htmlPath of await findHtmlFiles(projectRoot)) {
       }
     }
   } else if (isInfoPage) {
-    const expectedType = html.includes('data-info-page="about"') ? "AboutPage" : "ContactPage";
+    const expectedType = trustTypes[html.match(/data-info-page="([^"]+)"/)?.[1]];
     const infoPage = schema["@graph"]?.find((item) => item["@type"] === expectedType);
     const organization = schema["@graph"]?.find((item) => item["@type"] === "Organization");
     if (!infoPage || infoPage.url !== canonical || organization?.email !== "admin@jianfan.app") {
@@ -799,9 +803,12 @@ if (!notFound.includes('name="robots" content="noindex, follow"')) {
 
 if (converterPages !== 35) throw new Error(`expected 35 converter pages, found ${converterPages}`);
 if (standaloneToolPages !== 125) throw new Error(`expected 125 standalone tool pages, found ${standaloneToolPages}`);
-if (infoPages !== 10) throw new Error(`expected 10 information pages, found ${infoPages}`);
+const expectedInfo = trustSlugs.length * Object.keys(navigation).length;
+if (infoPages !== expectedInfo) throw new Error(`expected ${expectedInfo} information pages, found ${infoPages}`);
 if (pseoPages !== 105) throw new Error(`expected 105 controlled pSEO pages, found ${pseoPages}`);
 if (blogPages !== 10) throw new Error(`expected 10 blog pages, found ${blogPages}`);
-if (sitemapUrls.length !== 291) throw new Error(`expected 291 sitemap URLs, found ${sitemapUrls.length}`);
+for (const url of sitemapUrls) {
+  if (!canonicalUrls.has(url)) throw new Error(`sitemap.xml has no matching page for ${url}`);
+}
 
 console.log(`Validated ${converterPages} converter pages, ${standaloneToolPages} standalone tools, ${infoPages} information pages, ${pseoPages} controlled pSEO pages, ${blogPages} blog pages, and ${sitemapUrls.length} sitemap URLs.`);

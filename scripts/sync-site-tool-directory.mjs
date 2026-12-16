@@ -1,12 +1,14 @@
 // Writes site-wide internal links into every page:
 // - the categorized tool directory (scripts/site-tool-directory-data.mjs): at the top of the site
 //   footer on tool pages, and as a section right below the converter on the five home pages;
+// - localized information links in the footer (scripts/trust-navigation.mjs);
 // - in-copy links where a page's text sends the reader to another tool
 //   (scripts/contextual-tool-links-data.mjs).
 // Usage: node scripts/sync-site-tool-directory.mjs [--check]
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncTrustFooter } from "./trust-navigation.mjs";
 import { contextualToolLinks } from "./contextual-tool-links-data.mjs";
 import { directoryLocales, directoryMarkerEnd, directoryMarkerStart } from "./site-tool-directory-data.mjs";
 
@@ -133,9 +135,14 @@ export function applyContextualLinks(source, relativePath) {
   return html;
 }
 
+function applyFooter(source, relativePath) {
+  const { locale, slug } = pageContext(relativePath);
+  return syncTrustFooter(source, locale, slug);
+}
+
 export function applySiteLinks(source, relativePath) {
   const withDirectory = applyDirectory(source, relativePath);
-  return withDirectory === null ? null : applyContextualLinks(withDirectory, relativePath);
+  return withDirectory === null ? null : applyFooter(applyContextualLinks(withDirectory, relativePath), relativePath);
 }
 
 // For generators: adds the site links to a page they are about to write or check. Other files pass through.
@@ -145,14 +152,14 @@ export function withSiteDirectory(html, filePath) {
   return applySiteLinks(html, relativePath) ?? html;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+export async function syncSiteLinks({ footerOnly = false } = {}) {
   const stale = [];
   let updated = 0;
   const pages = [...(await findPages(projectRoot)), path.join(projectRoot, "404.html")];
   for (const filePath of pages) {
     const relativePath = path.relative(projectRoot, filePath);
     const source = await readFile(filePath, "utf8");
-    const next = applySiteLinks(source, relativePath === "404.html" ? "404/index.html" : relativePath);
+    const next = (footerOnly ? applyFooter : applySiteLinks)(source, relativePath === "404.html" ? "404/index.html" : relativePath);
     if (next === null || next === source) continue;
     if (checkOnly) stale.push(path.relative(projectRoot, filePath));
     else {
@@ -160,13 +167,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       updated += 1;
     }
   }
+  const label = footerOnly ? "Trust footer" : "Site tool directory";
   if (checkOnly) {
     if (stale.length) {
-      console.error(`Site tool directory is missing or stale on ${stale.length} pages, e.g. ${stale.slice(0, 5).join(", ")}. Run node scripts/sync-site-tool-directory.mjs.`);
+      console.error(`${label} is missing or stale on ${stale.length} pages, e.g. ${stale.slice(0, 5).join(", ")}. Run node scripts/sync-site-tool-directory.mjs.`);
       process.exit(1);
     }
-    console.log("Site tool directory is up to date.");
+    console.log(`${label} is up to date.`);
   } else {
-    console.log(`Updated the site tool directory on ${updated} pages.`);
+    console.log(`Updated ${label} on ${updated} pages.`);
   }
 }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await syncSiteLinks();

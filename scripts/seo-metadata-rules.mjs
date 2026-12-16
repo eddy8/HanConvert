@@ -1,3 +1,5 @@
+import { trustSlugs } from "./trust-navigation.mjs";
+
 export const SEO_METADATA_LENGTH_RANGES = Object.freeze({
   "zh-CN": Object.freeze({ title: Object.freeze([10, 30]), description: Object.freeze([65, 90]) }),
   "zh-TW": Object.freeze({ title: Object.freeze([10, 30]), description: Object.freeze([65, 90]) }),
@@ -9,6 +11,7 @@ export const SEO_METADATA_LENGTH_RANGES = Object.freeze({
 export const SEO_TITLE_SUFFIX = " | JianFan.app";
 
 const managedSlugs = [
+  ...trustSlugs,
   "traditional-to-simplified",
   "chinese-handwriting-recognition",
   "taiwan-traditional",
@@ -23,11 +26,6 @@ const localePrefixes = ["", "zh-tw/", "en/", "ja/", "ko/"];
 
 export const LOCALIZED_METADATA_PATHS = new Set([
   ...managedSlugs.flatMap((slug) => localePrefixes.map((prefix) => `${prefix}${slug}/index.html`)),
-  "zh-tw/about/index.html",
-  "zh-tw/contact/index.html",
-  "ja/about/index.html",
-  "ja/contact/index.html",
-  "privacy/index.html",
   "zh-tw/kanji-to-romaji/index.html",
   "ko/word-to-txt/index.html",
   "en/japanese-characters/index.html"
