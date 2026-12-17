@@ -197,7 +197,7 @@
     </script>
     <!-- seo-schema:end -->
   </head>
-  <body data-tool-page="handwriting-recognition" data-page-slug="chinese-handwriting-recognition" data-locale="zh-CN" data-message-loading="正在加载手写识别组件" data-message-ready="可以开始手写汉字" data-message-recognizing="正在匹配候选汉字" data-message-matched="已找到 {count} 个候选汉字" data-message-no-match="暂未找到候选字，请撤销或重新书写" data-message-remote-recognizing="正在进行远程识别" data-message-remote-no-match="远程识别未找到更合适的候选字" data-message-remote-error="远程识别失败，请检查网络后重试" data-message-error="手写识别组件加载失败，请检查网络后刷新" data-message-copied="已复制所选汉字" data-message-copy-failed="自动复制失败，请直接选择汉字复制" data-message-stroke-count="已写 {count} 笔" data-message-appended="已加入输入框：{character}" data-message-copied-text="已复制输入框中的文字" data-message-candidate-label="选择候选汉字“{character}”">
+  <body data-tool-page="handwriting-recognition" data-page-slug="chinese-handwriting-recognition" data-locale="zh-CN" data-message-ready="可以开始手写汉字" data-message-recognizing="正在匹配候选汉字" data-message-matched="已找到 {count} 个候选汉字" data-message-no-match="暂未找到候选字，请撤销或重新书写" data-message-remote-recognizing="正在进行远程识别" data-message-remote-no-match="远程识别未找到更合适的候选字" data-message-remote-error="远程识别失败，请检查网络后重试" data-message-error="手写识别组件加载失败，请检查网络后刷新" data-message-copied="已复制所选汉字" data-message-copy-failed="自动复制失败，请直接选择汉字复制" data-message-stroke-count="已写 {count} 笔" data-message-appended="已加入输入框：{character}" data-message-copied-text="已复制输入框中的文字" data-message-candidate-label="选择候选汉字“{character}”">
     <a class="skip-nav" href="#main">跳到主要内容</a>
     <header class="site-header" aria-label="网站页眉">
       <a class="brand" href="/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">手</span><span>JianFan.app</span></a>
@@ -221,7 +221,7 @@
       <section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle">
         <div class="standalone-tool-head">
           <div><p class="section-kicker">DRAW / MATCH / LOOK UP</p><h2 id="handwritingToolTitle">在田字格中手写一个汉字</h2></div>
-          <div class="status-pill" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>正在加载手写识别组件</span></div>
+          <div class="status-pill is-ready" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>可以开始手写汉字</span></div>
         </div>
         <div class="handwriting-workspace">
           <section class="handwriting-draw-panel" aria-labelledby="handwritingDrawTitle">
@@ -232,7 +232,7 @@
               <span class="handwriting-grid-line is-diagonal-one" aria-hidden="true"></span>
               <span class="handwriting-grid-line is-diagonal-two" aria-hidden="true"></span>
               <canvas id="handwritingCanvas" width="256" height="256" aria-label="在田字格中手写一个汉字"></canvas>
-              <div class="handwriting-loader" id="handwritingLoader"><span></span><b>正在加载手写识别组件</b></div>
+              <span id="handwritingLoader" hidden></span>
             </div>
             <div class="handwriting-actions">
               <button class="primary-action" id="handwritingAppend" type="button" disabled><span aria-hidden="true">＋</span><span>加入输入框</span></button>
@@ -248,7 +248,16 @@
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">识别候选字</h3><p>每完成一笔都会自动更新，点击最接近的汉字继续查询。</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="识别候选字"></div>
-            <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">写下第一笔后，候选汉字会显示在这里。</p>
+            <div class="handwriting-candidate-empty has-example" id="handwritingCandidateEmpty">
+              <p>写下第一笔后，候选汉字会显示在这里。</p>
+              <div class="handwriting-example">
+                <div class="handwriting-example-title"><span>示例</span><strong lang="zh">木</strong><b>mù</b></div>
+                <p>树，也指木料</p>
+                <dl><div><dt>部首</dt><dd>木</dd></div><div><dt>笔画数</dt><dd>4</dd></div><div><dt>结构</dt><dd>独体字</dd></div></dl>
+                <div class="handwriting-steps" role="img" aria-label="横、竖、撇、捺"><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/><polyline points="127,111 109,134 89,157 66,180 42,197"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/><polyline points="127,111 109,134 89,157 66,180 42,197"/><polyline points="137,113 157,137 180,162 205,184 226,197"/></svg></div>
+                <button type="button" data-handwriting-sample="木">试写「木」</button>
+              </div>
+            </div>
             <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>查字结果 ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>识别结果有误？</span><button id="handwritingRemoteLookup" type="button">试试远程识别</button></div>
             <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
@@ -262,12 +271,12 @@
                   <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>加入生字本</span></button>
                 </div>
                 <dl>
-                  <div><dt>拼音</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>听读音</span></button></dd></div>
+                  <div><dt>拼音</dt><dd class="study-reading"><span id="handwritingResultPinyin"></span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>听读音</span></button></dd></div>
                   <div id="studyDefinition" hidden><dt>字义</dt><dd id="handwritingResultMeaning"></dd></div>
-                  <div><dt>部首</dt><dd id="handwritingResultRadical">-</dd></div>
-                  <div><dt>结构</dt><dd id="handwritingResultStructure">-</dd></div>
-                  <div><dt>笔画数</dt><dd id="handwritingResultStrokes">-</dd></div>
-                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
+                  <div><dt>部首</dt><dd id="handwritingResultRadical"></dd></div>
+                  <div><dt>结构</dt><dd id="handwritingResultStructure"></dd></div>
+                  <div><dt>笔画数</dt><dd id="handwritingResultStrokes"></dd></div>
+                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode"></dd></div>
                 </dl>
               </div>
               <div class="study-examples" hidden>

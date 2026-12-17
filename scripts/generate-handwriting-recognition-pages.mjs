@@ -1,3 +1,5 @@
+import * as recognitionModule from "../handwriting-recognition.js";
+import * as studyModule from "../handwriting-study.js";
 import { studyCopy } from "./handwriting-study-content.mjs";
 import { workflowExamples } from "./tool-workflow-examples.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -9,7 +11,31 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const origin = "https://jianfan.app";
 const slug = "chinese-handwriting-recognition";
 const { shards } = JSON.parse(await readFile(new URL("../data/han-character-lookup/manifest.json", import.meta.url), "utf8"));
-const sampleCharacters = ["人", "大", "木", "中"];
+// Use the same dictionary, stroke coordinates and definitions as the interactive card.
+const core = recognitionModule.default ?? globalThis.HandwritingRecognitionCore;
+const studyApi = studyModule.default ?? globalThis.HandwritingStudy;
+const sampleCharacters = Object.keys(core.sampleStrokes);
+const example = "木";
+const shard = example.codePointAt(0).toString(16).slice(0, -2);
+const record = JSON.parse(await readFile(new URL(`../data/han-character-lookup/${shard}.json`, import.meta.url), "utf8"))[example];
+
+function buildExample(locale, page) {
+  const strokes = core.sampleStrokes[example];
+  if (strokes.length !== Number(record.s)) throw new Error("Sample stroke count differs from the dictionary");
+  const steps = strokes.map((_, i) => {
+    const paths = strokes.slice(0, i + 1).map(points => `<polyline points="${points.join(" ")}"/>`).join("");
+    return `<svg viewBox="0 0 256 256" aria-hidden="true">${paths}</svg>`;
+  });
+  const reading = record.p[0];
+  const meaning = studyApi.localMeaning(example, locale) || record.g;
+  return `<div class="handwriting-example">
+                <div class="handwriting-example-title"><span>${page.exampleLabel}</span><strong lang="zh">${example}</strong><b>${reading}${page.zhuyin ? " · " + core.pinyinToZhuyin(reading) : ""}</b></div>
+                <p>${escapeHtml(meaning)}</p>
+                <dl><div><dt>${page.radical}</dt><dd>${record.r}</dd></div><div><dt>${page.strokes}</dt><dd>${record.s}</dd></div><div><dt>${page.structure}</dt><dd>${page.structureLabels[core.describeStructure(record.d).type]}</dd></div></dl>
+                <div class="handwriting-steps" role="img" aria-label="${page.strokeNames}">${steps.join("")}</div>
+                <button type="button" data-handwriting-sample="${example}">${page.tryExample}</button>
+              </div>`;
+}
 
 const locales = {
   "zh-CN": { prefix: "", lang: "zh-CN", hreflang: "zh-Hans", label: "简体中文", home: "网站首页", skip: "跳到主要内容", language: "界面语言", header: "网站页眉", nav: "主要导航", footer: "页脚", about: "关于我们", contact: "联系我们", privacy: "隐私声明" },
@@ -36,6 +62,7 @@ const content = {
     drawHint: "请尽量写大、写在中央，并按常见笔顺逐笔书写。",
     candidateTitle: "识别候选字",
     candidateHint: "每完成一笔都会自动更新，点击最接近的汉字继续查询。",
+    exampleLabel: "示例", strokeNames: "横、竖、撇、捺", tryExample: "试写「木」",
     candidateEmpty: "写下第一笔后，候选汉字会显示在这里。",
     remoteHint: "识别结果有误？",
     remoteAction: "试试远程识别",
@@ -57,7 +84,6 @@ const content = {
     pinyinLink: "查询拼音",
     structureLink: "查看结构",
     messages: {
-      loading: "正在加载手写识别组件",
       ready: "可以开始手写汉字",
       recognizing: "正在匹配候选汉字",
       matched: "已找到 {count} 个候选汉字",
@@ -114,6 +140,7 @@ const content = {
     drawHint: "請盡量寫大、置中，並依一般筆順逐畫書寫。",
     candidateTitle: "辨識候選字",
     candidateHint: "每完成一畫就會自動更新，點選最接近的漢字繼續查詢。",
+    exampleLabel: "範例", strokeNames: "橫、豎、撇、捺", tryExample: "試寫「木」",
     candidateEmpty: "寫下第一畫後，候選漢字會顯示在這裡。",
     remoteHint: "辨識結果不理想？",
     remoteAction: "試試遠端辨識",
@@ -136,7 +163,6 @@ const content = {
     pinyinLink: "查詢拼音",
     structureLink: "查看結構",
     messages: {
-      loading: "正在載入手寫辨識元件",
       ready: "可以開始手寫漢字",
       recognizing: "正在比對候選漢字",
       matched: "已找到 {count} 個候選漢字",
@@ -194,6 +220,7 @@ const content = {
     drawHint: "Write large and near the centre. Following the usual stroke order improves recognition.",
     candidateTitle: "Character matches",
     candidateHint: "Matches update after every stroke. Select the character that best fits your drawing.",
+    exampleLabel: "Example", strokeNames: "Horizontal, vertical, left-falling, right-falling", tryExample: "Try 木 on the pad",
     candidateEmpty: "Draw the first stroke to see likely Chinese characters.",
     remoteHint: "Results not right?",
     remoteAction: "Try remote recognition",
@@ -215,7 +242,6 @@ const content = {
     pinyinLink: "Check Pinyin",
     structureLink: "View structure",
     messages: {
-      loading: "Loading handwriting recognition",
       ready: "Ready for Chinese handwriting input",
       recognizing: "Finding matching Chinese characters",
       matched: "Found {count} possible characters",
@@ -275,6 +301,7 @@ const content = {
     drawHint: "中央に大きく、一般的な筆順で1画ずつはっきり書くと認識しやすくなります。",
     candidateTitle: "漢字の候補",
     candidateHint: "1画書くごとに候補が更新されます。最も近い漢字を選んでください。",
+    exampleLabel: "例", strokeNames: "横、縦、左払い、右払い", tryExample: "「木」を試す",
     candidateEmpty: "最初の1画を書くと、漢字候補がここに表示されます。",
     remoteHint: "候補が合いませんか？",
     remoteAction: "オンライン認識を試す",
@@ -296,7 +323,6 @@ const content = {
     pinyinLink: "ピンインを調べる",
     structureLink: "構成を見る",
     messages: {
-      loading: "手書き認識を読み込み中",
       ready: "漢字を手書きできます",
       recognizing: "似ている漢字を検索中",
       matched: "候補を {count} 文字見つけました",
@@ -353,6 +379,7 @@ const content = {
     drawHint: "글자를 중앙에 크게 쓰고 일반적인 필순에 따라 한 획씩 또렷하게 입력하세요.",
     candidateTitle: "인식 후보 한자",
     candidateHint: "한 획을 마칠 때마다 후보가 바뀝니다. 가장 비슷한 한자를 선택하세요.",
+    exampleLabel: "예시", strokeNames: "가로획, 세로획, 왼쪽 삐침, 오른쪽 파임", tryExample: "木 써 보기",
     candidateEmpty: "첫 획을 쓰면 한자 후보가 여기에 표시됩니다.",
     remoteHint: "인식 결과가 정확하지 않나요?",
     remoteAction: "온라인 인식 시도",
@@ -374,7 +401,6 @@ const content = {
     pinyinLink: "병음 조회",
     structureLink: "구조 보기",
     messages: {
-      loading: "필기 인식 기능 불러오는 중",
       ready: "한자 손글씨를 입력할 수 있습니다",
       recognizing: "비슷한 한자 찾는 중",
       matched: "후보 한자 {count}개를 찾았습니다",
@@ -529,6 +555,7 @@ function icon(name) {
   return `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}" /></svg>`;
 }
 
+// Keep the hidden handwritingLoader span for cached scripts that require it.
 function buildPage(locale) {
   const study = studyCopy[locale];
   const { note, card, privacy, guide, faq, teacher, ...labels } = study;
@@ -569,7 +596,7 @@ ${localeOptions}
       <section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle">
         <div class="standalone-tool-head">
           <div><p class="section-kicker">DRAW / MATCH / LOOK UP</p><h2 id="handwritingToolTitle">${page.toolTitle}</h2></div>
-          <div class="status-pill" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.loading}</span></div>
+          <div class="status-pill is-ready" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.ready}</span></div>
         </div>
         <div class="handwriting-workspace">
           <section class="handwriting-draw-panel" aria-labelledby="handwritingDrawTitle">
@@ -580,7 +607,7 @@ ${localeOptions}
               <span class="handwriting-grid-line is-diagonal-one" aria-hidden="true"></span>
               <span class="handwriting-grid-line is-diagonal-two" aria-hidden="true"></span>
               <canvas id="handwritingCanvas" width="256" height="256" aria-label="${escapeHtml(page.toolTitle)}"></canvas>
-              <div class="handwriting-loader" id="handwritingLoader"><span></span><b>${page.messages.loading}</b></div>
+              <span id="handwritingLoader" hidden></span>
             </div>
             <div class="handwriting-actions">
               <button class="primary-action" id="handwritingAppend" type="button" disabled><span aria-hidden="true">＋</span><span>${page.append}</span></button>
@@ -596,7 +623,10 @@ ${localeOptions}
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">${page.candidateTitle}</h3><p>${page.candidateHint}</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="${escapeHtml(page.candidateTitle)}"></div>
-            <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">${page.candidateEmpty}</p>
+            <div class="handwriting-candidate-empty has-example" id="handwritingCandidateEmpty">
+              <p>${page.candidateEmpty}</p>
+              ${buildExample(locale, page)}
+            </div>
             <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>${page.resultTitle} ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>${page.remoteHint}</span><button id="handwritingRemoteLookup" type="button">${page.remoteAction}</button></div>
             <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
@@ -610,12 +640,12 @@ ${localeOptions}
                   <button id="studySave" type="button" aria-pressed="false">${icon("bookmark")}<span>${study.save}</span></button>
                 </div>
                 <dl>
-                  <div><dt>${page.pinyin}</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button">${icon("sound")}<span>${study.listen}</span></button></dd></div>
-${page.zhuyin ? `                  <div><dt>${page.zhuyin}</dt><dd id="handwritingResultZhuyin">-</dd></div>\n` : ""}                  <div id="studyDefinition" hidden><dt>${study.meaning}</dt><dd id="handwritingResultMeaning"></dd></div>
-                  <div><dt>${page.radical}</dt><dd id="handwritingResultRadical">-</dd></div>
-                  <div><dt>${page.structure}</dt><dd id="handwritingResultStructure">-</dd></div>
-                  <div><dt>${page.strokes}</dt><dd id="handwritingResultStrokes">-</dd></div>
-                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
+                  <div><dt>${page.pinyin}</dt><dd class="study-reading"><span id="handwritingResultPinyin"></span><button id="studyListen" type="button">${icon("sound")}<span>${study.listen}</span></button></dd></div>
+${page.zhuyin ? `                  <div><dt>${page.zhuyin}</dt><dd id="handwritingResultZhuyin"></dd></div>\n` : ""}                  <div id="studyDefinition" hidden><dt>${study.meaning}</dt><dd id="handwritingResultMeaning"></dd></div>
+                  <div><dt>${page.radical}</dt><dd id="handwritingResultRadical"></dd></div>
+                  <div><dt>${page.structure}</dt><dd id="handwritingResultStructure"></dd></div>
+                  <div><dt>${page.strokes}</dt><dd id="handwritingResultStrokes"></dd></div>
+                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode"></dd></div>
                 </dl>
               </div>
               <div class="study-examples" hidden>
