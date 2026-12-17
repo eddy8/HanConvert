@@ -172,3 +172,19 @@ test("adding a character keeps its details visible and reads the whole text with
   assert.match(source, /if \(!keepResult\) result\.hidden = true;/);
   assert.match(source, /JianfanTraditionalPinyin\.pinyin\(pinyinPro, value, options\)/);
 });
+
+test("the initial pad has a static illustrated example, separate from the editable result", async () => {
+  for (const prefix of ["", "zh-tw/", "en/", "ja/", "ko/"]) {
+    const html = await readFile(new URL(`../${prefix}chinese-handwriting-recognition/index.html`, import.meta.url), "utf8");
+    const example = html.split('class="handwriting-example"')[1].split('id="studyJump"')[0];
+    assert.match(example, />木<\/strong><b>mù/);
+    assert.match(example, /<dd>木<\/dd>/);
+    assert.match(example, /<dd>4<\/dd>/);
+    assert.equal(example.match(/<svg /g).length, 4);
+    assert.equal(example.match(/<polyline /g).length, 10);
+    assert.match(example, /data-handwriting-sample="木"/);
+    assert.doesNotMatch(html, /class="handwriting-loader"|data-message-loading=/);
+    assert.match(html, /id="handwritingAppend"[^>]*disabled/);
+    assert.match(html, /id="handwritingResult"[^>]*hidden/);
+  }
+});

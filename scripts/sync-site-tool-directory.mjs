@@ -9,7 +9,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { syncTrustFooter } from "./trust-navigation.mjs";
-import { contextualToolLinks } from "./contextual-tool-links-data.mjs";
+import { contextualToolLinks, handwritingPrompts } from "./contextual-tool-links-data.mjs";
 import { directoryLocales, directoryMarkerEnd, directoryMarkerStart } from "./site-tool-directory-data.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -78,7 +78,9 @@ export function applyDirectory(source, relativePath) {
   if (isHome) {
     const anchor = /(\n[ \t]*<\/section>\n)(\n[ \t]*<section class="feature-band")/;
     if (!anchor.test(html)) throw new Error(`Missing converter section end in ${relativePath}`);
-    return html.replace(anchor, `$1${buildHomeSection(locale)}\n$2`);
+    const editor = html.replace(/(?:<p class="handwriting-shortcut">.*?<\/p>\n +)?<span id="inputCount">/,
+      `<p class="handwriting-shortcut">${handwritingPrompts[locale][0]}</p>\n              <span id="inputCount">`);
+    return editor.replace(anchor, `$1${buildHomeSection(locale)}\n$2`);
   }
   // Some generators write the whole footer on one line; the directory then opens its own lines.
   const footer = /^([ \t]*)(.*?<footer class="site-footer">)(\n?)/m;

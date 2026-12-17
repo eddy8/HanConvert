@@ -4,10 +4,10 @@
     {
       "source": "styles.css",
       "output": "styles.min.css",
-      "sourceBytes": 218285,
-      "outputBytes": 178960,
-      "sourceSha256": "bb98c40d8159855fd891b3ed5d9d135c3e7adb717cbf1c81b90b62e9e7959bb1",
-      "outputSha256": "8021cfa272ad6e02fbe20efe3838379acc6e9051f073a27c77a91a200518bc5b"
+      "sourceBytes": 220921,
+      "outputBytes": 181194,
+      "sourceSha256": "ca97439ca9fdd9198f104387b621b62c3c18c2744201bbccd31ce1206cb07731",
+      "outputSha256": "3eea9ad873261b9e837590454be9213855e0ae83a15dfdde63c15af3eff4d2ef"
     }
   ]
 }

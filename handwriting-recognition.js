@@ -151,7 +151,32 @@
     return `U+${value.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`;
   }
 
+  const sampleStrokes = {
+    "人": [
+      [[151, 38], [145, 61], [135, 88], [121, 120], [105, 153], [85, 185], [60, 216]],
+      [[145, 73], [155, 99], [169, 130], [184, 160], [202, 188], [226, 214]]
+    ],
+    "大": [
+      [[48, 101], [88, 101], [130, 101], [172, 100], [215, 98]],
+      [[141, 39], [139, 69], [136, 100], [127, 132], [113, 162], [92, 190], [61, 215]],
+      [[135, 111], [151, 136], [168, 161], [190, 186], [219, 207]]
+    ],
+    "木": [
+      [[45, 103], [83, 103], [124, 103], [168, 102], [216, 101]],
+      [[132, 36], [132, 74], [132, 115], [131, 157], [131, 217]],
+      [[127, 111], [109, 134], [89, 157], [66, 180], [42, 197]],
+      [[137, 113], [157, 137], [180, 162], [205, 184], [226, 197]]
+    ],
+    "中": [
+      [[69, 75], [72, 106], [75, 139], [78, 170]],
+      [[72, 78], [111, 75], [151, 73], [190, 72], [187, 104], [184, 136], [181, 166]],
+      [[78, 161], [112, 160], [146, 159], [181, 158]],
+      [[130, 34], [130, 72], [130, 110], [130, 153], [130, 198], [130, 226]]
+    ]
+  };
+
   return {
+    sampleStrokes,
     cloneStrokes,
     describeStructure,
     encodeRemoteStrokes,
@@ -181,30 +206,6 @@
     ja: "/ja/",
     ko: "/ko/"
   };
-  const sampleStrokes = {
-    "人": [
-      [[151, 38], [145, 61], [135, 88], [121, 120], [105, 153], [85, 185], [60, 216]],
-      [[145, 73], [155, 99], [169, 130], [184, 160], [202, 188], [226, 214]]
-    ],
-    "大": [
-      [[48, 101], [88, 101], [130, 101], [172, 100], [215, 98]],
-      [[141, 39], [139, 69], [136, 100], [127, 132], [113, 162], [92, 190], [61, 215]],
-      [[135, 111], [151, 136], [168, 161], [190, 186], [219, 207]]
-    ],
-    "木": [
-      [[45, 103], [83, 103], [124, 103], [168, 102], [216, 101]],
-      [[132, 36], [132, 74], [132, 115], [131, 157], [131, 217]],
-      [[127, 111], [109, 134], [89, 157], [66, 180], [42, 197]],
-      [[137, 113], [157, 137], [180, 162], [205, 184], [226, 197]]
-    ],
-    "中": [
-      [[69, 75], [72, 106], [75, 139], [78, 170]],
-      [[72, 78], [111, 75], [151, 73], [190, 72], [187, 104], [184, 136], [181, 166]],
-      [[78, 161], [112, 160], [146, 159], [181, 158]],
-      [[130, 34], [130, 72], [130, 110], [130, 153], [130, 198], [130, 226]]
-    ]
-  };
-
   const core = window.HandwritingRecognitionCore;
   const body = document.body;
   const locale = body.dataset.locale || "zh-CN";
@@ -215,7 +216,7 @@
   const canvas = document.querySelector("#handwritingCanvas");
   const board = document.querySelector("#handwritingBoard");
   const status = document.querySelector("#handwritingStatus");
-  const loader = document.querySelector("#handwritingLoader");
+  const loader = usesKoreanReadings ? document.querySelector("#handwritingLoader") : null;
   const strokeCount = document.querySelector("#handwritingStrokeCount");
   const undoButton = document.querySelector("#handwritingUndo");
   const clearButton = document.querySelector("#handwritingClear");
@@ -491,7 +492,7 @@
     document.querySelectorAll("[data-handwriting-sample]").forEach((button) => {
       button.addEventListener("click", () => {
         const character = button.dataset.handwritingSample;
-        strokes = core.cloneStrokes(sampleStrokes[character] || []);
+        strokes = core.cloneStrokes(core.sampleStrokes[character] || []);
         redrawCanvas();
         updateStrokeControls();
         scheduleLookup(0);
@@ -500,8 +501,11 @@
   }
 
   function startWorker() {
-    setStatus("loading");
-    loader.hidden = false;
+    // The Chinese pad accepts strokes while its worker starts. The Hanja pad keeps its loader.
+    if (loader) {
+      setStatus("loading");
+      loader.hidden = false;
+    }
     try {
       worker = new Worker("/handwriting-recognition-worker.js");
       worker.addEventListener("message", handleWorkerMessage);
@@ -519,7 +523,7 @@
     const message = event.data || {};
     if (message.type === "ready") {
       workerReady = true;
-      loader.hidden = true;
+      if (loader) loader.hidden = true;
       if (strokes.length) requestLookup();
       else setStatus("ready", "ready");
       return;
@@ -541,7 +545,7 @@
 
   function showWorkerError() {
     workerReady = false;
-    loader.hidden = true;
+    if (loader) loader.hidden = true;
     setStatus("error", "error");
     canvas.classList.add("is-disabled");
   }
@@ -631,6 +635,7 @@
 
   function updateStrokeControls() {
     const count = strokes.length;
+    candidateEmpty.classList.toggle("has-strokes", count > 0);
     strokeCount.textContent = formatMessage("strokeCount", { count: count.toLocaleString(locale) });
     undoButton.disabled = count === 0;
     clearButton.disabled = count === 0;
@@ -654,11 +659,11 @@
     redrawCanvas();
     updateStrokeControls();
     candidates.replaceChildren();
-    candidateEmpty.hidden = false;
+    candidateEmpty.hidden = Boolean(keepResult && study);
     if (!keepResult) result.hidden = true;
     if (!keepResult && study) study.reset();
     setRemoteActionVisible(false);
-    if (workerReady) setStatus("ready", "ready");
+    if (!canvas.classList.contains("is-disabled") && (workerReady || !loader)) setStatus("ready", "ready");
   }
 
   function scheduleLookup(delay = 90) {
@@ -667,7 +672,8 @@
       clearDrawing();
       return;
     }
-    setStatus(workerReady ? "recognizing" : "loading");
+    if (canvas.classList.contains("is-disabled")) return;
+    setStatus(workerReady || !loader ? "recognizing" : "loading");
     if (!workerReady) return;
     lookupTimer = window.setTimeout(requestLookup, delay);
   }
@@ -810,7 +816,10 @@
     if (appendButton) appendButton.disabled = false;
     resultCharacter.textContent = character;
     const readings = usesKoreanReadings ? "" : getReadings(character);
-    if (study) study.select(character, readings);
+    if (study) {
+      candidateEmpty.hidden = true;
+      study.select(character, readings);
+    }
     resultPinyin.textContent = usesKoreanReadings ? "…" : (readings || "-");
     if (resultZhuyin) {
       resultZhuyin.textContent = readings.split(" / ").map(core.pinyinToZhuyin).filter(Boolean).join(" / ") || "-";

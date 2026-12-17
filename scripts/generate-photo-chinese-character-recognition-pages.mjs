@@ -1,3 +1,4 @@
+import { handwritingPrompts } from "./contextual-tool-links-data.mjs";
 import { toolFollowUps } from "./tool-workflow-examples.mjs";
 import { preserveToolLinks } from "./static-tool-links.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -410,6 +411,7 @@ function renderPage(locale) {
             <p class="photo-ocr-results-empty" id="photoResultsEmpty">${page.resultEmpty}</p>
             <div class="photo-ocr-result-text" id="photoResultText" role="region" aria-live="polite" aria-label="${page.resultTitle}" hidden></div>
             <div class="photo-ocr-result-actions" id="photoTextActions" hidden><output id="photoResultSummary"></output><button class="photo-ocr-pinyin-toggle" id="photoPinyinToggle" type="button" aria-pressed="false">${page.showPinyin}</button><button id="photoCopyPinyin" type="button" hidden>${page.copyPinyin}</button><button class="photo-ocr-speak" id="photoSpeakText" type="button" aria-pressed="false" hidden>${page.speakText}</button><a id="photoPinyinText" href="${localPath(locale, "chinese-to-pinyin")}" hidden>${page.textPinyin}</a><button id="photoCopyText" type="button">${page.copyText}</button></div>
+            <p class="handwriting-shortcut">${handwritingPrompts[locale][1]}</p>
             <article class="photo-ocr-character-detail" id="photoCharacterDetail" aria-labelledby="photoCharacterDetailTitle" hidden><h4 class="visually-hidden" id="photoCharacterDetailTitle">${page.detailTitle}</h4><output class="photo-ocr-result-character" id="photoResultCharacter"></output><dl class="photo-ocr-character-meta"><div><dt>${page.pinyin}</dt><dd id="photoResultPinyin">-</dd></div><div><dt>${page.strokes}</dt><dd id="photoResultStrokes">-</dd></div><div><dt>${page.unicode}</dt><dd id="photoResultUnicode">-</dd></div></dl><div class="photo-ocr-character-actions"><button id="photoCopyCharacter" type="button">${page.copyCharacter}</button><button id="photoSpeakCharacter" type="button" hidden>${page.speakCharacter}</button><a id="photoStrokeLink" href="${localPath(locale, "chinese-stroke-order")}">${page.strokeLink}</a><a id="photoPinyinLink" href="${localPath(locale, "chinese-to-pinyin")}">${page.pinyinLink}</a><a id="photoStructureLink" href="${localPath(locale, "chinese-character-lookup")}">${page.structureLink}</a></div></article>
           </section>
         </div>

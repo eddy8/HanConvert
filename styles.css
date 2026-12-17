@@ -11408,3 +11408,128 @@ html:has(.study-embedded) #mirrorSpeedBanner,
 .study-embedded .study-message {
   margin: 0;
 }
+
+.handwriting-shortcut {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.handwriting-shortcut a,
+.handwriting-example button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--accent-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(var(--ac), 0.5);
+}
+
+.handwriting-shortcut a:hover,
+.handwriting-example button:hover {
+  text-decoration-color: currentColor;
+}
+
+.photo-ocr-results .handwriting-shortcut {
+  margin-top: 8px;
+}
+
+.handwriting-candidate-empty.has-example {
+  border: 0;
+  margin-top: 18px;
+  gap: 12px;
+}
+
+.handwriting-candidate-empty.has-example p {
+  margin: 0;
+}
+
+.handwriting-example {
+  width: min(100%, 400px);
+  padding: 16px 12px 6px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+
+.has-strokes .handwriting-example,
+.study-widget .handwriting-example {
+  display: none;
+}
+
+.handwriting-example-title,
+.handwriting-example dl,
+.handwriting-example dl div,
+.handwriting-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.handwriting-example-title strong {
+  font: 3rem/1.1 var(--font-handwriting);
+  color: var(--ink);
+}
+
+.handwriting-example-title b {
+  font-size: 1.3rem;
+  color: var(--accent-ink);
+}
+
+.handwriting-example dl {
+  margin: 10px 0 14px;
+}
+
+.handwriting-example dl div {
+  gap: 6px;
+}
+
+.handwriting-example dd {
+  margin: 0;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.handwriting-steps {
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.handwriting-steps svg {
+  width: min(21%, 60px);
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat,
+              linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.handwriting-steps polyline:last-child {
+  stroke: var(--accent-ink);
+}
+
+.handwriting-example button {
+  background: none;
+  padding: 0 8px;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .handwriting-candidate-empty.has-example:not(.has-strokes) > p { display: none; }
+  .study-widget .handwriting-candidate-empty.has-example:not(.has-strokes) > p { display: block; }
+  .handwriting-example { padding-block: 8px 0; }
+  .handwriting-example-title strong { font-size: 2rem; }
+  .handwriting-example dl { margin: 6px 0; }
+  .handwriting-steps svg { width: min(20%, 42px); }
+  .handwriting-steps { margin-bottom: 0; }
+}

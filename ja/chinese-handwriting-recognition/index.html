@@ -197,7 +197,7 @@
     </script>
     <!-- seo-schema:end -->
   </head>
-  <body data-tool-page="handwriting-recognition" data-page-slug="chinese-handwriting-recognition" data-locale="ja" data-message-loading="手書き認識を読み込み中" data-message-ready="漢字を手書きできます" data-message-recognizing="似ている漢字を検索中" data-message-matched="候補を {count} 文字見つけました" data-message-no-match="候補が見つかりません。1画戻すか、書き直してください" data-message-remote-recognizing="オンライン認識で検索中" data-message-remote-no-match="オンライン認識でも適切な候補が見つかりませんでした" data-message-remote-error="オンライン認識に失敗しました。通信を確認してもう一度お試しください" data-message-error="手書き認識を読み込めません。通信を確認して再読み込みしてください" data-message-copied="選択した漢字をコピーしました" data-message-copy-failed="自動コピーに失敗しました。漢字を選択してコピーしてください" data-message-stroke-count="{count}画入力" data-message-appended="入力欄に追加しました：{character}" data-message-copied-text="入力欄の文字をコピーしました" data-message-candidate-label="候補の「{character}」を選択">
+  <body data-tool-page="handwriting-recognition" data-page-slug="chinese-handwriting-recognition" data-locale="ja" data-message-ready="漢字を手書きできます" data-message-recognizing="似ている漢字を検索中" data-message-matched="候補を {count} 文字見つけました" data-message-no-match="候補が見つかりません。1画戻すか、書き直してください" data-message-remote-recognizing="オンライン認識で検索中" data-message-remote-no-match="オンライン認識でも適切な候補が見つかりませんでした" data-message-remote-error="オンライン認識に失敗しました。通信を確認してもう一度お試しください" data-message-error="手書き認識を読み込めません。通信を確認して再読み込みしてください" data-message-copied="選択した漢字をコピーしました" data-message-copy-failed="自動コピーに失敗しました。漢字を選択してコピーしてください" data-message-stroke-count="{count}画入力" data-message-appended="入力欄に追加しました：{character}" data-message-copied-text="入力欄の文字をコピーしました" data-message-candidate-label="候補の「{character}」を選択">
     <a class="skip-nav" href="#main">メインコンテンツへ移動</a>
     <header class="site-header" aria-label="サイトヘッダー">
       <a class="brand" href="/ja/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">手</span><span>JianFan.app</span></a>
@@ -221,7 +221,7 @@
       <section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle">
         <div class="standalone-tool-head">
           <div><p class="section-kicker">DRAW / MATCH / LOOK UP</p><h2 id="handwritingToolTitle">マスの中に漢字を1文字書いてください</h2></div>
-          <div class="status-pill" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>手書き認識を読み込み中</span></div>
+          <div class="status-pill is-ready" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>漢字を手書きできます</span></div>
         </div>
         <div class="handwriting-workspace">
           <section class="handwriting-draw-panel" aria-labelledby="handwritingDrawTitle">
@@ -232,7 +232,7 @@
               <span class="handwriting-grid-line is-diagonal-one" aria-hidden="true"></span>
               <span class="handwriting-grid-line is-diagonal-two" aria-hidden="true"></span>
               <canvas id="handwritingCanvas" width="256" height="256" aria-label="マスの中に漢字を1文字書いてください"></canvas>
-              <div class="handwriting-loader" id="handwritingLoader"><span></span><b>手書き認識を読み込み中</b></div>
+              <span id="handwritingLoader" hidden></span>
             </div>
             <div class="handwriting-actions">
               <button class="primary-action" id="handwritingAppend" type="button" disabled><span aria-hidden="true">＋</span><span>入力欄に追加</span></button>
@@ -248,7 +248,16 @@
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">漢字の候補</h3><p>1画書くごとに候補が更新されます。最も近い漢字を選んでください。</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="漢字の候補"></div>
-            <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">最初の1画を書くと、漢字候補がここに表示されます。</p>
+            <div class="handwriting-candidate-empty has-example" id="handwritingCandidateEmpty">
+              <p>最初の1画を書くと、漢字候補がここに表示されます。</p>
+              <div class="handwriting-example">
+                <div class="handwriting-example-title"><span>例</span><strong lang="zh">木</strong><b>mù</b></div>
+                <p>木、木材</p>
+                <dl><div><dt>部首</dt><dd>木</dd></div><div><dt>画数</dt><dd>4</dd></div><div><dt>構成</dt><dd>単体</dd></div></dl>
+                <div class="handwriting-steps" role="img" aria-label="横、縦、左払い、右払い"><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/><polyline points="127,111 109,134 89,157 66,180 42,197"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/><polyline points="127,111 109,134 89,157 66,180 42,197"/><polyline points="137,113 157,137 180,162 205,184 226,197"/></svg></div>
+                <button type="button" data-handwriting-sample="木">「木」を試す</button>
+              </div>
+            </div>
             <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>漢字情報 ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>候補が合いませんか？</span><button id="handwritingRemoteLookup" type="button">オンライン認識を試す</button></div>
             <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
@@ -262,12 +271,12 @@
                   <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>単語帳に追加</span></button>
                 </div>
                 <dl>
-                  <div><dt>中国語ピンイン</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>発音を聞く</span></button></dd></div>
+                  <div><dt>中国語ピンイン</dt><dd class="study-reading"><span id="handwritingResultPinyin"></span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>発音を聞く</span></button></dd></div>
                   <div id="studyDefinition" hidden><dt>意味</dt><dd id="handwritingResultMeaning"></dd></div>
-                  <div><dt>部首</dt><dd id="handwritingResultRadical">-</dd></div>
-                  <div><dt>構成</dt><dd id="handwritingResultStructure">-</dd></div>
-                  <div><dt>画数</dt><dd id="handwritingResultStrokes">-</dd></div>
-                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
+                  <div><dt>部首</dt><dd id="handwritingResultRadical"></dd></div>
+                  <div><dt>構成</dt><dd id="handwritingResultStructure"></dd></div>
+                  <div><dt>画数</dt><dd id="handwritingResultStrokes"></dd></div>
+                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode"></dd></div>
                 </dl>
               </div>
               <div class="study-examples" hidden>

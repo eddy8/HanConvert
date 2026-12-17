@@ -7,7 +7,20 @@ import { toolFollowUps } from "./tool-workflow-examples.mjs";
 // into X"), not every occurrence of a common word such as 笔顺 or Pinyin.
 const localePrefixes = { "zh-CN": "", "zh-TW": "zh-tw/", en: "en/", ja: "ja/", ko: "ko/" };
 
+// Shown beside the source field and just below the photo recognition results.
+export const handwritingPrompts = {
+  "zh-CN": ["不会打？手写查字", "照片看不清？试试手写查字", "手写查字"],
+  "zh-TW": ["不會打？手寫查字", "照片不清楚？試試手寫查字", "手寫查字"],
+  en: ["Look up by handwriting", "Blurry photo? Look up by handwriting", "Look up by handwriting"],
+  ja: ["手書きで漢字検索", "写真で読み取れないときは手書きで漢字検索", "手書きで漢字検索"],
+  ko: ["손글씨로 한자 찾기", "사진이 흐린가요? 손글씨로 한자 찾기", "손글씨로 한자 찾기"]
+};
+
 export const contextualToolLinks = [
+  ...Object.entries(handwritingPrompts).flatMap(([locale, [home, photo, anchor]]) => [
+    [localePrefixes[locale].replace(/\/$/, ""), home, anchor, "chinese-handwriting-recognition"],
+    [localePrefixes[locale] + "photo-chinese-character-recognition", photo, anchor, "chinese-handwriting-recognition"]
+  ]),
   ...Object.entries(toolFollowUps).flatMap(([slug, translations]) =>
     Object.entries(translations).map(([locale, [text, anchor, target]]) =>
       [`${localePrefixes[locale]}${slug}`, text, anchor, target]

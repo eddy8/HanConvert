@@ -224,7 +224,7 @@
     </script>
     <!-- seo-schema:end -->
   </head>
-  <body data-tool-page="handwriting-recognition" data-page-slug="chinese-handwriting-recognition" data-locale="en" data-message-loading="Loading handwriting recognition" data-message-ready="Ready for Chinese handwriting input" data-message-recognizing="Finding matching Chinese characters" data-message-matched="Found {count} possible characters" data-message-no-match="No match yet. Undo a stroke or try drawing again" data-message-remote-recognizing="Checking with remote recognition" data-message-remote-no-match="Remote recognition found no better matches" data-message-remote-error="Remote recognition failed. Check your connection and try again" data-message-error="Recognition could not load. Check your connection and refresh" data-message-copied="Selected character copied" data-message-copy-failed="Automatic copy failed. Select and copy the character directly" data-message-stroke-count="{count} strokes drawn" data-message-appended="Added to text: {character}" data-message-copied-text="Text copied" data-message-candidate-label="Select candidate character {character}">
+  <body data-tool-page="handwriting-recognition" data-page-slug="chinese-handwriting-recognition" data-locale="en" data-message-ready="Ready for Chinese handwriting input" data-message-recognizing="Finding matching Chinese characters" data-message-matched="Found {count} possible characters" data-message-no-match="No match yet. Undo a stroke or try drawing again" data-message-remote-recognizing="Checking with remote recognition" data-message-remote-no-match="Remote recognition found no better matches" data-message-remote-error="Remote recognition failed. Check your connection and try again" data-message-error="Recognition could not load. Check your connection and refresh" data-message-copied="Selected character copied" data-message-copy-failed="Automatic copy failed. Select and copy the character directly" data-message-stroke-count="{count} strokes drawn" data-message-appended="Added to text: {character}" data-message-copied-text="Text copied" data-message-candidate-label="Select candidate character {character}">
     <a class="skip-nav" href="#main">Skip to main content</a>
     <header class="site-header" aria-label="Site header">
       <a class="brand" href="/en/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">手</span><span>JianFan.app</span></a>
@@ -248,7 +248,7 @@
       <section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle">
         <div class="standalone-tool-head">
           <div><p class="section-kicker">DRAW / MATCH / LOOK UP</p><h2 id="handwritingToolTitle">Draw one Chinese character in the grid</h2></div>
-          <div class="status-pill" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>Loading handwriting recognition</span></div>
+          <div class="status-pill is-ready" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>Ready for Chinese handwriting input</span></div>
         </div>
         <div class="handwriting-workspace">
           <section class="handwriting-draw-panel" aria-labelledby="handwritingDrawTitle">
@@ -259,7 +259,7 @@
               <span class="handwriting-grid-line is-diagonal-one" aria-hidden="true"></span>
               <span class="handwriting-grid-line is-diagonal-two" aria-hidden="true"></span>
               <canvas id="handwritingCanvas" width="256" height="256" aria-label="Draw one Chinese character in the grid"></canvas>
-              <div class="handwriting-loader" id="handwritingLoader"><span></span><b>Loading handwriting recognition</b></div>
+              <span id="handwritingLoader" hidden></span>
             </div>
             <div class="handwriting-actions">
               <button class="primary-action" id="handwritingAppend" type="button" disabled><span aria-hidden="true">＋</span><span>Add to text</span></button>
@@ -275,7 +275,16 @@
           <section class="handwriting-match-panel" aria-labelledby="handwritingCandidateTitle">
             <div class="panel-topline"><div><h3 id="handwritingCandidateTitle">Character matches</h3><p>Matches update after every stroke. Select the character that best fits your drawing.</p></div></div>
             <div class="handwriting-candidates" id="handwritingCandidates" role="listbox" aria-label="Character matches"></div>
-            <p class="handwriting-candidate-empty" id="handwritingCandidateEmpty">Draw the first stroke to see likely Chinese characters.</p>
+            <div class="handwriting-candidate-empty has-example" id="handwritingCandidateEmpty">
+              <p>Draw the first stroke to see likely Chinese characters.</p>
+              <div class="handwriting-example">
+                <div class="handwriting-example-title"><span>Example</span><strong lang="zh">木</strong><b>mù</b></div>
+                <p>tree; wood, lumber; wooden</p>
+                <dl><div><dt>Radical</dt><dd>木</dd></div><div><dt>Stroke count</dt><dd>4</dd></div><div><dt>Structure</dt><dd>single component</dd></div></dl>
+                <div class="handwriting-steps" role="img" aria-label="Horizontal, vertical, left-falling, right-falling"><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/><polyline points="127,111 109,134 89,157 66,180 42,197"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="45,103 83,103 124,103 168,102 216,101"/><polyline points="132,36 132,74 132,115 131,157 131,217"/><polyline points="127,111 109,134 89,157 66,180 42,197"/><polyline points="137,113 157,137 180,162 205,184 226,197"/></svg></div>
+                <button type="button" data-handwriting-sample="木">Try 木 on the pad</button>
+              </div>
+            </div>
             <button id="studyJump" type="button" aria-controls="handwritingResult" hidden><strong></strong><span>Character details ↓</span></button>
             <div class="handwriting-remote-action" id="handwritingRemoteAction" hidden><span>Results not right?</span><button id="handwritingRemoteLookup" type="button">Try remote recognition</button></div>
             <article class="handwriting-result study-card" id="handwritingResult" aria-labelledby="handwritingResultTitle" hidden>
@@ -289,12 +298,12 @@
                   <button id="studySave" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z" /></svg><span>Save character</span></button>
                 </div>
                 <dl>
-                  <div><dt>Pinyin</dt><dd class="study-reading"><span id="handwritingResultPinyin">-</span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>Listen</span></button></dd></div>
+                  <div><dt>Pinyin</dt><dd class="study-reading"><span id="handwritingResultPinyin"></span><button id="studyListen" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z M15 9q3 3 0 6 M18 5q7 7 0 14" /></svg><span>Listen</span></button></dd></div>
                   <div id="studyDefinition" hidden><dt>Meaning</dt><dd id="handwritingResultMeaning"></dd></div>
-                  <div><dt>Radical</dt><dd id="handwritingResultRadical">-</dd></div>
-                  <div><dt>Structure</dt><dd id="handwritingResultStructure">-</dd></div>
-                  <div><dt>Stroke count</dt><dd id="handwritingResultStrokes">-</dd></div>
-                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode">-</dd></div>
+                  <div><dt>Radical</dt><dd id="handwritingResultRadical"></dd></div>
+                  <div><dt>Structure</dt><dd id="handwritingResultStructure"></dd></div>
+                  <div><dt>Stroke count</dt><dd id="handwritingResultStrokes"></dd></div>
+                  <div><dt>Unicode</dt><dd id="handwritingResultUnicode"></dd></div>
                 </dl>
               </div>
               <div class="study-examples" hidden>

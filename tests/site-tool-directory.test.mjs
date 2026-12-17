@@ -62,7 +62,7 @@ test("the sync is idempotent and splits one-line footers", () => {
 test("in-copy tool mentions link to the tool they name", async () => {
   const { contextualToolLinks } = await import("../scripts/contextual-tool-links-data.mjs");
   for (const [page, , words, target] of contextualToolLinks) {
-    const prefix = page.match(/^(zh-tw|en|ja|ko)\//)?.[0] ?? "";
+    const prefix = (page + "/").match(/^(zh-tw|en|ja|ko)\//)?.[0] ?? "";
     await access(new URL(`${prefix}${target}/index.html`, root));
     const html = await readFile(new URL(`${page ? `${page}/` : ""}index.html`, root), "utf8");
     assert.ok(html.includes(`<a href="/${prefix}${target}/">${words}</a>`), `${page} → ${target}`);
@@ -74,4 +74,14 @@ test("adding an in-copy link does not move the sitemap lastmod", async () => {
   const plain = "<main><p>粘贴到繁体转简体工具即可。</p></main>";
   const linked = '<main><p>粘贴到<a href="/traditional-to-simplified/">繁体转简体工具</a>即可。</p></main>';
   assert.equal(indexableContentHash(linked), indexableContentHash(plain));
+});
+
+test("handwriting lookup is available beside converter input and photo results", async () => {
+  for (const prefix of ["", "zh-tw/", "en/", "ja/", "ko/"]) {
+    const link = `<a href="/${prefix}chinese-handwriting-recognition/">`;
+    const home = await readFile(new URL(`${prefix}index.html`, root), "utf8");
+    const photo = await readFile(new URL(`${prefix}photo-chinese-character-recognition/index.html`, root), "utf8");
+    assert.ok(home.slice(home.indexOf('id="inputTitle"'), home.indexOf('id="inputText"')).includes(link));
+    assert.ok(photo.slice(photo.indexOf('id="photoResultText"'), photo.indexOf('id="photoCharacterDetail"')).includes(link));
+  }
 });
