@@ -102,3 +102,36 @@
 - Do not change privacy statements as a side effect of unrelated work.
 - Do not add backend processing to a browser-local feature without explicit approval.
 - When a required check cannot be run, state that clearly in the final report.
+
+## UI & Copy Guidelines (Modern Editorial / Reference-Book Aesthetic)
+
+When modifying any page (home, tool subpages, download page, FAQ, etc.), strictly follow these visual and copy constraints to avoid the generic AI SaaS template look.
+
+### 1. Visual Guardrails (Anti-AI Constraints)
+- **No gradients or blue/purple palettes**: Do not use `bg-gradient-*` or large blue, indigo, or purple surfaces.
+- **No nested cards**: Avoid "card inside card" patterns (nested borders + shadows). Remove `shadow-md` / `shadow-lg`; use hairline borders (`1px solid #E7E5E0`) and whitespace for visual hierarchy.
+- **Restrained border radius**: Avoid large radii (`rounded-xl` / `rounded-2xl` / `rounded-3xl`). Standardize on `rounded-sm` or `rounded-md` (use `rounded-sm` for badges/seal marks).
+- **No numbered marketing grids**: Do not add `01 / 02 / 03` three-column feature cards or redundant "Common Use Cases" marketing sections.
+
+### 2. Design Tokens
+- Page background (warm off-white / rice paper): `#FAF9F6`
+- Input / panel background: `#FFFFFF` (separated by a 1px border only, no drop shadow)
+- Hairline border: `#E7E5E0` (hover/focus: `#A8A29E`)
+- Primary text (ink black): `#1C1917`
+- Secondary / muted text: `#57534E`
+- Accent color (cinnabar / seal red): `#B91C1C` (hover: `#991B1B`) — **strictly limited** to primary action buttons, the active tab underline (`2px`), and the top-left seal logo. Do not use it for large backgrounds.
+- **Typography pairing**:
+  - Headings & logo (serif): `"Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif`
+  - Body, inputs & buttons (sans-serif): `system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`
+
+### 3. Layout & Component Patterns
+- **Tool-first layout**: Keep the hero compact so the core interactive workbench is immediately visible above the fold. Remove unnecessary tags/badges from the hero.
+- **Segmented tabs**: Use clean text tabs with a `2px` cinnabar red bottom border for the active state instead of solid colored pills.
+- **Plain-text index list**: Present multi-tool navigation or related links as a categorized, text-only directory separated by font weight and hairlines—no icons or bordered cards.
+- **Reading comfort & progressive disclosure**: Keep generous padding and `leading-relaxed` line height inside input/output areas. Collapse advanced options and FAQs by default.
+
+### 4. Copywriting Discipline
+- **No third-person fluff or SEO stuffing**: Avoid phrases like "JianFan.app can be used as…", "ideal for…", or "dedicated to providing…".
+- **One-line value proposition**: Keep hero subtitles strictly factual (core capability + privacy, e.g., local browser processing, no uploads). Do not over-explain obvious UI actions.
+- **Show examples, not lectures**: Explain conversion rules or regional differences with concise pairs (e.g., `理发→理髮`, `软件→軟體`) rather than long descriptive sentences.
+- **Reference-book tone**: Use short, direct phrases. Favor nouns/verbs and keep button labels concise (2–4 Chinese characters / 1–2 English words).
