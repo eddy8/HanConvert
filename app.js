@@ -47,7 +47,7 @@ const translations = {
     languageLabel: "界面语言",
     eyebrow: "浏览器本地转换",
     title: "简繁转换：简体转繁体 / 繁体转简体",
-    lede: "粘贴文本即可转换。适合文章、社媒、字幕、产品文案和日常沟通，也适合作为在线繁体字转换、在线简体字转换和中文简繁转换工具。",
+    lede: "粘贴中文，简体和繁体可双向转换。转为繁体时，还可选择台湾正体或香港繁体。",
     workspaceKicker: "转换工作台",
     workspaceTitle: "输入、选择方向、复制结果",
     statusIdle: "准备加载转换引擎",
@@ -179,7 +179,6 @@ const translations = {
     linkWorksheet: "汉字练习纸",
     linkWordToTxt: "Word 转 TXT",
     linkCharacterCounter: "在线字数统计",
-    footerText: "JianFan.app 提供面向中文、日文和韩文的在线汉字工具，涵盖简繁转换、读音、笔顺、查字、手写与图片识别等功能。",
     privacyLink: "隐私声明"
   },
   "zh-TW": {
@@ -191,7 +190,7 @@ const translations = {
     languageLabel: "介面語言",
     eyebrow: "瀏覽器本地轉換",
     title: "簡繁轉換：簡體轉繁體 / 繁體轉簡體",
-    lede: "貼上文字即可轉換。適合文章、社群、字幕、產品文案與日常溝通，也適合作為正體中文轉換、台灣正體與香港繁體轉換工具。",
+    lede: "貼上中文即可繁簡互轉。簡體轉繁體時，可選用台灣正體或香港繁體。",
     workspaceKicker: "轉換工作台",
     workspaceTitle: "輸入、選擇方向、複製結果",
     statusIdle: "準備載入轉換引擎",
@@ -323,7 +322,6 @@ const translations = {
     linkWorksheet: "國字練習紙",
     linkWordToTxt: "DOCX 轉 TXT",
     linkCharacterCounter: "線上字數統計",
-    footerText: "JianFan.app 提供面向中文、日文與韓文的線上漢字工具，涵蓋簡繁轉換、讀音、筆順、查字、手寫與圖片辨識等功能。",
     privacyLink: "隱私聲明"
   },
   en: {
@@ -335,7 +333,7 @@ const translations = {
     languageLabel: "Language",
     eyebrow: "Local browser conversion",
     title: "Simplified to Traditional Chinese Converter",
-    lede: "Paste text and convert instantly. Use JianFan.app as a traditional to simplified Chinese converter, Chinese character converter, and regional wording tool without exposing technical settings.",
+    lede: "Convert between Simplified and Traditional Chinese. For Traditional Chinese, choose the standard, Taiwan, or Hong Kong variant.",
     workspaceKicker: "Conversion workspace",
     workspaceTitle: "Input, choose a direction, copy the result",
     statusIdle: "Ready to load converter",
@@ -467,7 +465,6 @@ const translations = {
     linkWorksheet: "Chinese worksheet generator",
     linkWordToTxt: "Word to text",
     linkCharacterCounter: "CJK character counter",
-    footerText: "JianFan.app provides online character tools for Chinese, Japanese, and Korean, including script conversion, readings, stroke order, dictionaries, handwriting, and image recognition.",
     privacyLink: "Privacy Statement"
   },
   ja: {
@@ -479,7 +476,7 @@ const translations = {
     languageLabel: "表示言語",
     eyebrow: "ブラウザー内で変換",
     title: "簡体字 繁体字 変換ツール",
-    lede: "テキストを貼り付けるだけで、中国語の簡体字と繁体字を相互変換できます。記事、SNS、字幕、製品コピー、日常の文章作成に使いやすい設計です。",
+    lede: "中国語の簡体字と繁体字を相互に変換できます。繁体字に変換する際は、台湾・香港の字体も選べます。",
     workspaceKicker: "変換ワークスペース",
     workspaceTitle: "入力、方向選択、結果コピー",
     statusIdle: "変換エンジンを読み込む準備ができました",
@@ -611,7 +608,6 @@ const translations = {
     linkWorksheet: "漢字練習プリント",
     linkWordToTxt: "Word TXT 変換",
     linkCharacterCounter: "文字数カウント",
-    footerText: "JianFan.app は、中国語・日本語・韓国語の漢字ツールを提供しています。簡繁変換、読み方、筆順、漢字検索、手書き・画像認識などをオンラインで利用できます。",
     privacyLink: "プライバシー声明"
   },
   ko: {
@@ -623,7 +619,7 @@ const translations = {
     languageLabel: "인터페이스 언어",
     eyebrow: "브라우저 로컬 변환",
     title: "간체 번체 변환기",
-    lede: "텍스트를 붙여 넣으면 중국어 간체와 번체를 바로 변환합니다. 글, 소셜 게시물, 자막, 제품 문구, 일상 커뮤니케이션에 적합합니다.",
+    lede: "중국어 간체와 번체를 양방향으로 변환할 수 있습니다. 번체로 바꿀 때는 대만식과 홍콩식 표기도 선택할 수 있습니다.",
     workspaceKicker: "변환 작업대",
     workspaceTitle: "입력, 방향 선택, 결과 복사",
     statusIdle: "변환 엔진을 불러올 준비가 되었습니다",
@@ -755,7 +751,6 @@ const translations = {
     linkWorksheet: "한자 쓰기 연습장",
     linkWordToTxt: "DOCX TXT 변환",
     linkCharacterCounter: "글자수 세기",
-    footerText: "JianFan.app는 중국어·일본어·한국어 한자 온라인 도구를 제공합니다. 간체·번체 변환, 읽기, 필순, 한자 찾기, 필기·사진 인식 등을 이용할 수 있습니다.",
     privacyLink: "개인정보 보호 안내"
   }
 };

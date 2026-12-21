@@ -1,4 +1,4 @@
-// Categorized tool directory shown in every page footer, and right below the converter on the
+// Categorized tool directory shown in the site footer, with category shortcuts below the converter on the
 // five home pages. Labels are each target page's core search term so the anchor text matches the
 // query that page ranks for. The first link of every locale points to the home page with the
 // broad converter keyword, which gives the home page an exact-match internal anchor site-wide.

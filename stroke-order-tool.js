@@ -191,10 +191,14 @@
   }
 
   function getWriterColors() {
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    return isLight
-      ? { strokeColor: "#12261f", outlineColor: "#b9cdc4", highlightColor: "#c26a00", drawingColor: "#0b7a58" }
-      : { strokeColor: "#f2f6f4", outlineColor: "#31574d", highlightColor: "#ffcc66", drawingColor: "#40f2b0" };
+    const theme = getComputedStyle(document.documentElement);
+    const color = (name) => theme.getPropertyValue(name).trim();
+    return {
+      strokeColor: color("--ink"),
+      outlineColor: color("--field-line"),
+      highlightColor: color("--accent-2-ink"),
+      drawingColor: color("--accent-ink")
+    };
   }
 
   // HanziWriter keeps colours per rendered stroke, so rebuild it with the new palette when the theme changes.

@@ -32,13 +32,17 @@ test("every locale lists the same tools", () => {
   assert.equal(new Set(sets).size, 1);
 });
 
-test("home pages show the directory below the converter, not in the footer", async () => {
+test("home shortcuts below the converter target each footer group exactly once", async () => {
   for (const prefix of ["", "zh-tw/", "en/", "ja/", "ko/"]) {
     const html = await readFile(new URL(`${prefix}index.html`, root), "utf8");
     const directory = html.indexOf('<section class="site-directory-band"');
     assert.ok(directory > html.indexOf('id="converterTitle"'), prefix || "zh-CN");
     assert.ok(directory < html.indexOf('<section class="feature-band"'), prefix || "zh-CN");
-    assert.doesNotMatch(html.slice(html.indexOf('<footer class="site-footer">')), /site-directory/);
+    const footer = html.slice(html.indexOf('<footer class="site-footer">'));
+    assert.equal(html.match(/class="site-directory"/gu)?.length, 1);
+    const shortcuts = [...html.slice(directory, html.indexOf('<section class="feature-band"')).matchAll(/href="#(tools-\d+)"/gu)];
+    assert.equal(shortcuts.length, directoryLocales[pageContext(prefix + "index.html").locale].groups.length);
+    assert.deepEqual(shortcuts.map(match => match[1]), [...footer.matchAll(/id="(tools-\d+)"/gu)].map(match => match[1]));
     assert.match(html, new RegExp(`<a href="/${prefix}" aria-current="page">`));
   }
 });
@@ -54,7 +58,7 @@ test("the sync is idempotent and splits one-line footers", () => {
   const page = '<main></main>\n    <footer class="site-footer"><p>x</p></footer>\n';
   const once = applyDirectory(page, "en/kanji-to-romaji/index.html");
   assert.equal(applyDirectory(once, "en/kanji-to-romaji/index.html"), once);
-  assert.match(once, /<footer class="site-footer">\n      <!-- site-tool-directory:start -->/);
+  assert.match(once, /<footer class="site-footer">\n      <div class="footer-heading">/);
   assert.match(once, /aria-current="page">Kanji to Romaji</);
   assert.deepEqual(pageContext("zh-tw/index.html"), { locale: "zh-TW", slug: "", isHome: true });
 });

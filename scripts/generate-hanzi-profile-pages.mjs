@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -175,12 +176,6 @@ function buildHeader(locale, suffix = "") {
     </header>`;
 }
 
-function buildFooter(locale) {
-  const ui = HANZI_UI[locale];
-  const prefix = HANZI_LOCALES[locale].prefix;
-  return `    <footer class="site-footer"><p>${ui.footerText}</p><nav class="footer-links" aria-label="${ui.footer}"><a href="/${prefix}about/">${ui.about}</a><a href="/${prefix}contact/">${ui.contact}</a><a href="/${prefix}privacy/">${ui.privacy}</a></nav></footer>`;
-}
-
 function buildSearchForm(locale, character = "") {
   const ui = HANZI_UI[locale];
   const prefix = HANZI_LOCALES[locale].prefix;
@@ -289,7 +284,7 @@ ${buildSearchForm(locale)}
         <section class="pinyin-faq" aria-labelledby="hanziHubFaqTitle"><h2 id="hanziHubFaqTitle">${ui.hubFaqTitle}</h2>${faq}</section>
       </section>
     </main>
-${buildFooter(locale)}
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
@@ -487,7 +482,7 @@ ${buildHeader(locale, profile.slug)}
         <p class="hanzi-profile-source"><strong>${ui.sourceTitle}：</strong>${ui.sourceText} <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> · <a href="https://www.unicode.org/reports/tr38/">Unicode Unihan</a></p>
       </section>
     </main>
-${buildFooter(locale)}
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
@@ -534,7 +529,8 @@ for (const profile of HANZI_PROFILES) {
 for (const locale of Object.keys(HANZI_LOCALES)) {
   const hubDirectory = path.join(projectRoot, HANZI_LOCALES[locale].prefix, "hanzi");
   await mkdir(hubDirectory, { recursive: true });
-  await writeFile(path.join(hubDirectory, "index.html"), `${buildHubPage(locale, profileRecords)}\n`);
+  const destination = path.join(hubDirectory, "index.html");
+  await writeFile(destination, withSiteDirectory(`${buildHubPage(locale, profileRecords)}\n`, destination));
 
   for (const profile of HANZI_PROFILES) {
     const character = formForLocale(profile, locale);
@@ -545,7 +541,8 @@ for (const locale of Object.keys(HANZI_LOCALES)) {
     };
     const directory = path.join(hubDirectory, profile.slug);
     await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, "index.html"), `${buildProfilePage(locale, profile, record, recordsByForm, profileRecords)}\n`);
+    const destination = path.join(directory, "index.html");
+    await writeFile(destination, withSiteDirectory(`${buildProfilePage(locale, profile, record, recordsByForm, profileRecords)}\n`, destination));
   }
 }
 

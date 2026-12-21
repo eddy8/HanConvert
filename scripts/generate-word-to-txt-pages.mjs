@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -72,7 +73,6 @@ const content = {
     ],
     related: "相关工具",
     relatedAria: "相关文件和文字工具",
-    footerText: "JianFan.app 提供浏览器本地运行的文件文本与中文转换工具。"
   },
   "zh-TW": {
     title: "DOCX轉TXT - Word轉文字檔線上工具 | JianFan.app",
@@ -130,7 +130,6 @@ const content = {
     ],
     related: "相關工具",
     relatedAria: "相關文件與文字工具",
-    footerText: "JianFan.app 提供在瀏覽器本機執行的文件文字與中文轉換工具。"
   },
   en: {
     title: "Word to Text Converter - DOCX to TXT Online | JianFan.app",
@@ -188,7 +187,6 @@ const content = {
     ],
     related: "Related tools",
     relatedAria: "Related document and text tools",
-    footerText: "JianFan.app provides browser-local document text and Chinese conversion tools."
   },
   ja: {
     title: "Word TXT 変換 - DOCXをテキストに変換 | JianFan.app",
@@ -246,7 +244,6 @@ const content = {
     ],
     related: "関連ツール",
     relatedAria: "関連する文書・文字ツール",
-    footerText: "JianFan.app はブラウザー内で使える文書テキスト・中国語変換ツールを提供します。"
   },
   ko: {
     title: "DOCX TXT 변환 - Word 문서 텍스트 변환 | JianFan.app",
@@ -305,7 +302,6 @@ const content = {
     ],
     related: "관련 도구",
     relatedAria: "관련 문서 및 텍스트 도구",
-    footerText: "JianFan.app는 브라우저에서 실행되는 문서 텍스트 및 중국어 변환 도구를 제공합니다."
   }
 };
 
@@ -453,20 +449,15 @@ ${page.faqs.map(([question, answer]) => `          <details><summary>${question}
 ${related}
         </nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
 
 function preserveExistingNavigation(generatedHtml, existingHtml) {
-  for (const pattern of [
-    /<nav class="landing-links"[\s\S]*?<\/nav>/,
-    /<footer class="site-footer">[\s\S]*?<\/footer>/
-  ]) {
-    const existingSection = existingHtml.match(pattern)?.[0];
-    if (existingSection) generatedHtml = generatedHtml.replace(pattern, existingSection);
-  }
-  return generatedHtml;
+  const pattern = /<nav class="landing-links"[\s\S]*?<\/nav>/;
+  const existing = existingHtml.match(pattern)?.[0];
+  return existing ? generatedHtml.replace(pattern, existing) : generatedHtml;
 }
 
 function syncTextFormatterLink(html, locale) {
@@ -492,7 +483,7 @@ for (const locale of Object.keys(locales)) {
     if (error.code !== "ENOENT") throw error;
   }
   html = syncTextFormatterLink(html, locale);
-  const generated = `${html}\n`;
+  const generated = withSiteDirectory(`${html}\n`, destination);
   if (checkOnly) {
     const existing = await readFile(destination, "utf8");
     if (generated !== existing) throw new Error(`${path.relative(projectRoot, destination)} is out of sync with the Word-to-TXT generator`);

@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -73,7 +74,6 @@ const content = {
     ],
     related: "相关工具",
     relatedAria: "相关日语与汉字工具",
-    footer: "JianFan.app 提供在浏览器中运行的日语读音、汉字与中文转换工具。"
   },
   "zh-TW": {
     title: "日文漢字轉羅馬字 - 日語羅馬拼音、平假名與注音 | JianFan.app",
@@ -130,7 +130,6 @@ const content = {
     ],
     related: "相關工具",
     relatedAria: "相關日語與漢字工具",
-    footer: "JianFan.app 提供在瀏覽器中運行的日語讀音、漢字與中文轉換工具。"
   },
   en: {
     title: "Kanji to Romaji Converter - Japanese to Alphabet | JianFan.app",
@@ -186,7 +185,6 @@ const content = {
     ],
     related: "Related tools",
     relatedAria: "Related Japanese and character tools",
-    footer: "JianFan.app provides browser-based Japanese reading, Kanji, and Chinese conversion tools."
   },
   ja: {
     title: "漢字をローマ字に変換 - ひらがな・ふりがな変換 | JianFan.app",
@@ -242,7 +240,6 @@ const content = {
     ],
     related: "関連ツール",
     relatedAria: "関連する日本語・漢字ツール",
-    footer: "JianFan.app はブラウザーで使える日本語読み方・漢字・中国語変換ツールを提供します。"
   },
   ko: {
     title: "일본어 한자 로마자 변환기 - 히라가나·후리가나 | JianFan.app",
@@ -298,7 +295,6 @@ const content = {
     ],
     related: "관련 도구",
     relatedAria: "관련 일본어 및 한자 도구",
-    footer: "JianFan.app는 브라우저에서 사용하는 일본어 발음, 한자 및 중국어 변환 도구를 제공합니다."
   }
 };
 
@@ -421,20 +417,15 @@ ${page.faqs.map(([question, answer]) => `          <details><summary>${question}
 ${links}
         </nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footer}</p><nav class="footer-links" aria-label="${meta.footerAria}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
 
 function preserveExistingNavigation(generatedHtml, existingHtml) {
-  for (const pattern of [
-    /<nav class="landing-links"[\s\S]*?<\/nav>/,
-    /<footer class="site-footer">[\s\S]*?<\/footer>/
-  ]) {
-    const existingSection = existingHtml.match(pattern)?.[0];
-    if (existingSection) generatedHtml = generatedHtml.replace(pattern, existingSection);
-  }
-  return generatedHtml;
+  const pattern = /<nav class="landing-links"[\s\S]*?<\/nav>/;
+  const existing = existingHtml.match(pattern)?.[0];
+  return existing ? generatedHtml.replace(pattern, existing) : generatedHtml;
 }
 
 for (const locale of Object.keys(locales)) {
@@ -447,7 +438,7 @@ for (const locale of Object.keys(locales)) {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  const generated = `${html}\n`;
+  const generated = withSiteDirectory(`${html}\n`, destination);
   if (checkOnly) {
     const existing = await readFile(destination, "utf8");
     if (generated !== existing) throw new Error(`${path.relative(projectRoot, destination)} is out of sync with the Kanji-to-Romaji generator`);

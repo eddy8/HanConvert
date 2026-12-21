@@ -110,7 +110,7 @@
   </head>
   <body data-tool-page="kanji-to-hiragana" data-page-slug="kanji-to-hiragana" data-locale="zh-CN" data-dictionary-path="https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/" data-dictionary-fallback-path="https://cdn.jsdelivr.net/npm/kuromoji@0.1.2/dict/" data-message-idle="等待输入日语文本" data-message-components="正在加载日语读音组件 {current}/{total}" data-message-dictionary="正在加载日语词典 {current}/{total}" data-message-initializing="正在初始化日语词典" data-message-converting="正在转换第 {current}/{total} 段" data-message-complete="正在整理转换结果" data-message-ready="日语读音转换完成" data-message-copied-text="已复制普通文本" data-message-copied-html="已复制 Ruby HTML" data-message-copy-failed="无法自动复制，请手动选择内容" data-message-component-error="转换组件加载失败，请刷新页面" data-message-dictionary-error="日语词典加载失败，请检查网络后重试" data-message-not-japanese="请输入包含日文汉字或假名的文本" data-message-too-long="文本不能超过 {limit} 个字符">
     <a class="skip-nav" href="#main">跳到主要内容</a>
-    <header class="site-header" aria-label="网站页眉"><a class="brand" href="/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">読</span><span>JianFan.app</span></a><nav class="top-actions" aria-label="主要导航"><a class="nav-link" href="/">网站首页</a><label class="language-picker"><span>界面语言</span><select id="localeSelect" aria-label="界面语言">
+    <header class="site-header" aria-label="网站页眉"><a class="brand" href="/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><nav class="top-actions" aria-label="主要导航"><a class="nav-link" href="/">网站首页</a><label class="language-picker"><span>界面语言</span><select id="localeSelect" aria-label="界面语言">
               <option value="zh-CN" selected>简体中文</option>
               <option value="zh-TW">繁體中文</option>
               <option value="en">English</option>
@@ -169,6 +169,11 @@
       <!-- blog-guide-links:end -->
     </main>
     <footer class="site-footer">
+      <div class="footer-heading">
+        <a class="brand" href="/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span>JianFan.app</a>
+        <p>中日韩文字工具</p>
+        <a class="footer-top" href="#top">返回顶部<span aria-hidden="true">↑</span></a>
+      </div>
       <!-- site-tool-directory:start -->
       <nav class="site-directory" aria-label="全部工具">
         <div class="site-directory-group">
@@ -230,12 +235,14 @@
         </div>
       </nav>
       <!-- site-tool-directory:end -->
-      <p>JianFan.app 提供在浏览器中运行的日语读音、汉字学习与中文转换工具。</p><nav class="footer-links" aria-label="页脚">
+      <nav class="footer-links" aria-label="页脚">
+        <a href="/blog/">使用指南</a>
         <a href="/about/">关于我们</a>
         <a href="/contact/">联系我们</a>
         <a href="/data-sources/">数据来源</a>
         <a href="/privacy/">隐私声明</a>
         <a href="/terms/">使用条款</a>
-      </nav></footer>
+      </nav>
+    </footer>
   </body>
 </html>

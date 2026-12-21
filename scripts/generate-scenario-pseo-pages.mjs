@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -208,7 +209,7 @@ ${faqs.map(([question, answer]) => `        <details><summary>${escapeHtml(quest
 ${buildSiblingLinks(locale, scenario)}
         </nav></section>
     </main>
-    <footer class="site-footer"><p>${ui.footerText}</p><nav class="footer-links" aria-label="${ui.footer}"><a href="/${metadata.prefix}about/">${ui.about}</a><a href="/${metadata.prefix}contact/">${ui.contact}</a><a href="/${metadata.prefix}privacy/">${ui.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>
 `;
@@ -268,7 +269,8 @@ for (const scenario of SCENARIO_PAGES) {
     assertSeoLength(locale, page, scenario);
     const outputDirectory = path.join(projectRoot, metadata.prefix, scenario.slug);
     await mkdir(outputDirectory, { recursive: true });
-    await writeFile(path.join(outputDirectory, "index.html"), buildPage(locale, scenario), "utf8");
+    const destination = path.join(outputDirectory, "index.html");
+    await writeFile(destination, withSiteDirectory(buildPage(locale, scenario), destination), "utf8");
   }
 }
 

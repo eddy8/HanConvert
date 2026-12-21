@@ -8,20 +8,19 @@
 <link rel="canonical" href="https://jianfan.app/2048/claude/" />
 <meta name="robots" content="noindex, nofollow" />
 <title>2048 数字合并游戏 - 键盘、触屏与撤销操作 | JianFan.app</title>
-<style>/* Hallmark · checked: 2026-10-25 · scope: app · built: the project · redesign: polish · v2.0.0 */
-/* Preserve the existing game layout and palette; improve readable text and keyboard focus. */
+<style>
 /* =========================================================
    1. 设计变量：颜色 + 棋盘尺寸（全部基于 --board 自适应）
    ========================================================= */
 :root {
-  --focus: #ffd166;
+  --focus: #e49579;
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-  --bg: #0d1017;
-  --panel: #161b26;
-  --board-bg: #1a202c;
+  --bg: #181715;
+  --panel: #252320;
+  --board-bg: #302d29;
   --cell-bg: rgba(255, 255, 255, 0.045);
-  --text: #e6e9f0;
-  --muted: #8a93a6;
+  --text: #faf9f5;
+  --muted: #b6afa5;
 
   --board: min(92vw, 470px, 64vh);                 /* 棋盘边长 */
   --gap: calc(var(--board) * 0.028);                /* 格子间距 */
@@ -29,12 +28,7 @@
   --radius: calc(var(--cell) * 0.13);
   --slide: 110ms;                                   /* 移动动画时长（与 JS 的 ANIM_MS 一致） */
 
-  --palette-231c48: #231c48;
-  --palette-0e2c3c: #0e2c3c;
-  --palette-ffe259: #ffe259;
-  --palette-ff7a18: #ff7a18;
   --palette-ff2e63: #ff2e63;
-  --palette-255-120-40-0p25: rgba(255, 120, 40, 0.25);
   --palette-255-255-255-0p06: rgba(255, 255, 255, 0.06);
   --palette-255-209-102-0: rgba(255, 209, 102, 0);
   --palette-255-209-102-0p7: rgba(255, 209, 102, 0.7);
@@ -43,9 +37,6 @@
   --palette-7cf5c8: #7cf5c8;
   --palette-80-255-190-0p5: rgba(80, 255, 190, 0.5);
   --palette-fff: #fff;
-  --palette-8b5cf6: #8b5cf6;
-  --palette-6366f1: #6366f1;
-  --palette-99-102-241-0p35: rgba(99, 102, 241, 0.35);
   --palette-255-255-255-0p08: rgba(255, 255, 255, 0.08);
   --palette-1a1300: #1a1300;
   --palette-0-0-0-0p45: rgba(0, 0, 0, 0.45);
@@ -110,10 +101,7 @@ body {
   padding: 16px;
   overflow-x: clip;
   color: var(--text);
-  background:
-    radial-gradient(1200px 600px at 15% -10%, var(--palette-231c48) 0%, transparent 60%),
-    radial-gradient(900px 500px at 110% 110%, var(--palette-0e2c3c) 0%, transparent 55%),
-    var(--bg);
+  background: var(--bg);
   font-family: var(--font-ui);
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
@@ -142,11 +130,8 @@ body {
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.04em;
-  background: linear-gradient(135deg, var(--palette-ffe259), var(--palette-ff7a18) 45%, var(--palette-ff2e63));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 4px 18px var(--palette-255-120-40-0p25));
+  font-family: Georgia, serif;
+  color: var(--focus);
 }
 
 .tagline {
@@ -247,8 +232,7 @@ body {
 .btn svg { width: 16px; height: 16px; }
 
 .btn.primary {
-  background: linear-gradient(135deg, var(--palette-8b5cf6), var(--palette-6366f1));
-  box-shadow: 0 6px 20px var(--palette-99-102-241-0p35);
+  background: #a9583e;
 }
 
 .btn.ghost {

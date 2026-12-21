@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -324,7 +325,7 @@ for (const [slug, page] of Object.entries(pages)) {
       if (error.code !== "ENOENT") throw error;
       source = await readFile(path.join(projectRoot, localeData.source), "utf8");
     }
-    const generated = preparePage(source, slug, locale, page);
+    const generated = withSiteDirectory(preparePage(source, slug, locale, page), destination);
     if (checkOnly) {
       if (generated !== source) throw new Error(`${path.relative(projectRoot, destination)} is out of sync with the direction-page generator`);
     } else {

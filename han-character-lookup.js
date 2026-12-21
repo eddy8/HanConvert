@@ -12,7 +12,7 @@
   const localePrefixes = { "zh-CN": "", "zh-TW": "zh-tw/", en: "en/", ja: "ja/", ko: "ko/" };
   const dataCache = new Map();
   const strokeCache = new Map();
-  const componentColors = ["#40f2b0", "#ffcc66", "#ff7d8b"];
+  const componentColors = ["var(--component-teal)", "var(--accent-ink)", "var(--accent-2)"];
   const componentPageSize = 72;
   const svgNamespace = "http://www.w3.org/2000/svg";
   const elements = {
@@ -587,7 +587,7 @@
     button.type = "button";
     button.className = "han-lookup-tree-character";
     button.dataset.path = path.join(".");
-    const color = path.length ? componentColors[path[0] % componentColors.length] : "#eefcf5";
+    const color = path.length ? componentColors[path[0] % componentColors.length] : "var(--ink)";
     button.style.setProperty("--component-color", color);
     const glyph = document.createElement("strong");
     glyph.textContent = character;
@@ -644,7 +644,7 @@
         const path = document.createElementNS(svgNamespace, "path");
         const match = currentMatches[index];
         path.setAttribute("d", pathData);
-        path.setAttribute("fill", Array.isArray(match) && match.length ? componentColors[match[0] % componentColors.length] : "#8aa39a");
+        path.setAttribute("fill", Array.isArray(match) && match.length ? componentColors[match[0] % componentColors.length] : "var(--muted)");
         group.append(path);
       });
       svg.append(group);

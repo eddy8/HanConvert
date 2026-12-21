@@ -253,7 +253,6 @@ export const HANZI_UI = Object.freeze({
   "zh-CN": Object.freeze({
     skip: "跳到主要内容", header: "网站页眉", nav: "主要导航", home: "网站首页", dictionary: "汉字字典", language: "界面语言",
     about: "关于我们", contact: "联系我们", privacy: "隐私声明", footer: "页脚",
-    footerText: "JianFan.app 提供汉字查询、拼音、笔顺、结构拆解、练习纸和中文转换工具。",
     hubTitle: "常用汉字查询：拼音、部首、笔画与笔顺 | JianFan",
     hubDescription: "常用汉字字典，集中查询汉字拼音、部首、笔画、结构、简繁异体和常见词语。选择具体汉字可继续查看动态笔顺、日语读音、韩国汉字音，并生成田字格练习字帖。",
     hubKicker: "常用汉字资料库", hubHeading: "常用汉字拼音、部首与笔画查询", hubIntro: "选择汉字即可查看读音、含义、部首、笔画、结构、简繁字形和常见词语，并继续使用笔顺与练字工具。",
@@ -287,7 +286,6 @@ export const HANZI_UI = Object.freeze({
   "zh-TW": Object.freeze({
     skip: "跳到主要內容", header: "網站頁首", nav: "主要導覽", home: "網站首頁", dictionary: "國字字典", language: "介面語言",
     about: "關於我們", contact: "聯絡我們", privacy: "隱私聲明", footer: "頁尾",
-    footerText: "JianFan.app 提供國字查詢、漢語拼音、筆順、結構拆解、練習紙與中文轉換工具。",
     hubTitle: "常用國字查詢：拼音、部首、筆畫與筆順 | JianFan",
     hubDescription: "常用國字字典，集中查詢漢語拼音、部首、筆畫、結構、簡繁異體與常用詞語。選擇國字可繼續查看動態筆順、日語讀音、韓國漢字音，並製作練習紙。",
     hubKicker: "常用國字資料庫", hubHeading: "常用國字拼音、部首與筆畫查詢", hubIntro: "選擇國字即可查看讀音、含義、部首、筆畫、結構、簡繁字形與常用詞語，並繼續使用筆順和練字工具。",
@@ -321,7 +319,6 @@ export const HANZI_UI = Object.freeze({
   en: Object.freeze({
     skip: "Skip to main content", header: "Site header", nav: "Primary navigation", home: "Home", dictionary: "Hanzi dictionary", language: "Language",
     about: "About", contact: "Contact", privacy: "Privacy Statement", footer: "Footer",
-    footerText: "JianFan.app provides Chinese character lookup, Pinyin, stroke order, decomposition, worksheets and text conversion tools.",
     hubTitle: "Chinese Character Dictionary: Pinyin, Radicals, Strokes | JianFan",
     hubDescription: "Browse common Chinese characters by Pinyin, meaning, radical, strokes and structure. Compare variants, readings, stroke order and printable practice sheets.",
     hubKicker: "COMMON HANZI DIRECTORY", hubHeading: "Chinese character dictionary with Pinyin and radicals", hubIntro: "Choose a Hanzi to see its Mandarin reading, meaning, radical, strokes, structure, regional forms, useful words and direct learning tools.",
@@ -355,7 +352,6 @@ export const HANZI_UI = Object.freeze({
   ja: Object.freeze({
     skip: "メインコンテンツへ移動", header: "サイトヘッダー", nav: "メインナビゲーション", home: "ホーム", dictionary: "漢字検索", language: "表示言語",
     about: "JianFan.app について", contact: "お問い合わせ", privacy: "プライバシー声明", footer: "フッター",
-    footerText: "JianFan.app は漢字検索、読み方、筆順、構成分解、練習プリント、中国語変換ツールを提供します。",
     hubTitle: "常用漢字検索・読み方・部首・画数 | JianFan",
     hubDescription: "常用漢字の読み方、意味、部首、画数、字形構成を一覧から検索。中国語ピンイン、簡体字・繁体字、韓国漢字音、関連語を確認し、筆順や漢字練習プリントも利用できます。",
     hubKicker: "常用漢字データ", hubHeading: "常用漢字の読み方・意味・部首検索", hubIntro: "漢字を選ぶと、日本語の読み方と意味、部首、画数、構成、中国語の字形・ピンイン、韓国漢字音、関連語を確認できます。",
@@ -389,7 +385,6 @@ export const HANZI_UI = Object.freeze({
   ko: Object.freeze({
     skip: "주요 내용으로 이동", header: "사이트 헤더", nav: "주요 탐색", home: "홈", dictionary: "한자 사전", language: "언어",
     about: "소개", contact: "문의", privacy: "개인정보 보호 안내", footer: "바닥글",
-    footerText: "JianFan.app은 한자 검색, 뜻과 음, 필순, 구조 분석, 쓰기 연습장과 문자 변환 도구를 제공합니다.",
     hubTitle: "한자 뜻·음·부수·획수 사전 | JianFan.app",
     hubDescription: "상용 한자의 뜻과 음, 부수, 획수, 구조를 찾으세요. 중국어 병음, 간체자·번체자, 일본어 읽기, 필순과 쓰기 연습장도 이용할 수 있습니다.",
     hubKicker: "상용 한자 자료", hubHeading: "한자 뜻·음·부수·획수 찾기", hubIntro: "한자를 선택해 한국 한자음과 뜻, 부수, 획수, 구조, 중국어 병음, 간체자·번체자, 일본어 읽기와 관련 단어를 확인하세요.",

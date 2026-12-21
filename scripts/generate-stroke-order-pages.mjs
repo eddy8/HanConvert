@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,7 +33,7 @@ const content = {
     cards: [["动态笔顺演示", "按正确顺序逐笔播放汉字书写动画，可暂停、继续或单独查看下一笔。"], ["简繁体与多字切换", "一次输入最多 8 个汉字，在同一工作区逐字切换，查看笔画数、拼音和 Unicode。"], ["互动书写练习", "直接在田字格中跟写，系统会提示错误笔画并在完成后显示错误次数。"]],
     faqTitle: "汉字笔顺查询常见问题",
     faqs: [["可以查询繁体字笔顺吗？", "可以。数据覆盖 9,000 多个常见简体字与繁体字，但极少数生僻字可能尚未收录。"], ["怎样逐笔查看汉字笔画顺序？", "查询汉字后点击“下一笔”，即可按顺序单独播放每一笔；点击“重置”可从第一笔重新开始。"], ["可以在线练习写汉字吗？", "可以。点击“书写练习”，然后在田字格中按照正确笔顺书写。"], ["不同地区的汉字笔顺都相同吗？", "不一定。中国大陆、台湾、香港和日本的部分字形及笔顺规范可能不同，本工具提供学习参考，正式教学请以当地规范为准。"]],
-    related: "相关工具", relatedAria: "相关文字工具", footerText: "JianFan.app 提供中文转换、拼音与汉字笔顺学习工具。"
+    related: "相关工具", relatedAria: "相关文字工具"
   },
   "zh-TW": {
     title: "漢字筆順查詢 - 線上筆畫順序動畫與書寫練習 | JianFan.app",
@@ -48,7 +49,7 @@ const content = {
     cards: [["動態筆順示範", "依正確順序逐筆播放漢字書寫動畫，可暫停、繼續或單獨查看下一筆。"], ["簡繁體與多字切換", "一次輸入最多 8 個漢字，在同一工作區逐字切換並查看筆畫數、拼音與 Unicode。"], ["互動書寫練習", "直接在田字格中跟寫，系統會提示錯誤筆畫並在完成後顯示錯誤次數。"]],
     faqTitle: "漢字筆順查詢常見問題",
     faqs: [["可以查詢簡體字筆順嗎？", "可以。資料涵蓋 9,000 多個常見簡體字與繁體字，但極少數生僻字可能尚未收錄。"], ["如何逐筆查看漢字筆畫順序？", "查詢後點選「下一筆」即可依序播放每一筆，點選「重設」可重新開始。"], ["可以線上練習寫漢字嗎？", "可以。點選「書寫練習」，再於田字格中依正確筆順書寫。"], ["不同地區的漢字筆順都相同嗎？", "不一定。台灣、中國大陸、香港與日本的部分字形及筆順規範可能不同，正式教學請以當地規範為準。"]],
-    related: "相關工具", relatedAria: "相關文字工具", footerText: "JianFan.app 提供中文轉換、拼音與漢字筆順學習工具。"
+    related: "相關工具", relatedAria: "相關文字工具"
   },
   en: {
     title: "Chinese Stroke Order - Animation and Writing Practice | JianFan.app",
@@ -64,7 +65,7 @@ const content = {
     cards: [["Animated stroke order", "Play each stroke in sequence, pause and resume the animation, or inspect one stroke at a time."], ["Multiple Simplified and Traditional characters", "Enter up to eight Hanzi, switch between them, and view stroke count, Pinyin, and Unicode."], ["Interactive writing practice", "Draw directly in the grid and receive stroke-order hints plus a mistake count when practice is complete."]],
     faqTitle: "Chinese stroke order questions",
     faqs: [["Does it support Traditional Chinese characters?", "Yes. The dataset covers more than 9,000 common Simplified and Traditional characters, although a few rare characters may be unavailable."], ["How can I view strokes one at a time?", "Select a character and press “Next stroke” to animate each stroke in order. Reset to start again."], ["Can I practice writing online?", "Yes. Start Writing practice and draw the character directly inside the grid."], ["Is stroke order identical in every region?", "Not always. Some forms and conventions differ across Mainland China, Taiwan, Hong Kong, and Japan. Use the relevant local standard for formal teaching."]],
-    related: "Related tools", relatedAria: "Related character tools", footerText: "JianFan.app provides Chinese conversion, Pinyin, and stroke-order learning tools."
+    related: "Related tools", relatedAria: "Related character tools"
   },
   ja: {
     title: "中国語漢字の筆順・書き順検索 - アニメーション練習 | JianFan.app",
@@ -80,7 +81,7 @@ const content = {
     cards: [["筆順アニメーション", "正しい順番で1画ずつ再生し、一時停止・再開・次の画の確認ができます。"], ["簡体字・繁体字と複数文字", "最大8文字を入力して切り替え、画数・ピンイン・Unicodeを確認できます。"], ["書き取り練習", "マス内に直接書き、筆順のヒントと練習完了時の間違い回数を確認できます。"]],
     faqTitle: "中国語漢字の筆順に関する質問",
     faqs: [["繁体字にも対応していますか？", "はい。9,000字以上の一般的な簡体字・繁体字に対応しますが、一部の難字は未収録です。"], ["1画ずつ確認できますか？", "「次の画」を押すと順番に1画ずつ再生できます。"], ["ブラウザーで書き取り練習できますか？", "はい。「書き取り練習」を開始し、マス内に正しい筆順で書いてください。"], ["中国語と日本語の漢字は同じ筆順ですか？", "必ずしも同じではありません。このページは中国語漢字のデータを使用しているため、日本の学校教育では日本の基準も確認してください。"]],
-    related: "関連ツール", relatedAria: "関連文字ツール", footerText: "JianFan.app は中国語変換・ピンイン・漢字筆順学習ツールを提供します。"
+    related: "関連ツール", relatedAria: "関連文字ツール"
   },
   ko: {
     title: "중국어 한자 필순 조회 - 획순 애니메이션과 쓰기 연습 | JianFan.app",
@@ -96,7 +97,7 @@ const content = {
     cards: [["필순 애니메이션", "올바른 순서로 한 획씩 재생하고 일시 정지, 계속 또는 다음 획 보기를 사용할 수 있습니다."], ["간체·번체와 여러 글자", "최대 8자를 입력해 전환하고 획수, 병음과 Unicode를 확인합니다."], ["대화형 쓰기 연습", "격자 안에 직접 쓰면 잘못된 획을 알려 주고 완료 후 오류 횟수를 표시합니다."]],
     faqTitle: "중국어 한자 필순 자주 묻는 질문",
     faqs: [["번체 한자도 지원하나요?", "네. 9,000자 이상의 일반 간체와 번체를 지원하지만 일부 희귀 한자는 없을 수 있습니다."], ["한 획씩 볼 수 있나요?", "“다음 획”을 누르면 올바른 순서대로 한 획씩 재생됩니다."], ["온라인 쓰기 연습이 가능한가요?", "네. “쓰기 연습”을 시작하고 격자 안에 올바른 필순으로 쓰세요."], ["지역마다 한자 필순이 모두 같나요?", "항상 같지는 않습니다. 중국 대륙, 대만, 홍콩, 일본의 일부 자형과 필순 규정은 다를 수 있으므로 정규 교육에서는 현지 기준을 확인하세요."]],
-    related: "관련 도구", relatedAria: "관련 문자 도구", footerText: "JianFan.app는 중국어 변환, 병음과 한자 필순 학습 도구를 제공합니다."
+    related: "관련 도구", relatedAria: "관련 문자 도구"
   }
 };
 
@@ -200,7 +201,7 @@ ${page.faqs.map(([question, answer]) => `          <details><summary>${question}
 ${related}
         </nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
@@ -208,7 +209,8 @@ ${related}
 for (const locale of Object.keys(locales)) {
   const directory = path.join(projectRoot, locales[locale].prefix, slug);
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), `${buildPage(locale)}\n`);
+  const destination = path.join(directory, "index.html");
+  await writeFile(destination, withSiteDirectory(`${buildPage(locale)}\n`, destination));
 }
 
 console.log("Generated 5 multilingual Chinese stroke-order pages.");

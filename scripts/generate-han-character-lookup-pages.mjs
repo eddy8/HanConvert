@@ -1,3 +1,4 @@
+import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -77,7 +78,6 @@ const content = {
     ],
     related: "相关汉字工具",
     relatedAria: "相关汉字与文字工具",
-    footerText: "JianFan.app 提供浏览器中运行的汉字结构、手写识别、拼音、笔顺与中文转换工具。",
     messages: {
       loading: "正在查询汉字资料", ready: "已显示“{character}”的结构", invalid: "请输入至少一个汉字", missing: "暂时没有“{character}”的结构数据", missingDetail: "当前字库暂未收录“{character}”，可以改用手写查字或查询其他汉字。", copied: "已复制“{character}”", copyFailed: "自动复制失败，请直接选择汉字复制", structureUnavailable: "“{character}”暂无可靠的部件拆解", allStrokes: "正在显示“{character}”的全部笔画", selectedComponent: "已聚焦部件“{character}”", queryComponent: "查询“{character}”", semanticComponent: "“{character}”表意", phoneticComponent: "“{character}”表音", glyphLabel: "汉字“{character}”的彩色部件字形", glyphUnavailable: "彩色笔画暂时无法加载，已显示系统字体字形"
     },
@@ -133,7 +133,6 @@ const content = {
     ],
     related: "相關漢字工具",
     relatedAria: "相關漢字與文字工具",
-    footerText: "JianFan.app 提供在瀏覽器中執行的漢字結構、手寫辨識、拼音、筆順與中文轉換工具。",
     messages: {
       loading: "正在查詢漢字資料", ready: "已顯示「{character}」的結構", invalid: "請輸入至少一個漢字", missing: "目前沒有「{character}」的結構資料", missingDetail: "目前字庫尚未收錄「{character}」，可改用手寫查字或查詢其他漢字。", copied: "已複製「{character}」", copyFailed: "自動複製失敗，請直接選取漢字複製", structureUnavailable: "「{character}」目前沒有可靠的部件拆解", allStrokes: "正在顯示「{character}」的全部筆畫", selectedComponent: "已聚焦部件「{character}」", queryComponent: "查詢「{character}」", semanticComponent: "「{character}」表意", phoneticComponent: "「{character}」表音", glyphLabel: "漢字「{character}」的彩色部件字形", glyphUnavailable: "彩色筆畫暫時無法載入，已顯示系統字型字形"
     },
@@ -189,7 +188,6 @@ const content = {
     ],
     related: "Related Chinese tools",
     relatedAria: "Related Chinese character and text tools",
-    footerText: "JianFan.app provides browser-based Chinese character structure, handwriting, Pinyin, stroke-order and text-conversion tools.",
     messages: {
       loading: "Looking up character data", ready: "Showing the structure of {character}", invalid: "Enter at least one Chinese character", missing: "No structure data is available for {character}", missingDetail: "The current dataset does not include {character}. Try handwriting lookup or search for another character.", copied: "Copied {character}", copyFailed: "Automatic copy failed. Select and copy the character directly", structureUnavailable: "No reliable component decomposition is available for {character}", allStrokes: "Showing every stroke in {character}", selectedComponent: "Focused component: {character}", queryComponent: "Look up {character}", semanticComponent: "{character} suggests meaning", phoneticComponent: "{character} suggests sound", glyphLabel: "Color-coded component glyph for {character}", glyphUnavailable: "Color-coded strokes could not load; the system-font glyph is shown instead"
     },
@@ -245,7 +243,6 @@ const content = {
     ],
     related: "関連する漢字ツール",
     relatedAria: "関連する漢字・文字ツール",
-    footerText: "JianFan.app はブラウザーで使える漢字構成、手書き検索、中国語ピンイン、筆順、文字変換ツールを提供します。",
     messages: {
       loading: "漢字データを検索中", ready: "「{character}」の構成を表示しています", invalid: "漢字を1文字以上入力してください", missing: "「{character}」の構成データがありません", missingDetail: "現在の字形データに「{character}」は収録されていません。手書き検索または別の漢字をお試しください。", copied: "「{character}」をコピーしました", copyFailed: "自動コピーに失敗しました。漢字を選択してコピーしてください", structureUnavailable: "「{character}」には信頼できる部品分解データがありません", allStrokes: "「{character}」のすべての画を表示中", selectedComponent: "構成部品「{character}」を強調中", queryComponent: "「{character}」を検索", semanticComponent: "「{character}」が意味を示す", phoneticComponent: "「{character}」が音を示す", glyphLabel: "「{character}」の構成部品を色分けした字形", glyphUnavailable: "色分けした画を読み込めないため、システムフォントの字形を表示しています"
     },
@@ -301,7 +298,6 @@ const content = {
     ],
     related: "관련 한자 도구",
     relatedAria: "관련 한자 및 텍스트 도구",
-    footerText: "JianFan.app는 브라우저에서 사용하는 한자 구조, 필기 인식, 중국어 병음, 필순 및 텍스트 변환 도구를 제공합니다.",
     messages: {
       loading: "한자 데이터를 검색하는 중", ready: "‘{character}’의 구조를 표시했습니다", invalid: "한자를 한 글자 이상 입력하세요", missing: "‘{character}’의 구조 데이터가 없습니다", missingDetail: "현재 글자 데이터에 ‘{character}’가 없습니다. 손글씨 한자 찾기나 다른 한자를 이용해 보세요.", copied: "‘{character}’ 복사 완료", copyFailed: "자동 복사에 실패했습니다. 한자를 직접 선택해 복사하세요", structureUnavailable: "‘{character}’의 신뢰할 수 있는 구성요소 분해가 없습니다", allStrokes: "‘{character}’의 모든 획을 표시하고 있습니다", selectedComponent: "구성요소 ‘{character}’ 강조", queryComponent: "‘{character}’ 검색", semanticComponent: "‘{character}’가 뜻을 나타냄", phoneticComponent: "‘{character}’가 소리를 나타냄", glyphLabel: "‘{character}’의 구성요소를 색으로 구분한 글자", glyphUnavailable: "색상 획 데이터를 불러오지 못해 시스템 글꼴로 표시합니다"
     },
@@ -598,7 +594,7 @@ ${related}
         </nav>
       </section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${base("about")}">${meta.about}</a><a href="${base("contact")}">${meta.contact}</a><a href="${base("privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
     <script id="hanLookupLabels" type="application/json">${JSON.stringify({ ...page.lookupLabels, componentSearch: component }).replaceAll("<", "\\u003c")}</script>
   </body>
 </html>`;
@@ -607,7 +603,8 @@ ${related}
 for (const locale of Object.keys(locales)) {
   const directory = path.join(projectRoot, locales[locale].prefix, slug);
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), `${buildPage(locale)}\n`);
+  const destination = path.join(directory, "index.html");
+  await writeFile(destination, withSiteDirectory(`${buildPage(locale)}\n`, destination));
 }
 
 console.log("Generated 5 multilingual Han-character lookup pages.");

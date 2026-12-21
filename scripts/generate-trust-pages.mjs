@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { accessibilityLabels, loadLocalizationData } from "./static-localization-lib.mjs";
+import { accessibilityLabels } from "./static-localization-lib.mjs";
 import { navigation, trustTypes, trustSlugs } from "./trust-navigation.mjs";
 import { withSiteDirectory } from "./sync-site-tool-directory.mjs";
 import { directoryLocales } from "./site-tool-directory-data.mjs";
@@ -86,7 +86,6 @@ function buildLanguageLinks(locale, slug) {
 }
 
 const check = process.argv.includes("--check");
-const { translations } = await loadLocalizationData(projectRoot);
 
 function sectionLinks(locale, slug, id) {
   const labels = new Map(directoryLocales[locale].groups.flatMap(([, links]) => links));
@@ -165,10 +164,7 @@ ${buildLanguageLinks(locale, slug)}
 ${sections}
       </div>
     </main>
-    <footer class="site-footer">
-      <p>${escapeHtml(translations[locale].footerText)}</p>
-      <nav class="footer-links" aria-label="${labels.footer}"></nav>
-    </footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>
 `;

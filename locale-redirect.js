@@ -168,15 +168,6 @@
       const style = document.createElement("style");
       style.textContent = `
         .mirror-speed-banner {
-          --banner-bg: linear-gradient(90deg, #0d1c19, #12352c 55%, #1d1a0d);
-          --banner-ink: #eefcf5;
-          --banner-strong: #ffdd8f;
-          --banner-line: rgba(64, 242, 176, 0.3);
-          --banner-link-line: rgba(255, 204, 102, 0.72);
-          --banner-link-bg: rgba(255, 204, 102, 0.12);
-          --banner-close-line: rgba(238, 252, 245, 0.24);
-          --banner-close-bg: rgba(238, 252, 245, 0.08);
-          --banner-focus: rgba(255, 204, 102, 0.95);
           position: fixed;
           top: 0;
           right: 0;
@@ -187,40 +178,27 @@
           justify-content: center;
           gap: 14px;
           min-height: 46px;
-          padding: 9px 18px;
-          border-bottom: 1px solid var(--banner-line);
-          background: var(--banner-bg);
-          color: var(--banner-ink);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-          font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", sans-serif;
+          padding: 6px 18px;
+          border-bottom: 1px solid var(--line);
+          background: var(--bg-2);
+          color: var(--ink-soft);
+          font-family: var(--font-ui);
           font-size: 14px;
           line-height: 1.35;
         }
-        :root[data-theme="light"] .mirror-speed-banner {
-          --banner-bg: linear-gradient(90deg, #e6f3ed, #f1f7f3 55%, #f8f3e2);
-          --banner-ink: #12261f;
-          --banner-strong: #8a4f00;
-          --banner-line: rgba(13, 110, 84, 0.24);
-          --banner-link-line: rgba(138, 79, 0, 0.55);
-          --banner-link-bg: rgba(178, 106, 0, 0.1);
-          --banner-close-line: rgba(18, 38, 31, 0.24);
-          --banner-close-bg: rgba(18, 38, 31, 0.06);
-          --banner-focus: rgba(178, 106, 0, 0.9);
-          box-shadow: 0 8px 24px rgba(20, 60, 48, 0.12);
-        }
         .mirror-speed-banner strong {
-          color: var(--banner-strong);
-          font-weight: 800;
+          color: var(--ink);
+          font-weight: 600;
         }
         .mirror-speed-banner a {
           flex: 0 0 auto;
           min-height: 30px;
           padding: 6px 12px;
-          border: 1px solid var(--banner-link-line);
+          border: 1px solid var(--line);
           border-radius: 8px;
-          background: var(--banner-link-bg);
-          color: var(--banner-strong);
-          font-weight: 800;
+          background: var(--surface);
+          color: var(--ink);
+          font-weight: 600;
           text-decoration: none;
         }
         .mirror-speed-banner button {
@@ -229,23 +207,23 @@
           width: 30px;
           height: 30px;
           place-items: center;
-          border: 1px solid var(--banner-close-line);
+          border: 1px solid var(--line);
           border-radius: 999px;
-          background: var(--banner-close-bg);
-          color: var(--banner-ink);
+          background: var(--bg);
+          color: var(--ink-soft);
           cursor: pointer;
           font: inherit;
         }
         .mirror-speed-banner a:focus-visible,
         .mirror-speed-banner button:focus-visible {
-          outline: 3px solid var(--banner-focus);
+          outline: 3px solid var(--focus);
           outline-offset: 2px;
         }
         @media (max-width: 680px) {
           .mirror-speed-banner {
-            align-items: flex-start;
+            gap: 8px;
             justify-content: flex-start;
-            padding: 10px 12px;
+            padding: 6px 12px;
             font-size: 13px;
           }
           .mirror-speed-banner span {

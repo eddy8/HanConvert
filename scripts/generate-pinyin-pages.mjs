@@ -39,7 +39,7 @@ const content = {
     cards: [["四种拼音输出", "可切换带声调拼音、数字声调、无声调拼音和拼音首字母，并调整字母大小写。"], ["简繁体与多音字", "支持简体和繁体汉字，结合常见词语上下文识别多音字，并提供单字全部读音查询。"], ["本地处理更安心", "汉字和转换结果不会上传服务器，适合处理文章、姓名列表、学习材料和内部文本。"]],
     faqTitle: "汉字拼音查询常见问题",
     faqs: [["汉字转拼音可以显示声调吗？", "可以。可选择声调符号、数字声调或无声调三种完整拼音格式。"], ["可以查询多音字吗？", "输入单个汉字时会列出常见读音；输入词语或句子时会优先根据上下文选择读音。"], ["繁体字可以转换拼音吗？", "可以。简体字和繁体字都可直接输入，无需先做简繁转换。"]],
-    related: "相关工具", relatedAria: "相关转换页面", footer: "JianFan.app 提供浏览器本地运行的中文文字转换与拼音工具。"
+    related: "相关工具", relatedAria: "相关转换页面"
   },
   "zh-TW": {
     title: "漢字轉拼音 - 漢字拼音線上轉換與查詢 | JianFan.app",
@@ -63,7 +63,7 @@ const content = {
     cards: [["四種拼音輸出", "可切換帶聲調拼音、數字聲調、無聲調拼音與拼音首字母，並調整字母大小寫。"], ["簡繁體與多音字", "支援簡體與繁體漢字，依常見詞語上下文辨識多音字，並提供單字全部讀音查詢。"], ["瀏覽器本機處理", "漢字與轉換結果不會上傳伺服器，適合文章、姓名清單、學習材料與內部文字。"]],
     faqTitle: "漢字拼音查詢常見問題",
     faqs: [["漢字轉拼音可以顯示聲調嗎？", "可以。可選擇聲調符號、數字聲調或無聲調三種完整拼音格式。"], ["可以查詢多音字嗎？", "輸入單一漢字時會列出常見讀音；輸入詞語或句子時會優先依上下文選擇讀音。"], ["簡體字可以轉換拼音嗎？", "可以。簡體字與繁體字都可直接輸入，不需要先進行簡繁轉換。"]],
-    related: "相關工具", relatedAria: "相關轉換頁面", footer: "JianFan.app 提供在瀏覽器本機運行的中文文字轉換與拼音工具。"
+    related: "相關工具", relatedAria: "相關轉換頁面"
   },
   en: {
     title: "Chinese to Pinyin Converter with Tones | JianFan.app",
@@ -87,7 +87,7 @@ const content = {
     cards: [["Four output formats", "Switch between tone marks, tone numbers, plain Pinyin, and initials, with flexible capitalization."], ["Simplified, Traditional, and polyphonic text", "Convert both scripts, use context-aware readings, and check all common readings for one character."], ["Local browser processing", "Chinese text and Pinyin results are not uploaded, making the tool suitable for private learning and work content."]],
     faqTitle: "Chinese to Pinyin questions",
     faqs: [["Can the converter include Pinyin tones?", "Yes. Choose tone marks, tone numbers, or a no-tone output."], ["Can I look up polyphonic characters?", "A single character shows common readings, while words and sentences use context to choose a likely pronunciation."], ["Does it support Traditional Chinese?", "Yes. Simplified and Traditional Chinese can both be entered directly."]],
-    related: "Related tools", relatedAria: "Related conversion pages", footer: "JianFan.app provides browser-local Chinese character conversion and Pinyin tools."
+    related: "Related tools", relatedAria: "Related conversion pages"
   },
   ja: {
     title: "中国語漢字をピンインに変換 - 声調付き拼音 | JianFan.app",
@@ -111,7 +111,7 @@ const content = {
     cards: [["4種類の出力", "声調記号、数字声調、声調なし、頭文字を切り替え、大文字・小文字も調整できます。"], ["簡体字・繁体字・多音字", "両方の字体に対応し、文脈を使って多音字を判定。1文字なら代表的な全読みを確認できます。"], ["ブラウザー内で処理", "入力した中国語と結果はサーバーへ送信されず、学習資料や業務文書にも使えます。"]],
     faqTitle: "中国語ピンイン変換のよくある質問",
     faqs: [["声調付きピンインを表示できますか？", "はい。声調記号、数字声調、声調なしから選択できます。"], ["多音字を検索できますか？", "1文字入力では代表的な読みを一覧表示し、単語や文章では文脈から読みを選びます。"], ["繁体字にも対応していますか？", "はい。簡体字と繁体字をそのまま入力できます。"]],
-    related: "関連ツール", relatedAria: "関連変換ページ", footer: "JianFan.app はブラウザー内で動作する中国語文字変換・ピンインツールを提供します。"
+    related: "関連ツール", relatedAria: "関連変換ページ"
   },
   ko: {
     title: "중국어 한자 병음 변환기 - 성조 포함 Pinyin | JianFan.app",
@@ -135,7 +135,7 @@ const content = {
     cards: [["네 가지 출력 형식", "성조 기호, 숫자 성조, 무성조 병음과 첫 글자를 전환하고 영문 대소문자도 조정할 수 있습니다."], ["간체·번체와 다독음", "두 문자 체계를 모두 지원하고 문맥으로 발음을 선택하며 한 글자의 대표 발음을 조회합니다."], ["브라우저 로컬 처리", "중국어 텍스트와 병음 결과를 서버로 보내지 않아 학습 자료와 업무 문서에 사용할 수 있습니다."]],
     faqTitle: "중국어 병음 변환 자주 묻는 질문",
     faqs: [["성조가 있는 병음을 표시할 수 있나요?", "네. 성조 기호, 숫자 성조 또는 무성조 형식을 선택할 수 있습니다."], ["다독음 한자를 조회할 수 있나요?", "한 글자를 입력하면 대표 발음을 표시하고 단어나 문장에서는 문맥에 맞는 발음을 우선 선택합니다."], ["번체 중국어도 지원하나요?", "네. 간체와 번체를 모두 직접 입력할 수 있습니다."]],
-    related: "관련 도구", relatedAria: "관련 변환 페이지", footer: "JianFan.app는 브라우저에서 실행되는 중국어 문자 변환 및 병음 도구를 제공합니다."
+    related: "관련 도구", relatedAria: "관련 변환 페이지"
   }
 };
 
@@ -250,7 +250,7 @@ ${page.faqs.map(([question, answer]) => `          <details><summary>${question}
 ${links}
         </nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footer}</p><nav class="footer-links" aria-label="${meta.footerAria}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
