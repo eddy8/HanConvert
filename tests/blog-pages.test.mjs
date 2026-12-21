@@ -106,8 +106,8 @@ test("adds bidirectional tool links without duplicating generated markers", asyn
   }
 
   const home = await readFile(path.join(projectRoot, "index.html"), "utf8");
-  assert.equal((home.match(/<!-- blog-home-link:start -->/gu) || []).length, 1);
-  assert.ok(home.includes('href="/blog/"'));
+  const footer = home.slice(home.indexOf('<footer class="site-footer">'));
+  assert.equal((footer.match(/href="\/blog\/"/gu) || []).length, 1);
 });
 
 test("adds exactly ten unique blog URLs to the sitemap", async () => {

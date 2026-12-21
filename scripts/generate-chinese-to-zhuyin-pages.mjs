@@ -74,7 +74,6 @@ const content = {
     ],
     related: "相关工具", relatedAria: "相关汉字工具",
     relatedLinks: [["chinese-to-pinyin", "汉字转拼音"], ["chinese-handwriting-recognition", "手写汉字识别"], ["photo-chinese-character-recognition", "拍照识字"], ["chinese-stroke-order", "汉字笔顺查询"], ["chinese-character-lookup", "汉字查询与结构拆解"], ["taiwan-traditional", "台湾繁体转换"], ["han-character-worksheet", "田字格字帖生成器"]],
-    footerText: "JianFan.app 提供在浏览器本地运行的汉字、注音与拼音工具。"
   },
   "zh-TW": {
     title: "國字注音產生器 - 漢字轉注音符號、拼音轉注音 | JianFan.app",
@@ -112,7 +111,6 @@ const content = {
     ],
     related: "相關工具", relatedAria: "相關漢字工具",
     relatedLinks: [["chinese-to-pinyin", "漢字轉拼音"], ["chinese-handwriting-recognition", "手寫輸入查注音"], ["photo-chinese-character-recognition", "拍照識字"], ["chinese-stroke-order", "國字筆順查詢"], ["chinese-character-lookup", "漢字查詢與結構拆解"], ["taiwan-traditional", "臺灣繁體轉換"], ["han-character-worksheet", "國字練習簿產生器"]],
-    footerText: "JianFan.app 提供在瀏覽器本機運行的漢字、注音與拼音工具。"
   },
   en: {
     title: "Chinese to Zhuyin Converter - Bopomofo with Tones | JianFan.app",
@@ -150,7 +148,6 @@ const content = {
     ],
     related: "Related tools", relatedAria: "Related Chinese character tools",
     relatedLinks: [["chinese-to-pinyin", "Chinese to Pinyin"], ["chinese-handwriting-recognition", "Chinese handwriting recognition"], ["photo-chinese-character-recognition", "Chinese OCR"], ["chinese-stroke-order", "Chinese stroke order"], ["chinese-character-lookup", "Chinese character lookup"], ["taiwan-traditional", "Taiwan Traditional Chinese converter"], ["han-character-worksheet", "Chinese character worksheet"]],
-    footerText: "JianFan.app provides browser-based Chinese character, Zhuyin, and Pinyin tools."
   },
   ja: {
     title: "注音符号 変換 - 中国語の漢字・ピンインを注音に変換 | JianFan.app",
@@ -188,7 +185,6 @@ const content = {
     ],
     related: "関連ツール", relatedAria: "関連する漢字ツール",
     relatedLinks: [["chinese-to-pinyin", "中国語ピンイン変換"], ["chinese-handwriting-recognition", "中国語 手書き入力"], ["photo-chinese-character-recognition", "中国語 OCR"], ["chinese-stroke-order", "中国語の筆順"], ["chinese-character-lookup", "中国語の漢字検索"], ["taiwan-traditional", "台湾繁体字変換"], ["han-character-worksheet", "漢字練習プリント作成"]],
-    footerText: "JianFan.app はブラウザー内で動く漢字・注音・ピンインのツールを提供しています。"
   },
   ko: {
     title: "주음부호 변환기 - 중국어 한자를 주음부호로 변환 | JianFan.app",
@@ -226,7 +222,6 @@ const content = {
     ],
     related: "관련 도구", relatedAria: "관련 한자 도구",
     relatedLinks: [["chinese-to-pinyin", "중국어 병음 변환"], ["chinese-handwriting-recognition", "중국어 필기 인식"], ["photo-chinese-character-recognition", "중국어 사진 번역 OCR"], ["chinese-stroke-order", "중국어 한자 필순"], ["chinese-character-lookup", "중국어 한자 검색"], ["taiwan-traditional", "대만 번체 변환"], ["han-character-worksheet", "한자 쓰기 연습장"]],
-    footerText: "JianFan.app는 브라우저에서 실행되는 한자, 주음부호, 병음 도구를 제공합니다."
   }
 };
 
@@ -336,7 +331,7 @@ ${schema}
       </section>
       <section class="seo-band standalone-info" aria-labelledby="zhuyinFeatureTitle"><div class="section-heading"><p class="section-kicker">${page.featureKicker}</p><h2 id="zhuyinFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div><section class="zhuyin-answer" aria-labelledby="zhuyinAnswerTitle"><h2 id="zhuyinAnswerTitle">${page.answerTitle}</h2><p>${page.answer}</p></section><div class="seo-grid">${page.cards.map(([title, copy]) => `<article><h3>${title}</h3><p>${copy}</p></article>`).join("")}</div>${symbolTable(page)}${differenceTable(page)}<section class="zhuyin-howto" aria-labelledby="zhuyinHowTitle"><h2 id="zhuyinHowTitle">${page.howTitle}</h2><ol>${page.steps.map((step) => `<li>${step}</li>`).join("")}</ol></section><section class="pinyin-faq" aria-labelledby="zhuyinFaqTitle"><h2 id="zhuyinFaqTitle">${page.faqTitle}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</section><p class="section-kicker pinyin-related-kicker">${page.related}</p><nav class="landing-links" aria-label="${page.relatedAria}">${links}</nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }

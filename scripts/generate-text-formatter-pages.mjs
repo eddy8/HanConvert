@@ -63,7 +63,6 @@ const content = {
       ["文本会上传到服务器吗？", "不会。文本格式化、不可见字符检测与 AI 文本水印清理全部使用浏览器内的 JavaScript 完成。"]
     ],
     related: "相关文字工具", relatedAria: "相关文字与文件工具",
-    footerText: "JianFan.app 提供浏览器本地运行的中文转换、文本整理、字符统计与文档处理工具。"
   },
   "zh-TW": {
     title: "文字格式化工具 - 線上清理空格換行與AI文字浮水印 | JianFan.app",
@@ -109,7 +108,6 @@ const content = {
       ["文字會上傳到伺服器嗎？", "不會。文字格式化、不可見字元偵測與 AI 文字浮水印清理都使用瀏覽器內的 JavaScript 完成。"]
     ],
     related: "相關文字工具", relatedAria: "相關文字與文件工具",
-    footerText: "JianFan.app 提供在瀏覽器本機執行的中文轉換、文字整理、字數統計與文件處理工具。"
   },
   en: {
     title: "Online Text Formatter - Clean PDF Text and AI Watermarks | JianFan.app",
@@ -155,7 +153,6 @@ const content = {
       ["Is my text uploaded?", "No. Text formatting, invisible character detection and Unicode AI watermark removal all run locally in your browser with JavaScript."]
     ],
     related: "Related text tools", relatedAria: "Related text and document tools",
-    footerText: "JianFan.app provides browser-local Chinese conversion, text formatting, character counting and document tools."
   },
   ja: {
     title: "テキスト整形ツール - 改行・空白とAI透かしを削除 | JianFan.app",
@@ -201,7 +198,6 @@ const content = {
       ["文章はサーバーへ送信されますか？", "いいえ。テキスト整形、不可視文字の検出、Unicode AI透かしの削除はJavaScriptでブラウザー内処理されます。"]
     ],
     related: "関連テキストツール", relatedAria: "関連テキスト・文書ツール",
-    footerText: "JianFan.app はブラウザー内で動作する中国語変換、文章整形、文字数カウント、文書ツールを提供しています。"
   },
   ko: {
     title: "텍스트 정리기 - 공백·줄바꿈과 AI 워터마크 제거 | JianFan.app",
@@ -247,7 +243,6 @@ const content = {
       ["텍스트가 서버로 전송되나요?", "아니요. 텍스트 정리, 보이지 않는 문자 검사와 Unicode AI 워터마크 제거는 모두 브라우저의 JavaScript로 처리됩니다."]
     ],
     related: "관련 텍스트 도구", relatedAria: "관련 텍스트 및 문서 도구",
-    footerText: "JianFan.app는 브라우저에서 실행되는 중국어 변환, 텍스트 정리, 글자수 계산과 문서 도구를 제공합니다."
   }
 };
 
@@ -348,7 +343,7 @@ ${schema}
       </section>
       <section class="seo-band standalone-info" aria-labelledby="formatterFeatureTitle"><div class="section-heading"><p class="section-kicker">${page.seoKicker}</p><h2 id="formatterFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div><div class="seo-grid">${page.cards.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join("")}</div><section class="word-howto" aria-labelledby="formatterHowTitle"><h2 id="formatterHowTitle">${page.howTitle}</h2><ol>${page.steps.map((step) => `<li>${step}</li>`).join("")}</ol></section><section class="pinyin-faq" aria-labelledby="formatterFaqTitle"><h2 id="formatterFaqTitle">${page.faqTitle}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</section><p class="section-kicker pinyin-related-kicker">${page.related}</p><nav class="landing-links" aria-label="${page.relatedAria}">${related}</nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }

@@ -122,7 +122,6 @@ const content = {
     ],
     related: "相关汉字工具",
     relatedAria: "相关汉字与文字工具",
-    footerText: "JianFan.app 提供浏览器中运行的汉字识别、拼音、笔顺与中文转换工具。"
   },
   "zh-TW": {
     title: "手寫漢字辨識 - 線上手寫查字、注音與國字輸入 | JianFan.app",
@@ -202,7 +201,6 @@ const content = {
     ],
     related: "相關漢字工具",
     relatedAria: "相關漢字與文字工具",
-    footerText: "JianFan.app 提供在瀏覽器中執行的漢字辨識、拼音、筆順與中文轉換工具。"
   },
   en: {
     title: "Chinese Handwriting Recognition - Draw and Look Up Hanzi | JianFan.app",
@@ -283,7 +281,6 @@ const content = {
     ],
     related: "Related Chinese tools",
     relatedAria: "Related Chinese character and text tools",
-    footerText: "JianFan.app provides browser-based Chinese handwriting, Pinyin, stroke-order and text-conversion tools."
   },
   ja: {
     title: "漢字手書き検索 - 手書き入力で漢字を調べる | JianFan.app",
@@ -361,7 +358,6 @@ const content = {
     ],
     related: "関連する漢字ツール",
     relatedAria: "関連する漢字・文字ツール",
-    footerText: "JianFan.app はブラウザーで使える漢字手書き検索、中国語ピンイン、筆順、文字変換ツールを提供します。"
   },
   ko: {
     title: "한자 필기 인식 - 온라인 손글씨 한자 찾기 | JianFan.app",
@@ -439,7 +435,6 @@ const content = {
     ],
     related: "관련 한자 도구",
     relatedAria: "관련 한자 및 텍스트 도구",
-    footerText: "JianFan.app는 브라우저에서 실행되는 한자 필기 인식, 중국어 병음, 필순 및 텍스트 변환 도구를 제공합니다."
   }
 };
 
@@ -702,7 +697,7 @@ ${related}
         </nav>
       </section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }

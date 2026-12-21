@@ -148,7 +148,6 @@ const tools = {
           ["为什么有些汉字转换后没有变化？", "许多汉字在三套标准中共用同一 Unicode 字符或常用字形，因此结果保持不变是正常现象，并不表示转换失败。"],
           ["姓名、地名和专业术语可以直接采用转换结果吗？", "不建议直接用于正式场景。姓名、地名、机构名、异体字及专业术语可能有约定写法，应结合原始资料或官方来源复核。"]
         ],
-        footer: "JianFan.app 提供浏览器本地运行的中文与日文汉字转换工具。",
         sampleText: "日本語の国と学、芸術と図書館の漢字表記を比較します。"
       },
       "zh-TW": {
@@ -200,7 +199,6 @@ const tools = {
           ["為什麼有些漢字轉換後沒有變化？", "許多漢字在三套標準中共用相同 Unicode 字元或常用字形，因此結果保持不變是正常現象，不代表轉換失敗。"],
           ["姓名、地名和專業術語可以直接採用轉換結果嗎？", "不建議直接用於正式情境。姓名、地名、機構名、異體字與專業術語可能有慣用寫法，應搭配原始資料或官方來源複核。"]
         ],
-        footer: "JianFan.app 提供在瀏覽器本機運行的中文與日文漢字轉換工具。",
         sampleText: "日本語の国と学、芸術と図書館の漢字表記を比較します。"
       },
       en: {
@@ -252,7 +250,6 @@ const tools = {
           ["Why do some characters stay unchanged?", "Many Han characters use the same Unicode character or common written form across all three standards. An unchanged result is expected and does not mean conversion failed."],
           ["Can I use the result for names, places, or official documents?", "Treat it as a comparison aid. Personal names, place names, organization names, variant characters, and specialist terms may follow established forms that require an official source check."]
         ],
-        footer: "JianFan.app provides browser-local Chinese and Japanese kanji conversion tools.",
         sampleText: "汉字转换：国家、学习、艺术、图书馆。",
         defaultSourceType: "simplified"
       },
@@ -305,7 +302,6 @@ const tools = {
           ["変換しても形が変わらない漢字があるのはなぜですか？", "3種類で同じ Unicode 文字や一般的な字形を共有する漢字が多いためです。変化しない結果も正常で、変換失敗ではありません。"],
           ["氏名・地名・専門用語にもそのまま使えますか？", "確認用として利用し、正式な表記は原資料や公的資料で照合してください。人名、地名、組織名、異体字、専門用語には慣用表記がある場合があります。"]
         ],
-        footer: "JianFan.app はブラウザー内で動作する中国語・日本語漢字変換ツールです。",
         sampleText: "日本語の国と学、芸術と図書館の漢字表記を比較します。"
       },
       ko: {
@@ -357,7 +353,6 @@ const tools = {
           ["변환 후에도 바뀌지 않는 한자가 있는 이유는 무엇인가요?", "세 표준이 같은 Unicode 문자나 일반 글자 모양을 공유하는 경우가 많기 때문입니다. 결과가 같아도 정상이며 변환 실패를 뜻하지 않습니다."],
           ["이름, 지명과 전문 용어에 결과를 바로 사용해도 되나요?", "비교와 확인 용도로 사용하세요. 인명, 지명, 기관명, 이체자와 전문 용어에는 관용 표기가 있을 수 있으므로 원문이나 공식 자료로 다시 확인해야 합니다."]
         ],
-        footer: "JianFan.app는 브라우저에서 실행되는 중국어·일본어 한자 변환 도구입니다.",
         sampleText: "日本語の国と学、芸術と図書館の漢字表記を比較します。"
       }
     }
@@ -390,7 +385,6 @@ const tools = {
           ["可以用罗马音查找平假名和片假名吗？", "可以。搜索框支持常见假名读音，例如输入 ka 可找到 か、カ 和 ｶ。它用于查找字符，不会把完整日语句子自动转换为假名。"],
           ["为什么某些日文符号在不同设备上外观不同？", "这些字符使用设备字体显示。日本年号、组合符号或兼容字符可能因字体和系统支持程度不同而改变字形，复制的 Unicode 字符本身不会变成图片。"]
         ],
-        footer: "JianFan.app 提供浏览器本地运行的中文与日文字符工具。"
       },
       "zh-TW": {
         title: "日文字體複製 - 平假名、片假名與日文字元 | JianFan.app",
@@ -418,7 +412,6 @@ const tools = {
           ["可以用羅馬字查找平假名和片假名嗎？", "可以。搜尋框支援常見假名讀音，例如輸入 ka 可找到 か、カ 和 ｶ。此功能用於查找字元，不會把完整日文句子自動轉成假名。"],
           ["為什麼某些日文符號在不同裝置上外觀不同？", "這些字元由裝置字型顯示。日本年號、組合符號或相容字元可能因字型及系統支援不同而改變外觀，但複製的 Unicode 字元不會變成圖片。"]
         ],
-        footer: "JianFan.app 提供在瀏覽器本機運行的中文與日文字符工具。"
       },
       en: {
     title: "Japanese Character Copy - Hiragana, Katakana, Symbols | JianFan.app",
@@ -447,7 +440,6 @@ const tools = {
           ["Can I search Hiragana and Katakana by romaji?", "Yes. Common readings are indexed, so searching ka finds か, カ, and ｶ. This is a character finder, not a full Japanese sentence-to-kana converter."],
           ["Why do some Japanese symbols look different after pasting?", "The receiving app chooses the font. Era marks, enclosed forms, and compatibility characters can vary by font or operating system even though the copied Unicode character is unchanged."]
         ],
-        footer: "JianFan.app provides browser-local Chinese and Japanese character tools."
       },
       ja: {
         title: "日本語文字コピー - ひらがな・カタカナ・記号一覧 | JianFan.app",
@@ -475,7 +467,6 @@ const tools = {
           ["ローマ字からひらがな・カタカナを探せますか？", "はい。ka で か、カ、ｶ を探すなど、一般的な読みで検索できます。ただし文章を自動変換する日本語入力ツールではありません。"],
           ["貼り付け先で日本語記号の見た目が変わるのはなぜですか？", "表示には貼り付け先のフォントが使われます。元号記号、囲み文字、互換文字はフォントやOSによって字形が異なる場合があります。"]
         ],
-        footer: "JianFan.app はブラウザー内で動作する中国語・日本語文字ツールです。"
       },
       ko: {
         title: "일본어 문자 복사 - 히라가나·가타카나·기호 | JianFan.app",
@@ -503,7 +494,6 @@ const tools = {
           ["로마자로 히라가나와 가타카나를 찾을 수 있나요?", "가능합니다. ka를 검색하면 か, カ, ｶ를 함께 찾을 수 있습니다. 이 기능은 문자 검색용이며 일본어 문장 전체를 가나로 변환하지는 않습니다."],
           ["붙여 넣은 일본어 기호 모양이 달라지는 이유는 무엇인가요?", "붙여 넣는 앱과 운영체제의 글꼴로 표시되기 때문입니다. 연호 기호와 호환 문자는 환경에 따라 모양이 달라도 복사된 Unicode 문자는 동일합니다."]
         ],
-        footer: "JianFan.app는 브라우저에서 실행되는 중국어·일본어 문자 도구입니다."
       }
     }
   }
@@ -647,15 +637,6 @@ function buildHero(content, glyphs) {
       </section>`;
 }
 
-function buildFooter(locale, content) {
-  const meta = locales[locale];
-  return `    <footer class="site-footer"><p>${content.footer}</p><nav class="footer-links" aria-label="Footer">
-        <a href="${localizedPath(locale, "about")}">${meta.about}</a>
-        <a href="${localizedPath(locale, "contact")}">${meta.contact}</a>
-        <a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a>
-      </nav></footer>`;
-}
-
 function buildFeatureBand(locale, content, activeSlug) {
   const labels = relatedToolLabels[locale];
   const links = Object.entries(labels).filter(([slug]) => slug !== "kicker");
@@ -770,7 +751,7 @@ ${[["japanese", content.outputJapanese], ["simplified", content.outputSimplified
 ${buildFeatureBand(locale, content, slug)}
 ${buildScenarioCluster(locale, "kanji")}
     </main>
-${buildFooter(locale, content)}
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }
@@ -818,7 +799,7 @@ ${buildCharacterButtons(locale)}
       </section>
 ${buildFeatureBand(locale, content, slug)}
     </main>
-${buildFooter(locale, content)}
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }

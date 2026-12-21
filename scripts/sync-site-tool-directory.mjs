@@ -1,6 +1,6 @@
 // Writes site-wide internal links into every page:
-// - the categorized tool directory (scripts/site-tool-directory-data.mjs): at the top of the site
-//   footer on tool pages, and as a section right below the converter on the five home pages;
+// - the categorized tool directory (scripts/site-tool-directory-data.mjs): in the site footer,
+//   with category shortcuts below the converter on the five home pages;
 // - localized information links in the footer (scripts/trust-navigation.mjs);
 // - in-copy links where a page's text sends the reader to another tool
 //   (scripts/contextual-tool-links-data.mjs).
@@ -8,7 +8,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { syncTrustFooter } from "./trust-navigation.mjs";
+import { brandMark, siteFooter } from "./trust-navigation.mjs";
 import { contextualToolLinks, handwritingPrompts } from "./contextual-tool-links-data.mjs";
 import { directoryLocales, directoryMarkerEnd, directoryMarkerStart } from "./site-tool-directory-data.mjs";
 
@@ -39,8 +39,8 @@ export function pageContext(relativePath) {
 export function buildDirectory(locale, currentSlug, indent) {
   const content = directoryLocales[locale];
   const pad = (depth) => indent + "  ".repeat(depth);
-  const groups = content.groups.map(([title, links]) => [
-    `${pad(1)}<div class="site-directory-group">`,
+  const groups = content.groups.map(([title, links], index) => [
+    `${pad(1)}<div class="site-directory-group"${currentSlug === "" ? ` id="tools-${index + 1}"` : ""}>`,
     `${pad(2)}<p class="site-directory-title">${title}</p>`,
     `${pad(2)}<ul>`,
     ...links.map(([slug, label]) => {
@@ -66,29 +66,38 @@ function buildHomeSection(locale) {
     `${indent}${directoryMarkerStart}`,
     `${indent}<section class="site-directory-band" aria-labelledby="siteDirectoryTitle">`,
     `${indent}  <h2 id="siteDirectoryTitle">${content.homeHeading}</h2>`,
-    buildDirectory(locale, "", `${indent}  `).split("\n").slice(1, -1).join("\n"),
+    `${indent}  <nav aria-labelledby="siteDirectoryTitle">`,
+    ...content.groups.map(([title], index) => `${indent}    <a href="#tools-${index + 1}">${title}</a>`),
+    `${indent}  </nav>`,
     `${indent}</section>`,
     `${indent}${directoryMarkerEnd}`
   ].join("\n");
 }
 
+const footerPattern = /<footer class="site-footer">[\s\S]*?<\/footer>/u;
+
+function applyFooter(source, relativePath) {
+  const { locale, slug } = pageContext(relativePath);
+  if (slug === "word-spelling" || slug.startsWith("2048/")) return null;
+  if (!footerPattern.test(source)) throw new Error(`Missing site footer in ${relativePath}`);
+  const directory = buildDirectory(locale, slug, "      ");
+  return source.replace(footerPattern, () => siteFooter(locale, slug, directory));
+}
+
 export function applyDirectory(source, relativePath) {
-  const { locale, slug, isHome } = pageContext(relativePath);
-  const html = source.replace(blockPattern, "");
-  if (isHome) {
-    const anchor = /(\n[ \t]*<\/section>\n)(\n[ \t]*<section class="feature-band")/;
-    if (!anchor.test(html)) throw new Error(`Missing converter section end in ${relativePath}`);
-    const editor = html.replace(/(?:<p class="handwriting-shortcut">.*?<\/p>\n +)?<span id="inputCount">/,
-      `<p class="handwriting-shortcut">${handwritingPrompts[locale][0]}</p>\n              <span id="inputCount">`);
-    return editor.replace(anchor, `$1${buildHomeSection(locale)}\n$2`);
-  }
-  // Some generators write the whole footer on one line; the directory then opens its own lines.
-  const footer = /^([ \t]*)(.*?<footer class="site-footer">)(\n?)/m;
-  if (!footer.test(html)) return null;
-  return html.replace(footer, (match, indent, opening, newline) => {
-    const block = buildDirectory(locale, slug, `${indent}  `);
-    return `${indent}${opening}\n${block}\n${newline ? "" : `${indent}  `}`;
-  });
+  const { locale, isHome } = pageContext(relativePath);
+  let html = applyFooter(source, relativePath);
+  if (html === null) return null;
+  html = html.replace(/<header class="site-header"[^>]*>[\s\S]*?<\/header>/u,
+    header => header.replace(/<span class="brand-mark"[^>]*>[\s\S]*?<\/span>/u, brandMark));
+  // Home shortcuts point to the same directory as every other page.
+  const anchor = /(\n[ \t]*<\/section>\n)(\n[ \t]*<section class="feature-band")/;
+  html = html.replace(/<main\b[\s\S]*?<\/main>/u, main => main.replace(blockPattern, ""));
+  if (!isHome) return html;
+  if (!anchor.test(html)) throw new Error(`Missing converter section end in ${relativePath}`);
+  const editor = html.replace(/(?:<p class="handwriting-shortcut">.*?<\/p>\n +)?<span id="inputCount">/,
+    `<p class="handwriting-shortcut">${handwritingPrompts[locale][0]}</p>\n              <span id="inputCount">`);
+  return editor.replace(anchor, `$1${buildHomeSection(locale)}\n$2`);
 }
 
 const contextualRules = new Map();
@@ -137,14 +146,9 @@ export function applyContextualLinks(source, relativePath) {
   return html;
 }
 
-function applyFooter(source, relativePath) {
-  const { locale, slug } = pageContext(relativePath);
-  return syncTrustFooter(source, locale, slug);
-}
-
 export function applySiteLinks(source, relativePath) {
   const withDirectory = applyDirectory(source, relativePath);
-  return withDirectory === null ? null : applyFooter(applyContextualLinks(withDirectory, relativePath), relativePath);
+  return withDirectory === null ? null : applyContextualLinks(withDirectory, relativePath);
 }
 
 // For generators: adds the site links to a page they are about to write or check. Other files pass through.

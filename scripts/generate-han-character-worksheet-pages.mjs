@@ -83,7 +83,6 @@ const content = {
     ],
     related: "相关汉字工具",
     relatedAria: "相关汉字与文字工具",
-    footerText: "JianFan.app 提供浏览器本地运行的汉字学习、中文转换和文字处理工具。"
   },
   "zh-TW": {
     title: "國字練習紙產生器 - 田字格描紅與列印 | JianFan.app",
@@ -148,7 +147,6 @@ const content = {
     ],
     related: "相關漢字工具",
     relatedAria: "相關漢字與文字工具",
-    footerText: "JianFan.app 提供在瀏覽器本機執行的漢字學習、中文轉換與文字處理工具。"
   },
   en: {
     title: "Chinese Practice Sheet Generator - Printable Hanzi | JianFan.app",
@@ -215,7 +213,6 @@ const content = {
     ],
     related: "Related Chinese tools",
     relatedAria: "Related Chinese character and text tools",
-    footerText: "JianFan.app provides browser-local Chinese learning, conversion and text tools."
   },
   ja: {
     title: "漢字練習プリント作成 - なぞり書き・マス目を無料印刷 | JianFan.app",
@@ -281,7 +278,6 @@ const content = {
     ],
     related: "関連する漢字ツール",
     relatedAria: "関連する漢字・文字ツール",
-    footerText: "JianFan.app はブラウザー内で動作する漢字学習・中国語変換・文字ツールを提供します。"
   },
   ko: {
     title: "한자 쓰기 연습장 만들기 - 따라쓰기 학습지 인쇄 | JianFan.app",
@@ -346,7 +342,6 @@ const content = {
     ],
     related: "관련 한자 도구",
     relatedAria: "관련 한자 및 텍스트 도구",
-    footerText: "JianFan.app는 브라우저에서 실행되는 한자 학습, 중국어 변환 및 텍스트 도구를 제공합니다."
   }
 };
 
@@ -544,7 +539,7 @@ ${extraRelated}
       </section>
 ${buildScenarioCluster(locale, "worksheet")}
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }

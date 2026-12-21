@@ -8,9 +8,9 @@
   width: 120px;
   aspect-ratio: 1;
   padding: 10px;
-  border: 1px solid rgba(var(--ac), 0.34);
-  border-radius: var(--radius-sm);
-  background: var(--field);
+  border-radius: var(--radius-lg);
+  background: var(--surface-strong);
+  transform: rotate(5deg);
   grid-template-columns: repeat(3, 1fr);
   gap: 5px;
   justify-self: end;
@@ -18,11 +18,11 @@
 
 .splitter-hero-signal span {
   border-radius: 3px;
-  background: linear-gradient(135deg, rgba(var(--ac), 0.5), rgba(var(--ac2), 0.42));
+  background: rgba(var(--ac), 0.3);
 }
 
 .splitter-hero-signal span:nth-child(5) {
-  background: var(--accent-2);
+  background: var(--primary);
 }
 
 .image-splitter-tool {

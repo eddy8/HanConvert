@@ -19,7 +19,6 @@ export const SCENARIO_UI = Object.freeze({
     }),
     privacyQ: "内容会上传到服务器吗？", privacyA: "不会。页面跳转到相应主工具后，文本提取、字形转换和练习纸排版优先在浏览器本地完成。",
     toolQ: "为什么还要进入主工具？", toolA: "场景页负责给出针对性的设置和注意事项，主工具集中维护完整转换能力，避免产生功能不同步。",
-    footerText: "JianFan.app 提供中文、日文和韩文相关的文字转换、汉字查询、笔顺与练习工具。"
   }),
   "zh-TW": Object.freeze({
     skip: "跳到主要內容", home: "網站首頁", language: "語言", nav: "主要導覽", footer: "頁尾導覽",
@@ -33,7 +32,6 @@ export const SCENARIO_UI = Object.freeze({
     }),
     privacyQ: "內容會上傳到伺服器嗎？", privacyA: "不會。前往相應主工具後，文字擷取、字形轉換與練習紙排版都優先在瀏覽器本機完成。",
     toolQ: "為什麼還要進入主工具？", toolA: "情境頁提供專用設定與注意事項，主工具集中維護完整功能，避免不同頁面的處理結果不一致。",
-    footerText: "JianFan.app 提供中文、日文與韓文相關的文字轉換、漢字查詢、筆順及練習工具。"
   }),
   en: Object.freeze({
     skip: "Skip to main content", home: "Home", language: "Language", nav: "Primary navigation", footer: "Footer navigation",
@@ -47,7 +45,6 @@ export const SCENARIO_UI = Object.freeze({
     }),
     privacyQ: "Is my content uploaded?", privacyA: "No. After you open the main tool, supported extraction, glyph conversion, and worksheet layout are performed locally in your browser.",
     toolQ: "Why does this page open the main tool?", toolA: "This page explains the task and supplies a focused preset. The shared tool keeps conversion behaviour consistent across every scenario.",
-    footerText: "JianFan.app provides Chinese, Japanese, and Korean text conversion, character lookup, stroke-order, and printable practice tools."
   }),
   ja: Object.freeze({
     skip: "メインコンテンツへ移動", home: "ホーム", language: "言語", nav: "メインナビゲーション", footer: "フッターナビゲーション",
@@ -61,7 +58,6 @@ export const SCENARIO_UI = Object.freeze({
     }),
     privacyQ: "入力内容はサーバーへ送信されますか？", privacyA: "いいえ。メインツールを開いた後も、対応する文字抽出・字形変換・プリント作成はブラウザ内で処理します。",
     toolQ: "なぜメインツールを開くのですか？", toolA: "このページは用途別の設定と注意点を示し、共通ツール側で変換処理を一元管理して結果のずれを防ぎます。",
-    footerText: "JianFan.app は中国語・日本語・韓国語の文字変換、漢字検索、筆順、練習プリントを提供します。"
   }),
   ko: Object.freeze({
     skip: "본문으로 이동", home: "홈", language: "언어", nav: "주요 메뉴", footer: "하단 메뉴",
@@ -75,7 +71,6 @@ export const SCENARIO_UI = Object.freeze({
     }),
     privacyQ: "입력한 내용이 서버로 전송되나요?", privacyA: "아니요. 기본 도구를 연 뒤에도 지원되는 텍스트 추출, 글자 변환, 연습지 편집은 브라우저에서 처리합니다.",
     toolQ: "왜 기본 도구로 이동하나요?", toolA: "이 페이지는 작업별 설정과 주의점을 제공하고, 공통 도구에서 실제 처리를 관리해 기능과 결과를 일관되게 유지합니다.",
-    footerText: "JianFan.app은 중국어·일본어·한국어 문자 변환, 한자 검색, 필순, 인쇄용 연습 도구를 제공합니다."
   })
 });
 

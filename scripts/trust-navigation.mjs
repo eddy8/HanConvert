@@ -1,3 +1,4 @@
+import { accessibilityLabels } from "./static-localization-lib.mjs";
 import { directoryLocales } from "./site-tool-directory-data.mjs";
 
 export const trustTypes = {
@@ -13,23 +14,36 @@ export const navigation = {
   ko: { about: "소개", contact: "문의", "data-sources": "데이터 출처", privacy: "개인정보 보호 안내", terms: "이용약관", updated: "최종 수정일" }
 };
 
-export function trustFooter(locale, currentSlug) {
-  const prefix = directoryLocales[locale].prefix;
-  const labels = navigation[locale];
-  const items = trustSlugs.map(key => {
-    const route = key + "/";
-    const current = key === currentSlug ? ' aria-current="page"' : "";
-    return `        <a href="/${prefix}${route}"${current}>${labels[key]}</a>`;
-  });
-  if (locale === "zh-CN" && (currentSlug === "" || currentSlug === "blog" || currentSlug.startsWith("blog/"))) {
-    const guide = '        <a href="/blog/">使用指南</a>';
-    if (currentSlug === "") items.unshift("        <!-- blog-home-link:start -->", guide, "        <!-- blog-home-link:end -->");
-    else items.unshift(guide);
-  }
-  return items.join("\n");
-}
+export const brandMark = '<span class="brand-mark" aria-hidden="true">漢</span>';
 
-export function syncTrustFooter(html, locale, slug) {
-  return html.replace(/(<nav class="footer-links"[^>]*>)[\s\S]*?<\/nav>/u,
-    (_, open) => `${open}\n${trustFooter(locale, slug)}\n      </nav>`);
+const footerCopy = {
+  "zh-CN": ["中日韩文字工具", "返回顶部"],
+  "zh-TW": ["中日韓文字工具", "回到頂端"],
+  en: ["Tools for Chinese, Japanese and Korean text", "Back to top"],
+  ja: ["中国語・日本語・韓国語の文字ツール", "ページ上部へ"],
+  ko: ["중국어·일본어·한국어 문자 도구", "맨 위로"]
+};
+
+export function siteFooter(locale, currentSlug, directory) {
+  const prefix = directoryLocales[locale].prefix;
+  const [description, top] = footerCopy[locale];
+  const links = trustSlugs.map(key => {
+    const current = key === currentSlug ? ' aria-current="page"' : "";
+    return `        <a href="/${prefix}${key}/"${current}>${navigation[locale][key]}</a>`;
+  });
+  if (locale === "zh-CN") {
+    const current = currentSlug === "blog" ? ' aria-current="page"' : "";
+    links.unshift(`        <a href="/blog/"${current}>使用指南</a>`);
+  }
+  return `<footer class="site-footer">
+      <div class="footer-heading">
+        <a class="brand" href="/${prefix}" aria-label="JianFan.app">${brandMark}JianFan.app</a>
+        <p>${description}</p>
+        <a class="footer-top" href="#top">${top}<span aria-hidden="true">↑</span></a>
+      </div>
+${directory}
+      <nav class="footer-links" aria-label="${accessibilityLabels[locale].footer}">
+${links.join("\n")}
+      </nav>
+    </footer>`;
 }

@@ -4,48 +4,55 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pageSlugs = [
-  "",
-  "file-text-converter",
-  "hong-kong-traditional",
-  "japanese-kanji-converter",
-  "simplified-to-traditional",
-  "taiwan-traditional",
-  "traditional-to-simplified"
-];
-const locales = [
-  ["", "JianFan.app 提供面向中文、日文和韩文的在线汉字工具，涵盖简繁转换、读音、笔顺、查字、手写与图片识别等功能。"],
-  ["zh-tw", "JianFan.app 提供面向中文、日文與韓文的線上漢字工具，涵蓋簡繁轉換、讀音、筆順、查字、手寫與圖片辨識等功能。"],
-  ["en", "JianFan.app provides online character tools for Chinese, Japanese, and Korean, including script conversion, readings, stroke order, dictionaries, handwriting, and image recognition."],
-  ["ja", "JianFan.app は、中国語・日本語・韓国語の漢字ツールを提供しています。簡繁変換、読み方、筆順、漢字検索、手書き・画像認識などをオンラインで利用できます。"],
-  ["ko", "JianFan.app는 중국어·일본어·한국어 한자 온라인 도구를 제공합니다. 간체·번체 변환, 읽기, 필순, 한자 찾기, 필기·사진 인식 등을 이용할 수 있습니다."]
-];
+import { locToFile, sitemapLocs } from "../scripts/sitemap-lastmod.mjs";
+import { applySiteLinks, pageContext } from "../scripts/sync-site-tool-directory.mjs";
+import { directoryLocales } from "../scripts/site-tool-directory-data.mjs";
+import { trustSlugs } from "../scripts/trust-navigation.mjs";
 
-test("uses a complete localized site description in shared static footers", async () => {
-  for (const [prefix, footerText] of locales) {
-    for (const slug of pageSlugs) {
-      const htmlPath = path.join(projectRoot, prefix, slug, "index.html");
-      const html = await readFile(htmlPath, "utf8");
-      assert.ok(
-        html.includes(`<p data-i18n="footerText">${footerText}</p>`),
-        `${prefix || "zh-CN"}/${slug || "home"} footer`
-      );
-    }
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const locales = Object.values(directoryLocales).map(({ prefix }) => prefix);
+
+test("every public page has one localized footer with a complete directory and consistent copy", async () => {
+  const descriptions = new Map();
+  const sitemap = await readFile(path.join(projectRoot, "sitemap.xml"), "utf8");
+  const files = sitemapLocs(sitemap).map(loc => locToFile(loc)).filter(file => file !== "word-spelling/index.html");
+  for (const file of [...files, "404.html"]) {
+    const { locale, slug } = pageContext(file === "404.html" ? "404/index.html" : file);
+    const { prefix, groups } = directoryLocales[locale];
+    const html = await readFile(path.join(projectRoot, file), "utf8");
+    const header = html.match(/<header class="site-header"[^>]*>([\s\S]*?)<\/header>/u)?.[1];
+    assert.ok(header?.includes('class="brand-mark" aria-hidden="true">漢</span>'), file);
+    const footers = [...html.matchAll(/<footer class="site-footer">([\s\S]*?)<\/footer>/gu)];
+    assert.equal(footers.length, 1, file);
+    const footer = footers[0][1];
+    assert.ok(footer.includes(`class="brand" href="/${prefix}"`), file);
+    const description = footer.match(/<p>([^<]+)<\/p>/u)?.[1];
+    assert.ok(description, file);
+    if (!descriptions.has(locale)) descriptions.set(locale, description);
+    assert.equal(description, descriptions.get(locale), file);
+    assert.match(footer, /class="footer-top" href="#top">[^<]+/u, file);
+    const directory = footer.match(/<nav class="site-directory"[^>]*>([\s\S]*?)<\/nav>/u)?.[1];
+    assert.equal(directory?.match(/<li>/gu)?.length, groups.flatMap(([, links]) => links).length, file);
+    const nav = footer.match(/<nav class="footer-links"[^>]*>([\s\S]*?)<\/nav>/u)?.[1];
+    const routes = locale === "zh-CN" ? ["blog", ...trustSlugs] : trustSlugs;
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)"/gu)].map(match => match[1]),
+      routes.map(route => `/${prefix}${route}/`), file);
+    if (routes.includes(slug)) assert.ok(nav.includes(`href="/${prefix}${slug}/" aria-current="page"`), file);
   }
+  assert.equal(new Set(descriptions.values()).size, locales.length);
 });
 
-test("keeps runtime footer translations aligned with static HTML", async () => {
-  const appSource = await readFile(path.join(projectRoot, "app.js"), "utf8");
-  for (const [, footerText] of locales) {
-    assert.ok(appSource.includes(`footerText: "${footerText}"`));
+test("standalone games and spelling practice keep their own layout", () => {
+  const sample = '<footer class="site-footer"><p>Independent footer</p></footer>';
+  for (const file of ["word-spelling/index.html", "2048/claude/index.html", "2048/gpt/index.html"]) {
+    assert.equal(applySiteLinks(sample, file), null, file);
   }
 });
 
 test("information pages link to available tools, sources and localized footer pages", async () => {
   const slugs = ["about", "contact", "data-sources", "privacy", "terms"];
   const targets = new Set();
-  for (const [prefix] of locales) {
+  for (const prefix of locales) {
     for (const slug of slugs) {
       const page = path.join(prefix, slug, "index.html");
       const html = await readFile(path.join(projectRoot, page), "utf8");

@@ -26,7 +26,6 @@ const sitemapPath = path.join(projectRoot, "sitemap.xml");
 const sitemapMarkerStart = "  <!-- blog:start -->";
 const sitemapMarkerEnd = "  <!-- blog:end -->";
 const guideMarkerPattern = /\s*<!-- blog-guide-links:start -->[\s\S]*?<!-- blog-guide-links:end -->\s*/u;
-const homeMarkerPattern = /\s*<!-- blog-home-link:start -->[\s\S]*?<!-- blog-home-link:end -->\s*/u;
 const defaultSourcesLead = "本文结合本站工具的实际处理流程撰写，涉及的主要开源资料如下。";
 
 // Articles published after the initial batch carry their own date; the rest share BLOG_PUBLISHED_DATE.
@@ -239,18 +238,6 @@ function renderHeader() {
     </header>`;
 }
 
-function renderFooter() {
-  return `    <footer class="site-footer">
-      <p>JianFan.app 提供中文、日文和韩文的在线文字工具，并通过使用指南说明适用场景、处理方式和功能边界。</p>
-      <nav class="footer-links" aria-label="页脚">
-        <a href="/blog/">使用指南</a>
-        <a href="/about/">关于我们</a>
-        <a href="/contact/">联系我们</a>
-        <a href="/privacy/">隐私声明</a>
-      </nav>
-    </footer>`;
-}
-
 function renderSignal(items, className = "blog-signal") {
   return `<div class="${className}" aria-hidden="true">${items.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>`;
 }
@@ -320,7 +307,7 @@ ${categorySections}
         </div>
       </section>
     </main>
-${renderFooter()}
+    <footer class="site-footer"></footer>
   </body>
 </html>
 `;
@@ -410,7 +397,7 @@ ${renderToolRail(article)}
       </article>
       <section class="blog-related" aria-labelledby="relatedTitle"><div class="blog-section-heading"><div><p class="section-kicker">继续阅读</p><h2 id="relatedTitle">相关使用指南</h2></div><a href="/blog/">查看全部文章</a></div><div class="blog-grid">${relatedArticles.map(renderIndexCard).join("")}</div></section>
     </main>
-${renderFooter()}
+    <footer class="site-footer"></footer>
   </body>
 </html>
 `;
@@ -447,18 +434,6 @@ async function syncToolGuides() {
   }
 }
 
-async function syncHomeLink() {
-  const filePath = path.join(projectRoot, "index.html");
-  const source = await readFile(filePath, "utf8");
-  const withoutLink = source
-    .replace(homeMarkerPattern, "\n")
-    .replace(/(<nav class="footer-links" aria-label="页脚">\n)\s*(<a href="\/about\/">)/u, "$1        $2");
-  const footerPattern = /(<nav class="footer-links" aria-label="页脚">)/u;
-  const output = withoutLink.replace(footerPattern, `$1\n        <!-- blog-home-link:start -->\n        <a href="/blog/">使用指南</a>\n        <!-- blog-home-link:end -->`);
-  if (output === withoutLink) throw new Error("index.html: missing Simplified Chinese footer navigation");
-  await writeOrCheck(filePath, output);
-}
-
 function sitemapBlock(slug = "") {
   const url = canonicalUrl(slug);
   const lastmod = slug ? articleDate(BLOG_ARTICLE_MAP.get(slug)) : BLOG_PUBLISHED_DATE;
@@ -489,7 +464,6 @@ for (const article of BLOG_ARTICLES) {
   await writeOrCheck(path.join(blogDirectory, article.slug, "index.html"), renderArticlePage(article));
 }
 await syncToolGuides();
-await syncHomeLink();
 await syncSitemap();
 
 console.log(`${checkOnly ? "Checked" : "Generated"} 1 blog index, ${BLOG_ARTICLES.length} articles, ${guideTargets.length} tool guide links, and sitemap entries.`);

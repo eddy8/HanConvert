@@ -93,7 +93,6 @@ const content = {
     ],
     related: "相关文字工具",
     relatedAria: "相关文字和文件工具",
-    footerText: "JianFan.app 提供浏览器本地运行的中文转换、文字统计与文件文本工具。",
     targetDefault: 1000
   },
   "zh-TW": {
@@ -170,7 +169,6 @@ const content = {
     ],
     related: "相關文字工具",
     relatedAria: "相關文字與檔案工具",
-    footerText: "JianFan.app 提供在瀏覽器本機執行的中文轉換、字數統計與文件文字工具。",
     targetDefault: 1000
   },
   en: {
@@ -247,7 +245,6 @@ const content = {
     ],
     related: "Related text tools",
     relatedAria: "Related text and document tools",
-    footerText: "JianFan.app provides browser-local Chinese conversion, character counting and document text tools.",
     targetDefault: 1000
   },
   ja: {
@@ -327,7 +324,6 @@ const content = {
     ],
     related: "関連ツール",
     relatedAria: "関連する文字・文書ツール",
-    footerText: "JianFan.app はブラウザー内で使える文字数カウント、中国語変換、文書テキストツールを提供します。",
     targetDefault: 400
   },
   ko: {
@@ -404,7 +400,6 @@ const content = {
     ],
     related: "관련 텍스트 도구",
     relatedAria: "관련 텍스트 및 문서 도구",
-    footerText: "JianFan.app는 브라우저에서 실행되는 글자수 계산, 중국어 변환 및 문서 텍스트 도구를 제공합니다.",
     targetDefault: 1000
   }
 };
@@ -585,7 +580,7 @@ ${page.faqs.map(([question, answer]) => `          <details><summary>${question}
 ${related}
         </nav></section>
     </main>
-    <footer class="site-footer"><p>${page.footerText}</p><nav class="footer-links" aria-label="${meta.footer}"><a href="${localizedPath(locale, "about")}">${meta.about}</a><a href="${localizedPath(locale, "contact")}">${meta.contact}</a><a href="${localizedPath(locale, "privacy")}">${meta.privacy}</a></nav></footer>
+    <footer class="site-footer"></footer>
   </body>
 </html>`;
 }

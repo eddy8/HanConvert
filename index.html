@@ -175,7 +175,7 @@
       <section class="hero-shell" aria-labelledby="pageTitle">
         <div class="hero-copy">
           <h1 id="pageTitle" data-i18n="title">简繁转换：简体转繁体 / 繁体转简体</h1>
-          <p class="lede" data-i18n="lede">粘贴文本即可转换。适合文章、社媒、字幕、产品文案和日常沟通，也适合作为在线繁体字转换、在线简体字转换和中文简繁转换工具。</p>
+          <p class="lede" data-i18n="lede">粘贴中文，简体和繁体可双向转换。转为繁体时，还可选择台湾正体或香港繁体。</p>
           <p class="processing-note" data-i18n="eyebrow">浏览器本地转换</p>
         </div>
 
@@ -355,64 +355,12 @@
       <!-- site-tool-directory:start -->
       <section class="site-directory-band" aria-labelledby="siteDirectoryTitle">
         <h2 id="siteDirectoryTitle">更多汉字工具</h2>
-        <nav class="site-directory" aria-label="全部工具">
-          <div class="site-directory-group">
-            <p class="site-directory-title">简繁转换</p>
-            <ul>
-              <li><a href="/" aria-current="page">简繁转换</a></li>
-              <li><a href="/simplified-to-traditional/">简体转繁体</a></li>
-              <li><a href="/traditional-to-simplified/">繁体转简体</a></li>
-              <li><a href="/taiwan-traditional/">台湾繁体转换</a></li>
-              <li><a href="/hong-kong-traditional/">香港繁体转换</a></li>
-              <li><a href="/file-text-converter/">文件简繁转换</a></li>
-            </ul>
-          </div>
-          <div class="site-directory-group">
-            <p class="site-directory-title">中文汉字</p>
-            <ul>
-              <li><a href="/chinese-handwriting-recognition/">手写汉字识别</a></li>
-              <li><a href="/photo-chinese-character-recognition/">拍照识字</a></li>
-              <li><a href="/chinese-to-pinyin/">汉字转拼音</a></li>
-              <li><a href="/chinese-to-zhuyin/">汉字转注音</a></li>
-              <li><a href="/chinese-stroke-order/">汉字笔顺查询</a></li>
-              <li><a href="/chinese-character-lookup/">汉字查询与结构拆解</a></li>
-              <li><a href="/han-character-worksheet/">田字格字帖生成器</a></li>
-            </ul>
-          </div>
-          <div class="site-directory-group">
-            <p class="site-directory-title">日文汉字</p>
-            <ul>
-              <li><a href="/japanese-handwriting-recognition/">日文手写汉字识别</a></li>
-              <li><a href="/japanese-kanji-dictionary/">日本汉字查询</a></li>
-              <li><a href="/japanese-stroke-order/">日本汉字笔顺</a></li>
-              <li><a href="/kanji-to-hiragana/">日文汉字转平假名</a></li>
-              <li><a href="/kanji-to-romaji/">日文汉字转罗马字</a></li>
-              <li><a href="/japanese-kanji-converter/">日文新旧字体转换</a></li>
-              <li><a href="/japanese-chinese-kanji-converter/">日中汉字转换</a></li>
-              <li><a href="/japanese-characters/">日文字符复制</a></li>
-            </ul>
-          </div>
-          <div class="site-directory-group">
-            <p class="site-directory-title">韩文与韩国汉字</p>
-            <ul>
-              <li><a href="/korean-handwriting-recognition/">韩语手写识别</a></li>
-              <li><a href="/korean-hanja-dictionary/">韩国汉字查询</a></li>
-              <li><a href="/korean-hanja-handwriting-recognition/">韩国汉字手写识别</a></li>
-              <li><a href="/hangul-hanja-converter/">韩文汉字转换</a></li>
-              <li><a href="/korean-name-hanja/">韩国人名用汉字</a></li>
-            </ul>
-          </div>
-          <div class="site-directory-group">
-            <p class="site-directory-title">文本工具</p>
-            <ul>
-              <li><a href="/character-counter/">在线字数统计</a></li>
-              <li><a href="/word-to-txt/">Word 转 TXT</a></li>
-              <li><a href="/text-formatter/">文本格式化</a></li>
-              <li><a href="/image-redaction/">图片打码</a></li>
-              <li><a href="/image-splitter/">图片分割</a></li>
-              <li><a href="/password-generator/">密码生成器</a></li>
-            </ul>
-          </div>
+        <nav aria-labelledby="siteDirectoryTitle">
+          <a href="#tools-1">简繁转换</a>
+          <a href="#tools-2">中文汉字</a>
+          <a href="#tools-3">日文汉字</a>
+          <a href="#tools-4">韩文与韩国汉字</a>
+          <a href="#tools-5">文本工具</a>
         </nav>
       </section>
       <!-- site-tool-directory:end -->
@@ -534,11 +482,74 @@
     </main>
 
     <footer class="site-footer">
-      <p data-i18n="footerText">JianFan.app 提供面向中文、日文和韩文的在线汉字工具，涵盖简繁转换、读音、笔顺、查字、手写与图片识别等功能。</p>
+      <div class="footer-heading">
+        <a class="brand" href="/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span>JianFan.app</a>
+        <p>中日韩文字工具</p>
+        <a class="footer-top" href="#top">返回顶部<span aria-hidden="true">↑</span></a>
+      </div>
+      <!-- site-tool-directory:start -->
+      <nav class="site-directory" aria-label="全部工具">
+        <div class="site-directory-group" id="tools-1">
+          <p class="site-directory-title">简繁转换</p>
+          <ul>
+            <li><a href="/" aria-current="page">简繁转换</a></li>
+            <li><a href="/simplified-to-traditional/">简体转繁体</a></li>
+            <li><a href="/traditional-to-simplified/">繁体转简体</a></li>
+            <li><a href="/taiwan-traditional/">台湾繁体转换</a></li>
+            <li><a href="/hong-kong-traditional/">香港繁体转换</a></li>
+            <li><a href="/file-text-converter/">文件简繁转换</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group" id="tools-2">
+          <p class="site-directory-title">中文汉字</p>
+          <ul>
+            <li><a href="/chinese-handwriting-recognition/">手写汉字识别</a></li>
+            <li><a href="/photo-chinese-character-recognition/">拍照识字</a></li>
+            <li><a href="/chinese-to-pinyin/">汉字转拼音</a></li>
+            <li><a href="/chinese-to-zhuyin/">汉字转注音</a></li>
+            <li><a href="/chinese-stroke-order/">汉字笔顺查询</a></li>
+            <li><a href="/chinese-character-lookup/">汉字查询与结构拆解</a></li>
+            <li><a href="/han-character-worksheet/">田字格字帖生成器</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group" id="tools-3">
+          <p class="site-directory-title">日文汉字</p>
+          <ul>
+            <li><a href="/japanese-handwriting-recognition/">日文手写汉字识别</a></li>
+            <li><a href="/japanese-kanji-dictionary/">日本汉字查询</a></li>
+            <li><a href="/japanese-stroke-order/">日本汉字笔顺</a></li>
+            <li><a href="/kanji-to-hiragana/">日文汉字转平假名</a></li>
+            <li><a href="/kanji-to-romaji/">日文汉字转罗马字</a></li>
+            <li><a href="/japanese-kanji-converter/">日文新旧字体转换</a></li>
+            <li><a href="/japanese-chinese-kanji-converter/">日中汉字转换</a></li>
+            <li><a href="/japanese-characters/">日文字符复制</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group" id="tools-4">
+          <p class="site-directory-title">韩文与韩国汉字</p>
+          <ul>
+            <li><a href="/korean-handwriting-recognition/">韩语手写识别</a></li>
+            <li><a href="/korean-hanja-dictionary/">韩国汉字查询</a></li>
+            <li><a href="/korean-hanja-handwriting-recognition/">韩国汉字手写识别</a></li>
+            <li><a href="/hangul-hanja-converter/">韩文汉字转换</a></li>
+            <li><a href="/korean-name-hanja/">韩国人名用汉字</a></li>
+          </ul>
+        </div>
+        <div class="site-directory-group" id="tools-5">
+          <p class="site-directory-title">文本工具</p>
+          <ul>
+            <li><a href="/character-counter/">在线字数统计</a></li>
+            <li><a href="/word-to-txt/">Word 转 TXT</a></li>
+            <li><a href="/text-formatter/">文本格式化</a></li>
+            <li><a href="/image-redaction/">图片打码</a></li>
+            <li><a href="/image-splitter/">图片分割</a></li>
+            <li><a href="/password-generator/">密码生成器</a></li>
+          </ul>
+        </div>
+      </nav>
+      <!-- site-tool-directory:end -->
       <nav class="footer-links" aria-label="页脚">
-        <!-- blog-home-link:start -->
         <a href="/blog/">使用指南</a>
-        <!-- blog-home-link:end -->
         <a href="/about/">关于我们</a>
         <a href="/contact/">联系我们</a>
         <a href="/data-sources/">数据来源</a>
