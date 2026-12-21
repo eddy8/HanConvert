@@ -423,7 +423,7 @@ ${localeOptions}
     <main id="main">
       <section class="tool-hero word-txt-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="word-format-flow" aria-hidden="true"><span>DOCX</span><b>→</b><span>TXT</span></div></section>
       <section class="standalone-tool word-to-txt-tool" aria-labelledby="wordToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">DOCX / TXT</p><h2 id="wordToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="wordToolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="wordToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="wordToolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
         <div class="word-txt-workspace">
           <section class="word-import-pane" aria-labelledby="wordImportTitle">
             <label class="word-file-drop" id="wordFileDrop" for="wordFileInput"><span class="word-drop-mark" aria-hidden="true">DOCX</span><strong id="wordImportTitle">${page.dropTitle}</strong><span>${page.dropBody}</span><span class="primary-action word-browse-action">${page.browse}</span><input id="wordFileInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple /></label>
@@ -432,7 +432,7 @@ ${localeOptions}
             <ol class="word-file-list" id="wordFileList"></ol>
           </section>
           <section class="word-preview-pane" aria-labelledby="wordPreviewTitle">
-            <div class="panel-topline"><div><p class="section-kicker">PLAIN TEXT</p><h3 id="wordPreviewTitle">${page.previewTitle}</h3></div><span id="wordCharacterCount">0 ${page.messages.characters}</span></div>
+            <div class="panel-topline"><div><h3 id="wordPreviewTitle">${page.previewTitle}</h3></div><span id="wordCharacterCount">0 ${page.messages.characters}</span></div>
             <div class="word-preview-empty" id="wordPreviewEmpty"><strong>${page.emptyTitle}</strong><p>${page.emptyBody}</p></div>
             <div class="word-editor-pane" id="wordEditorPane" hidden><div class="word-selected-file"><strong id="wordSelectedName"></strong><span id="wordSelectedMeta"></span></div><textarea id="wordTextEditor" aria-labelledby="wordPreviewTitle wordSelectedName" spellcheck="false"></textarea><div class="panel-actions"><button class="text-button" id="wordCopyButton" type="button">${page.copy}</button><button class="primary-action" id="wordDownloadButton" type="button">${page.download}</button></div></div>
           </section>

@@ -99,7 +99,8 @@ test("findContentBounds leaves a uniform image unchanged", () => {
 });
 
 test("the page targets online photo Chinese character recognition", () => {
-  assert.match(pageSource, /PHOTO \/ OCR/);
+  assert.doesNotMatch(pageSource, /PHOTO \/ OCR/);
+  assert.deepEqual([...pageSource.matchAll(/class="photo-ocr-step" aria-hidden="true">(\d+)</g)].map(match => match[1]), ["01", "02"]);
   assert.match(pageSource, /<h1 id="pageTitle">在线拍照识字、图片识字<\/h1>/);
   assert.match(pageSource, /浏览器会尝试裁剪和压缩/);
   assert.doesNotMatch(pageSource, /noindex|Demo|EXPERIMENTAL/);

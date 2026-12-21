@@ -534,7 +534,7 @@ ${localeOptions}
     <main id="main">
       <section class="tool-hero counter-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="counter-hero-readout" aria-hidden="true"><span><b>字</b>1,024</span><span><b>A</b>512</span><span><b>8</b>KB</span></div></section>
       <section class="standalone-tool character-counter-tool" aria-labelledby="counterToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">COUNT / SCRIPT / FREQUENCY</p><h2 id="counterToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="counterToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
         <div class="counter-workspace">
           <section class="counter-input-panel" aria-labelledby="counterInputTitle">
             <div class="panel-topline"><h3 id="counterInputTitle">${page.inputTitle}</h3><span id="counterInputCount">0 / 3,000,000</span></div>
@@ -563,10 +563,10 @@ ${targetModes}
           </section>
         </div>
         <div class="counter-detail-grid">
-          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><p class="section-kicker">SCRIPT</p><h3 id="counterBreakdownTitle">${page.breakdownTitle}</h3></div><p>${page.breakdownIntro}</p></div><ul class="counter-category-list">
+          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><h3 id="counterBreakdownTitle">${page.breakdownTitle}</h3></div><p>${page.breakdownIntro}</p></div><ul class="counter-category-list">
 ${categories}
             </ul></section>
-          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><p class="section-kicker">FREQUENCY</p><h3 id="counterFrequencyTitle">${page.frequencyTitle}</h3></div><p>${page.frequencyIntro}</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>${page.excludePunctuation}</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">${page.frequencyEmpty}</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
+          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><h3 id="counterFrequencyTitle">${page.frequencyTitle}</h3></div><p>${page.frequencyIntro}</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>${page.excludePunctuation}</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">${page.frequencyEmpty}</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
         </div>
         <p class="counter-privacy-note">${page.privacyNote}</p>
       </section>

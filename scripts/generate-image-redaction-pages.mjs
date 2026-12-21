@@ -36,7 +36,7 @@ const content = {
     drawHint: "在图片上拖动画框；选中后可移动、缩放或删除。", toolTitleShort: "工具", rectTool: "框选", brushTool: "画笔涂抹", brushSize: "画笔粗细", fileLabel: "当前图片", replace: "更换图片", reset: "重新开始",
     effectsTitle: "打码方式", solid: "纯色遮挡", pixelate: "马赛克", blur: "模糊", intensity: "效果强度", colors: "遮挡颜色", black: "深色", white: "白色",
     undo: "撤销", redo: "重做", remove: "删除选区", compare: "查看原图", zoomOut: "缩小", zoomIn: "放大", panTool: "拖动查看", canvasLabel: "图片打码编辑画布",
-    aiTitle: "AI 智能检测", aiBody: "AI 只提供候选区域，不会直接修改图片。请检查漏检和误检后再应用。", faceScan: "检测人脸", textScan: "检测隐私文字", ocrLanguage: "文字语言", aiRun: "开始 AI 检测",
+    aiTitle: "AI 自动检测", aiBody: "AI 只提供候选区域，不会直接修改图片。请检查漏检和误检后再应用。", faceScan: "检测人脸", textScan: "检测隐私文字", ocrLanguage: "文字语言", aiRun: "开始 AI 检测",
     ocrOptions: [["chi_sim", "简体中文 + 英文"], ["chi_tra", "繁体中文 + 英文"], ["eng", "英文"], ["jpn", "日文"], ["kor", "韩文"]],
     aiNetwork: "首次检测需联网下载识别模型，之后可由浏览器缓存；图片本身不会发送到服务器。", suggestionTitle: "待确认候选", suggestionEmpty: "检测结果会显示在这里。", apply: "应用所选", ignore: "忽略全部",
     exportTitle: "导出图片", exportBody: "导出会把遮挡写入新图片并移除 EXIF、GPS 等原图元数据。", format: "图片格式", quality: "导出质量", download: "下载已打码图片", copyImage: "复制图片", aiShort: "AI 检测", downloadShort: "下载",
@@ -200,9 +200,9 @@ ${schema}
     <a class="skip-nav" href="#main">${meta.skip}</a>
     <header class="site-header" aria-label="${meta.header}"><a class="brand" href="${localizedPath(locale)}" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">隐</span><span>JianFan.app</span></a><nav class="top-actions" aria-label="${meta.nav}"><a class="nav-link" href="${localizedPath(locale)}">${meta.home}</a><label class="language-picker"><span>${meta.language}</span><select id="localeSelect" aria-label="${meta.language}">${localeOptions}</select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav></header>
     <main id="main">
-      <section class="tool-hero redaction-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="redaction-hero-signal" aria-hidden="true"><span>LOCAL</span><strong><i></i><i></i><i></i></strong><b>PRIVATE</b></div></section>
+      <section class="tool-hero redaction-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div></section>
       <section class="standalone-tool image-redaction-tool" aria-labelledby="redactionToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">REDACT / REVIEW / EXPORT</p><h2 id="redactionToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="redactionStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.waiting}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="redactionToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="redactionStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.waiting}</span></div></div>
         <input class="visually-hidden" id="redactionFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp" />
         <div class="redaction-drop-zone" id="redactionDropZone"><div class="redaction-drop-visual" aria-hidden="true"><span></span><span></span><span></span></div><h3>${page.dropTitle}</h3><p>${page.dropBody}</p><div><label class="primary-action" for="redactionFileInput">${page.choose}</label><button class="text-button" id="redactionSample" type="button">${page.sample}</button></div><small>${page.formats}</small></div>
         <div class="redaction-workspace" id="redactionWorkspace" hidden>

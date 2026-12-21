@@ -10,8 +10,9 @@ const REQUIREMENTS = {
   experiment: { h1: 1, paragraphs: 2, buttons: 2 },
   converter: { h1: 1, h2: 3, paragraphs: 15, details: 2, links: 15 },
   standalone: { h1: 1, h2: 3, paragraphs: 12, details: 3, links: 6 },
-  scenario: { h1: 1, h2: 4, paragraphs: 10, details: 3, links: 5 },
-  hanzi: { h1: 1, h2: 4, paragraphs: 8, details: 3, links: 5 },
+  scenario: { h1: 1, h2: 4, articles: 3, prose: 7, details: 3, links: 5 },
+  "hanzi-index": { h1: 1, h2: 4, articles: 5, prose: 6, details: 3, links: 5 },
+  hanzi: { h1: 1, h2: 4, prose: 11, details: 3, links: 5 },
   info: { h1: 1, h2: 3, paragraphs: 6, links: 4 },
   privacy: { h1: 1, h2: 7, paragraphs: 9, links: 3 },
   "word-spelling": { h1: 1, h2: 4, paragraphs: 18, details: 1, links: 3 },
@@ -43,6 +44,8 @@ function contentMetrics(source) {
     h2: count(source, /<h2\b/gi),
     h3: count(source, /<h3\b/gi),
     paragraphs: count(source, /<p\b/gi),
+    // Decorative section labels do not count toward guide or dictionary copy.
+    prose: count(source, /<p\b(?![^>]*\bsection-kicker\b)[^>]*>\s*(?!<\/p>)\S/gi),
     details: count(source, /<details\b/gi),
     articles: count(source, /<article\b/gi),
     buttons: count(source, /<button\b/gi),
@@ -57,6 +60,7 @@ function classify(relativePath, html) {
   if (html.includes('data-blog-page="article"')) return "blog-article";
   if (/(^|\/)privacy\/index\.html$/.test(relativePath)) return "privacy";
   if (html.includes('data-pseo-page="scenario"')) return "scenario";
+  if (html.includes('data-pseo-page="hanzi-index"')) return "hanzi-index";
   if (html.includes('data-pseo-page="hanzi-')) return "hanzi";
   if (html.includes("data-info-page=")) return "info";
   if (html.includes("data-tool-page=")) return "standalone";

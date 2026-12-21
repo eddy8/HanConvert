@@ -193,19 +193,19 @@ ${alternates(scenario.slug)}
       <section class="scenario-guide" id="scenarioGuide" aria-labelledby="scenarioGuideTitle">
         <div class="section-heading"><p class="section-kicker">${categoryLabels[locale].specific}</p><h2 id="scenarioGuideTitle">${ui.overview}</h2></div>
         <div class="scenario-fact-grid">
-          <article><span>01</span><h3>${escapeHtml(page.name)}</h3><p>${escapeHtml(page.specific)}</p></article>
-          <article><span>02</span><h3>${ui.localTitle}</h3><p>${ui.localBody}</p></article>
-          <article><span>03</span><h3>${ui.boundaryTitle}</h3><p>${escapeHtml(page.limit)}</p></article>
+          <article><h3>${escapeHtml(page.name)}</h3><p>${escapeHtml(page.specific)}</p></article>
+          <article><h3>${ui.localTitle}</h3><p>${ui.localBody}</p></article>
+          <article><h3>${ui.boundaryTitle}</h3><p>${escapeHtml(page.limit)}</p></article>
         </div>
         <a class="scenario-tool-banner" href="${toolLink}"><span>${escapeHtml(page.name)}</span><strong>${ui.openTool} →</strong></a>
       </section>
-      <section class="scenario-how" aria-labelledby="scenarioHowTitle"><div class="section-heading"><p class="section-kicker">01 / 02 / 03</p><h2 id="scenarioHowTitle">${ui.howTitle}</h2></div><ol>
+      <section class="scenario-how" aria-labelledby="scenarioHowTitle"><div class="section-heading"><h2 id="scenarioHowTitle">${ui.howTitle}</h2></div><ol>
 ${ui.steps[scenario.category].map((step) => `          <li>${escapeHtml(step)}</li>`).join("\n")}
         </ol></section>
-      <section class="scenario-faq" aria-labelledby="scenarioFaqTitle"><div class="section-heading"><p class="section-kicker">FAQ</p><h2 id="scenarioFaqTitle">${ui.faqTitle}</h2></div>
+      <section class="scenario-faq" aria-labelledby="scenarioFaqTitle"><div class="section-heading"><h2 id="scenarioFaqTitle">${ui.faqTitle}</h2></div>
 ${faqs.map(([question, answer]) => `        <details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("\n")}
       </section>
-      <section class="scenario-related" aria-labelledby="scenarioRelatedTitle"><div class="section-heading"><p class="section-kicker">MORE</p><h2 id="scenarioRelatedTitle">${ui.related}</h2></div><nav class="scenario-cluster-links" aria-label="${ui.related}">
+      <section class="scenario-related" aria-labelledby="scenarioRelatedTitle"><div class="section-heading"><h2 id="scenarioRelatedTitle">${ui.related}</h2></div><nav class="scenario-cluster-links" aria-label="${ui.related}">
 ${buildSiblingLinks(locale, scenario)}
         </nav></section>
     </main>

@@ -172,7 +172,7 @@ ${buildHeader(locale)}
     <main id="main">
       <section class="tool-hero reading-tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${escapeHtml(page.eyebrow)}</p><h1 id="pageTitle">${escapeHtml(page.heading)}</h1><p class="lede">${escapeHtml(page.lede)}</p></div><div class="reading-hero-sample" aria-hidden="true"><ruby>日本語<rt>にほんご</rt></ruby><span>→</span><strong>にほんご</strong></div></section>
       <section class="standalone-tool hiragana-tool" aria-labelledby="hiraganaToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">READ / ANNOTATE / COPY</p><h2 id="hiraganaToolTitle">${escapeHtml(page.toolTitle)}</h2></div><div><div class="status-pill" id="hiraganaStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${escapeHtml(page.messages.idle)}</span></div><progress class="reading-progress" id="hiraganaProgress" max="12" value="0" hidden></progress></div></div>
+        <div class="standalone-tool-head"><div><h2 id="hiraganaToolTitle">${escapeHtml(page.toolTitle)}</h2></div><div><div class="status-pill" id="hiraganaStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${escapeHtml(page.messages.idle)}</span></div><progress class="reading-progress" id="hiraganaProgress" max="12" value="0" hidden></progress></div></div>
         <fieldset class="reading-format-fieldset"><legend>${escapeHtml(page.formatsLabel)}</legend><div class="pinyin-format-control reading-format-control" role="radiogroup" aria-label="${escapeHtml(page.formatsLabel)}">
 ${formats}
         </div></fieldset>

@@ -168,7 +168,7 @@
     <main id="main">
       <section class="tool-hero counter-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">실시간 계산 · 한글·한자 분석 · 브라우저 로컬 처리</p><h1 id="pageTitle">글자수 세기</h1><p class="lede">텍스트를 입력하면 공백 포함·제외 글자수, 단어, 문장, 문단과 줄 수를 바로 계산합니다. UTF-8과 국내 입력폼의 2바이트 기준을 비교하고 한글·한자·영문 구성도 확인할 수 있습니다.</p></div><div class="counter-hero-readout" aria-hidden="true"><span><b>字</b>1,024</span><span><b>A</b>512</span><span><b>8</b>KB</span></div></section>
       <section class="standalone-tool character-counter-tool" aria-labelledby="counterToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">COUNT / SCRIPT / FREQUENCY</p><h2 id="counterToolTitle">텍스트를 입력하고 글자수를 실시간으로 확인하세요</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>텍스트를 입력하세요</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="counterToolTitle">텍스트를 입력하고 글자수를 실시간으로 확인하세요</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>텍스트를 입력하세요</span></div></div>
         <div class="counter-workspace">
           <section class="counter-input-panel" aria-labelledby="counterInputTitle">
             <div class="panel-topline"><h3 id="counterInputTitle">계산할 텍스트</h3><span id="counterInputCount">0 / 3,000,000</span></div>
@@ -210,7 +210,7 @@ CJK text analysis 2026.">예시 불러오기</button><button class="text-button"
           </section>
         </div>
         <div class="counter-detail-grid">
-          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><p class="section-kicker">SCRIPT</p><h3 id="counterBreakdownTitle">문자 구성</h3></div><p>유니코드 문자 체계로 구분하며 공통 한자는 한자로 계산합니다.</p></div><ul class="counter-category-list">
+          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><h3 id="counterBreakdownTitle">문자 구성</h3></div><p>유니코드 문자 체계로 구분하며 공통 한자는 한자로 계산합니다.</p></div><ul class="counter-category-list">
               <li data-counter-category="han"><span class="counter-category-name">한자</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="hiragana"><span class="counter-category-name">히라가나</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="katakana"><span class="counter-category-name">가타카나</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
@@ -220,7 +220,7 @@ CJK text analysis 2026.">예시 불러오기</button><button class="text-button"
               <li data-counter-category="punctuationSymbol"><span class="counter-category-name">문장부호·기호</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="other"><span class="counter-category-name">기타 문자</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
             </ul></section>
-          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><p class="section-kicker">FREQUENCY</p><h3 id="counterFrequencyTitle">자주 쓴 글자</h3></div><p>공백을 제외하고 많이 사용한 글자 12개를 보여 줍니다.</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>문장부호와 기호 제외</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">텍스트를 입력하면 글자별 사용 횟수가 표시됩니다.</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
+          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><h3 id="counterFrequencyTitle">자주 쓴 글자</h3></div><p>공백을 제외하고 많이 사용한 글자 12개를 보여 줍니다.</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>문장부호와 기호 제외</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">텍스트를 입력하면 글자별 사용 횟수가 표시됩니다.</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
         </div>
         <p class="counter-privacy-note">글자수 계산은 현재 브라우저에서 처리됩니다. DOCX를 불러올 때만 공개 문서 분석 기능을 가져오며 파일 내용은 업로드하지 않습니다.</p>
       </section>

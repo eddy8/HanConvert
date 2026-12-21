@@ -707,7 +707,6 @@ ${buildHero(content, ["日", "简", "繁"])}
       <section class="standalone-tool kanji-triple-tool" aria-labelledby="toolTitle">
         <div class="standalone-tool-head">
           <div>
-            <p class="section-kicker">CONVERT / COMPARE</p>
             <h2 id="toolTitle">${content.sourceLabel}</h2>
           </div>
           <div class="status-pill" id="toolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span></span></div>
@@ -777,7 +776,7 @@ ${buildHeader(locale)}
 ${buildHero(content, ["あ", "ア", "㋿"])}
       <section class="standalone-tool character-copy-tool" aria-labelledby="characterToolTitle">
         <div class="standalone-tool-head">
-          <div><p class="section-kicker">FIND / COPY</p><h2 id="characterToolTitle">${content.searchLabel}</h2></div>
+          <div><h2 id="characterToolTitle">${content.searchLabel}</h2></div>
           <div class="status-pill" id="toolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span></span></div>
         </div>
         <div class="character-search-row">

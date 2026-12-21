@@ -117,7 +117,7 @@
     <main id="main">
       <section class="tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">중국어 병음 · 성조 · 다독음 한자</p><h1 id="pageTitle">중국어 한자 병음 변환기</h1><p class="lede">중국어 한자, 단어, 문장을 병음으로 즉시 변환합니다. 성조 기호, 숫자 성조, 무성조, 첫 글자를 선택하고 한 글자의 대표 발음도 조회할 수 있습니다.</p></div><div class="tool-hero-glyphs" aria-hidden="true"><span>汉</span><span>hàn</span><span>4</span></div></section>
       <section class="standalone-tool pinyin-tool" aria-labelledby="pinyinToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">PINYIN / LOOKUP</p><h2 id="pinyinToolTitle">중국어를 입력하고 병음 형식 선택</h2></div><div class="status-pill" id="pinyinStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>중국어 입력 대기</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="pinyinToolTitle">중국어를 입력하고 병음 형식 선택</h2></div><div class="status-pill" id="pinyinStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>중국어 입력 대기</span></div></div>
         <div class="pinyin-options">
           <fieldset><legend>출력 형식</legend><div class="pinyin-format-control" role="radiogroup" aria-label="출력 형식">
             <button type="button" data-pinyin-format="symbol" role="radio" aria-checked="true" class="is-active"><span>성조 기호</span><small>nǐ hǎo</small></button>
@@ -137,8 +137,8 @@
           <section class="pinyin-text-panel output-variant" aria-labelledby="pinyinOutputTitle"><div class="panel-topline"><h3 id="pinyinOutputTitle">병음 결과</h3><span id="pinyinOutputCount">0</span></div><textarea id="pinyinOutput" aria-labelledby="pinyinOutputTitle" readonly spellcheck="false" placeholder="변환된 병음이 여기에 표시됩니다"></textarea><div class="panel-actions"><button class="text-button" id="pinyinCopy" type="button">결과 복사</button></div></section>
         </div>
         <div class="pinyin-detail-grid">
-          <section class="pinyin-annotation-panel" aria-labelledby="pinyinAnnotationTitle"><div><p class="section-kicker">RUBY</p><h3 id="pinyinAnnotationTitle">글자별 병음 표기</h3></div><p id="pinyinAnnotationEmpty" class="pinyin-empty">중국어를 입력하면 글자별 발음 미리보기가 표시됩니다.</p><div id="pinyinAnnotation" class="pinyin-annotation" hidden></div><p class="pinyin-preview-note">긴 텍스트는 처음 500자만 미리 보며 위의 전체 결과에는 영향을 주지 않습니다.</p></section>
-          <section class="pinyin-lookup-panel" aria-labelledby="pinyinLookupTitle"><div><p class="section-kicker">LOOKUP</p><h3 id="pinyinLookupTitle">한 글자 병음 조회</h3></div><p id="pinyinLookupEmpty" class="pinyin-empty">한자를 한 글자만 입력하면 대표 발음을 모두 볼 수 있습니다.</p><strong id="pinyinLookupCharacter" hidden></strong><div id="pinyinLookupReadings" hidden></div></section>
+          <section class="pinyin-annotation-panel" aria-labelledby="pinyinAnnotationTitle"><div><h3 id="pinyinAnnotationTitle">글자별 병음 표기</h3></div><p id="pinyinAnnotationEmpty" class="pinyin-empty">중국어를 입력하면 글자별 발음 미리보기가 표시됩니다.</p><div id="pinyinAnnotation" class="pinyin-annotation" hidden></div><p class="pinyin-preview-note">긴 텍스트는 처음 500자만 미리 보며 위의 전체 결과에는 영향을 주지 않습니다.</p></section>
+          <section class="pinyin-lookup-panel" aria-labelledby="pinyinLookupTitle"><div><h3 id="pinyinLookupTitle">한 글자 병음 조회</h3></div><p id="pinyinLookupEmpty" class="pinyin-empty">한자를 한 글자만 입력하면 대표 발음을 모두 볼 수 있습니다.</p><strong id="pinyinLookupCharacter" hidden></strong><div id="pinyinLookupReadings" hidden></div></section>
         </div>
         <p class="tool-disclaimer">다독음 한자는 일반 단어와 문맥으로 판단하지만 인명, 지명, 희귀 한자와 전문 용어에는 다른 발음이 있을 수 있으므로 중요한 결과는 직접 확인하세요.</p>
       </section>

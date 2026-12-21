@@ -145,7 +145,7 @@
     <main id="main">
       <section class="tool-hero word-txt-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">WORD 轉純文字 · 瀏覽器本機處理</p><h1 id="pageTitle">DOCX 轉 TXT、Word 轉文字檔</h1><p class="lede">上傳 Word（DOCX）文件，移除字型、圖片與版面配置，提取可編輯的純文字並下載為 UTF-8 TXT。文件不會上傳到伺服器。</p></div><div class="word-format-flow" aria-hidden="true"><span>DOCX</span><b>→</b><span>TXT</span></div></section>
       <section class="standalone-tool word-to-txt-tool" aria-labelledby="wordToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">DOCX / TXT</p><h2 id="wordToolTitle">選擇 DOCX，立即提取純文字</h2></div><div class="status-pill" id="wordToolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>等待選擇 DOCX 文件</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="wordToolTitle">選擇 DOCX，立即提取純文字</h2></div><div class="status-pill" id="wordToolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>等待選擇 DOCX 文件</span></div></div>
         <div class="word-txt-workspace">
           <section class="word-import-pane" aria-labelledby="wordImportTitle">
             <label class="word-file-drop" id="wordFileDrop" for="wordFileInput"><span class="word-drop-mark" aria-hidden="true">DOCX</span><strong id="wordImportTitle">將 Word 文件拖放到這裡</strong><span>或點選一個或多個 .docx 文件</span><span class="primary-action word-browse-action">選擇 DOCX 文件</span><input id="wordFileInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple /></label>
@@ -154,7 +154,7 @@
             <ol class="word-file-list" id="wordFileList"></ol>
           </section>
           <section class="word-preview-pane" aria-labelledby="wordPreviewTitle">
-            <div class="panel-topline"><div><p class="section-kicker">PLAIN TEXT</p><h3 id="wordPreviewTitle">TXT 預覽</h3></div><span id="wordCharacterCount">0 個字元</span></div>
+            <div class="panel-topline"><div><h3 id="wordPreviewTitle">TXT 預覽</h3></div><span id="wordCharacterCount">0 個字元</span></div>
             <div class="word-preview-empty" id="wordPreviewEmpty"><strong>轉換結果會顯示在這裡</strong><p>選擇 DOCX 後，可逐一預覽與編輯提取的文字。</p></div>
             <div class="word-editor-pane" id="wordEditorPane" hidden><div class="word-selected-file"><strong id="wordSelectedName"></strong><span id="wordSelectedMeta"></span></div><textarea id="wordTextEditor" aria-labelledby="wordPreviewTitle wordSelectedName" spellcheck="false"></textarea><div class="panel-actions"><button class="text-button" id="wordCopyButton" type="button">複製文字</button><button class="primary-action" id="wordDownloadButton" type="button">下載 TXT</button></div></div>
           </section>

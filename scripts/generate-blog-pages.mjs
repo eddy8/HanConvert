@@ -291,7 +291,7 @@ ${renderHeader()}
     <main id="main" class="blog-main">
       <nav class="blog-breadcrumb" aria-label="面包屑"><a href="/">网站首页</a><span aria-hidden="true">/</span><span aria-current="page">使用指南</span></nav>
       <section class="blog-hero" aria-labelledby="pageTitle">
-        <div><p class="eyebrow">JIANFAN EDITORIAL</p><h1 id="pageTitle">${escapeHtml(BLOG_INDEX.heading)}</h1><p class="lede">${escapeHtml(BLOG_INDEX.lede)}</p></div>
+        <div><h1 id="pageTitle">${escapeHtml(BLOG_INDEX.heading)}</h1><p class="lede">${escapeHtml(BLOG_INDEX.lede)}</p></div>
         ${renderSignal(["简⇄繁", "部件查字", "笔顺", "かな"])}
       </section>
       <nav class="blog-category-nav" aria-label="文章分类">

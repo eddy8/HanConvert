@@ -117,7 +117,7 @@
     <main id="main">
       <section class="tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">普通话拼音 · 声调 · 多音字</p><h1 id="pageTitle">汉字转拼音在线转换</h1><p class="lede">输入汉字、词语或段落，即时生成带声调或无声调拼音，也可查询单个汉字的常见读音。支持简体中文和繁体中文。</p></div><div class="tool-hero-glyphs" aria-hidden="true"><span>汉</span><span>hàn</span><span>4</span></div></section>
       <section class="standalone-tool pinyin-tool" aria-labelledby="pinyinToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">PINYIN / LOOKUP</p><h2 id="pinyinToolTitle">输入汉字，选择拼音格式</h2></div><div class="status-pill" id="pinyinStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>等待输入汉字</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="pinyinToolTitle">输入汉字，选择拼音格式</h2></div><div class="status-pill" id="pinyinStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>等待输入汉字</span></div></div>
         <div class="pinyin-options">
           <fieldset><legend>输出格式</legend><div class="pinyin-format-control" role="radiogroup" aria-label="输出格式">
             <button type="button" data-pinyin-format="symbol" role="radio" aria-checked="true" class="is-active"><span>带声调</span><small>nǐ hǎo</small></button>
@@ -137,8 +137,8 @@
           <section class="pinyin-text-panel output-variant" aria-labelledby="pinyinOutputTitle"><div class="panel-topline"><h3 id="pinyinOutputTitle">拼音结果</h3><span id="pinyinOutputCount">0</span></div><textarea id="pinyinOutput" aria-labelledby="pinyinOutputTitle" readonly spellcheck="false" placeholder="转换后的拼音会显示在这里"></textarea><div class="panel-actions"><button class="text-button" id="pinyinCopy" type="button">复制结果</button></div></section>
         </div>
         <div class="pinyin-detail-grid">
-          <section class="pinyin-annotation-panel" aria-labelledby="pinyinAnnotationTitle"><div><p class="section-kicker">RUBY</p><h3 id="pinyinAnnotationTitle">逐字拼音标注</h3></div><p id="pinyinAnnotationEmpty" class="pinyin-empty">输入汉字后，这里会显示逐字注音预览。</p><div id="pinyinAnnotation" class="pinyin-annotation" hidden></div><p class="pinyin-preview-note">长文本仅预览前 500 个字符，完整拼音结果不受影响。</p></section>
-          <section class="pinyin-lookup-panel" aria-labelledby="pinyinLookupTitle"><div><p class="section-kicker">LOOKUP</p><h3 id="pinyinLookupTitle">单字拼音查询</h3></div><p id="pinyinLookupEmpty" class="pinyin-empty">只输入一个汉字，可查看该字的全部常见读音。</p><strong id="pinyinLookupCharacter" hidden></strong><div id="pinyinLookupReadings" hidden></div></section>
+          <section class="pinyin-annotation-panel" aria-labelledby="pinyinAnnotationTitle"><div><h3 id="pinyinAnnotationTitle">逐字拼音标注</h3></div><p id="pinyinAnnotationEmpty" class="pinyin-empty">输入汉字后，这里会显示逐字注音预览。</p><div id="pinyinAnnotation" class="pinyin-annotation" hidden></div><p class="pinyin-preview-note">长文本仅预览前 500 个字符，完整拼音结果不受影响。</p></section>
+          <section class="pinyin-lookup-panel" aria-labelledby="pinyinLookupTitle"><div><h3 id="pinyinLookupTitle">单字拼音查询</h3></div><p id="pinyinLookupEmpty" class="pinyin-empty">只输入一个汉字，可查看该字的全部常见读音。</p><strong id="pinyinLookupCharacter" hidden></strong><div id="pinyinLookupReadings" hidden></div></section>
         </div>
         <p class="tool-disclaimer">自动转换会根据常见词语和上下文处理多音字，但人名、地名、生僻字和专业词仍可能存在其他读音，正式使用前请人工复核。</p>
       </section>
