@@ -590,7 +590,7 @@ ${localeOptions}
 
       <section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle">
         <div class="standalone-tool-head">
-          <div><p class="section-kicker">DRAW / MATCH / LOOK UP</p><h2 id="handwritingToolTitle">${page.toolTitle}</h2></div>
+          <div><h2 id="handwritingToolTitle">${page.toolTitle}</h2></div>
           <div class="status-pill is-ready" id="handwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.ready}</span></div>
         </div>
         <div class="handwriting-workspace">

@@ -145,7 +145,7 @@
     <main id="main">
       <section class="tool-hero word-txt-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">WORD를 일반 텍스트로 · 브라우저 로컬 처리</p><h1 id="pageTitle">DOCX를 TXT로 변환</h1><p class="lede">Word DOCX 문서에서 서식과 이미지를 제거한 텍스트를 추출하고 편집한 뒤 UTF-8 TXT로 저장합니다. 문서는 서버로 전송되지 않습니다.</p></div><div class="word-format-flow" aria-hidden="true"><span>DOCX</span><b>→</b><span>TXT</span></div></section>
       <section class="standalone-tool word-to-txt-tool" aria-labelledby="wordToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">DOCX / TXT</p><h2 id="wordToolTitle">DOCX를 선택해 일반 텍스트 추출</h2></div><div class="status-pill" id="wordToolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>DOCX 파일을 선택하세요</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="wordToolTitle">DOCX를 선택해 일반 텍스트 추출</h2></div><div class="status-pill" id="wordToolStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>DOCX 파일을 선택하세요</span></div></div>
         <div class="word-txt-workspace">
           <section class="word-import-pane" aria-labelledby="wordImportTitle">
             <label class="word-file-drop" id="wordFileDrop" for="wordFileInput"><span class="word-drop-mark" aria-hidden="true">DOCX</span><strong id="wordImportTitle">Word 문서를 여기에 놓으세요</strong><span>또는 하나 이상의 .docx 파일 선택</span><span class="primary-action word-browse-action">DOCX 파일 선택</span><input id="wordFileInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple /></label>
@@ -154,7 +154,7 @@
             <ol class="word-file-list" id="wordFileList"></ol>
           </section>
           <section class="word-preview-pane" aria-labelledby="wordPreviewTitle">
-            <div class="panel-topline"><div><p class="section-kicker">PLAIN TEXT</p><h3 id="wordPreviewTitle">TXT 미리보기</h3></div><span id="wordCharacterCount">0 자</span></div>
+            <div class="panel-topline"><div><h3 id="wordPreviewTitle">TXT 미리보기</h3></div><span id="wordCharacterCount">0 자</span></div>
             <div class="word-preview-empty" id="wordPreviewEmpty"><strong>추출한 텍스트가 여기에 표시됩니다</strong><p>DOCX를 선택하면 파일별 일반 텍스트를 확인하고 편집할 수 있습니다.</p></div>
             <div class="word-editor-pane" id="wordEditorPane" hidden><div class="word-selected-file"><strong id="wordSelectedName"></strong><span id="wordSelectedMeta"></span></div><textarea id="wordTextEditor" aria-labelledby="wordPreviewTitle wordSelectedName" spellcheck="false"></textarea><div class="panel-actions"><button class="text-button" id="wordCopyButton" type="button">텍스트 복사</button><button class="primary-action" id="wordDownloadButton" type="button">TXT 다운로드</button></div></div>
           </section>

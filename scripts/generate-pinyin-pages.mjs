@@ -222,7 +222,7 @@ ${buildHeader(locale)}
     <main id="main">
       <section class="tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="tool-hero-glyphs" aria-hidden="true"><span>汉</span><span>hàn</span><span>4</span></div></section>
       <section class="standalone-tool pinyin-tool" aria-labelledby="pinyinToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">PINYIN / LOOKUP</p><h2 id="pinyinToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="pinyinStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.idle}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="pinyinToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="pinyinStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.idle}</span></div></div>
         <div class="pinyin-options">
           <fieldset><legend>${page.formatLabel}</legend><div class="pinyin-format-control" role="radiogroup" aria-label="${page.formatLabel}">
 ${formatButtons}
@@ -237,8 +237,8 @@ ${caseButtons}
           <section class="pinyin-text-panel output-variant" aria-labelledby="pinyinOutputTitle"><div class="panel-topline"><h3 id="pinyinOutputTitle">${page.outputTitle}</h3><span id="pinyinOutputCount">0</span></div><textarea id="pinyinOutput" aria-labelledby="pinyinOutputTitle" readonly spellcheck="false" placeholder="${escapeHtml(page.outputPlaceholder)}"></textarea><div class="panel-actions"><button class="text-button" id="pinyinCopy" type="button">${page.copy}</button></div></section>
         </div>
         <div class="pinyin-detail-grid">
-          <section class="pinyin-annotation-panel" aria-labelledby="pinyinAnnotationTitle"><div><p class="section-kicker">RUBY</p><h3 id="pinyinAnnotationTitle">${page.annotationTitle}</h3></div><p id="pinyinAnnotationEmpty" class="pinyin-empty">${page.annotationEmpty}</p><div id="pinyinAnnotation" class="pinyin-annotation" hidden></div><p class="pinyin-preview-note">${page.annotationNote}</p></section>
-          <section class="pinyin-lookup-panel" aria-labelledby="pinyinLookupTitle"><div><p class="section-kicker">LOOKUP</p><h3 id="pinyinLookupTitle">${page.lookupTitle}</h3></div><p id="pinyinLookupEmpty" class="pinyin-empty">${page.lookupEmpty}</p><strong id="pinyinLookupCharacter" hidden></strong><div id="pinyinLookupReadings" hidden></div></section>
+          <section class="pinyin-annotation-panel" aria-labelledby="pinyinAnnotationTitle"><div><h3 id="pinyinAnnotationTitle">${page.annotationTitle}</h3></div><p id="pinyinAnnotationEmpty" class="pinyin-empty">${page.annotationEmpty}</p><div id="pinyinAnnotation" class="pinyin-annotation" hidden></div><p class="pinyin-preview-note">${page.annotationNote}</p></section>
+          <section class="pinyin-lookup-panel" aria-labelledby="pinyinLookupTitle"><div><h3 id="pinyinLookupTitle">${page.lookupTitle}</h3></div><p id="pinyinLookupEmpty" class="pinyin-empty">${page.lookupEmpty}</p><strong id="pinyinLookupCharacter" hidden></strong><div id="pinyinLookupReadings" hidden></div></section>
         </div>
         <p class="tool-disclaimer">${page.disclaimer}</p>
       </section>

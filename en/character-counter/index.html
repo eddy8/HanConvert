@@ -168,7 +168,7 @@
     <main id="main">
       <section class="tool-hero counter-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">LIVE COUNT · CJK SCRIPT ANALYSIS · LOCAL PROCESSING</p><h1 id="pageTitle">Chinese Character Counter</h1><p class="lede">Count Chinese characters, Japanese kana and kanji, Korean Hangul and Hanja, English words, sentences, lines and UTF-8 bytes. Your text stays in this browser.</p></div><div class="counter-hero-readout" aria-hidden="true"><span><b>字</b>1,024</span><span><b>A</b>512</span><span><b>8</b>KB</span></div></section>
       <section class="standalone-tool character-counter-tool" aria-labelledby="counterToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">COUNT / SCRIPT / FREQUENCY</p><h2 id="counterToolTitle">Paste text for an instant CJK character count</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>Waiting for text</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="counterToolTitle">Paste text for an instant CJK character count</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>Waiting for text</span></div></div>
         <div class="counter-workspace">
           <section class="counter-input-panel" aria-labelledby="counterInputTitle">
             <div class="panel-topline"><h3 id="counterInputTitle">Text to count</h3><span id="counterInputCount">0 / 3,000,000</span></div>
@@ -210,7 +210,7 @@ CJK text analysis 2026.">Load sample</button><button class="text-button" id="cou
           </section>
         </div>
         <div class="counter-detail-grid">
-          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><p class="section-kicker">SCRIPT</p><h3 id="counterBreakdownTitle">CJK script breakdown</h3></div><p>Detected by Unicode script. Shared Han ideographs are grouped together.</p></div><ul class="counter-category-list">
+          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><h3 id="counterBreakdownTitle">CJK script breakdown</h3></div><p>Detected by Unicode script. Shared Han ideographs are grouped together.</p></div><ul class="counter-category-list">
               <li data-counter-category="han"><span class="counter-category-name">Han characters</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="hiragana"><span class="counter-category-name">Hiragana</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="katakana"><span class="counter-category-name">Katakana</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
@@ -220,7 +220,7 @@ CJK text analysis 2026.">Load sample</button><button class="text-button" id="cou
               <li data-counter-category="punctuationSymbol"><span class="counter-category-name">Punctuation & symbols</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="other"><span class="counter-category-name">Other characters</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
             </ul></section>
-          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><p class="section-kicker">FREQUENCY</p><h3 id="counterFrequencyTitle">Character frequency</h3></div><p>The 12 most common non-whitespace characters.</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>Exclude punctuation and symbols</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">Character frequency will appear as you type.</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
+          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><h3 id="counterFrequencyTitle">Character frequency</h3></div><p>The 12 most common non-whitespace characters.</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>Exclude punctuation and symbols</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">Character frequency will appear as you type.</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
         </div>
         <p class="counter-privacy-note">Counting happens in this browser. A public document parser is loaded only when you import DOCX; the file itself is never uploaded.</p>
       </section>

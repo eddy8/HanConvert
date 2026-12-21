@@ -490,7 +490,7 @@ ${options}
 
       <section class="standalone-tool han-lookup-tool" aria-labelledby="hanLookupToolTitle">
         <div class="standalone-tool-head">
-          <div><p class="section-kicker">LOOK UP / DECOMPOSE / FOCUS</p><h2 id="hanLookupToolTitle">${page.toolTitle}</h2></div>
+          <div><h2 id="hanLookupToolTitle">${page.toolTitle}</h2></div>
           <div class="han-lookup-mode-switch" role="tablist" aria-label="${component.modeAria}">
             <button id="hanLookupCharacterMode" type="button" role="tab" aria-selected="true" aria-controls="hanCharacterLookupPanel" data-han-lookup-mode="character">${component.characterMode}</button>
             <button id="hanLookupComponentMode" type="button" role="tab" aria-selected="false" aria-controls="hanComponentLookupPanel" data-han-lookup-mode="component">${component.componentMode}</button>
@@ -519,7 +519,7 @@ ${options}
           </section>
 
           <aside class="han-lookup-detail-panel" aria-labelledby="hanLookupDetailTitle">
-            <div class="han-lookup-detail-heading"><span id="hanLookupCurrentCharacter">明</span><div><p class="section-kicker">CHARACTER DATA</p><h3 id="hanLookupDetailTitle">${page.detailTitle}</h3></div></div>
+            <div class="han-lookup-detail-heading"><span id="hanLookupCurrentCharacter">明</span><div><h3 id="hanLookupDetailTitle">${page.detailTitle}</h3></div></div>
             <dl class="han-lookup-facts">
               <div><dt>${page.labels.pinyin}</dt><dd id="hanLookupPinyin">-</dd></div>
               <div><dt>${page.labels.radical}</dt><dd id="hanLookupRadical">-</dd></div>
@@ -546,7 +546,7 @@ ${options}
         <section class="han-component-panel" id="hanComponentLookupPanel" role="tabpanel" aria-labelledby="hanLookupComponentMode" hidden>
           <div class="han-component-workspace">
             <form class="han-component-form" id="hanComponentForm">
-              <div class="han-component-heading"><p class="section-kicker">COMPONENT / RADICAL / STROKES</p><h3>${component.title}</h3><p>${component.intro}</p></div>
+              <div class="han-component-heading"><h3>${component.title}</h3><p>${component.intro}</p></div>
               <label for="hanComponentInput">${component.inputLabel}</label>
               <div class="han-component-input-row"><input id="hanComponentInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="12" placeholder="${component.placeholder}" /><button class="primary-action" id="hanComponentSubmit" type="submit">${component.submit}</button></div>
               <div class="han-component-selected-head"><span>${component.selectedLabel}</span><button id="hanComponentClear" type="button" disabled>${component.clear}</button></div>
@@ -560,7 +560,7 @@ ${popularComponents[locale].map((character) => `                <button type="bu
               </div>
             </form>
             <section class="han-component-results-panel" aria-labelledby="hanComponentResultsTitle">
-              <div class="han-component-results-head"><div><p class="section-kicker">MATCHING CHARACTERS</p><h3 id="hanComponentResultsTitle">${component.resultsTitle}</h3></div><p id="hanComponentSummary">${component.initialHint}</p></div>
+              <div class="han-component-results-head"><div><h3 id="hanComponentResultsTitle">${component.resultsTitle}</h3></div><p id="hanComponentSummary">${component.initialHint}</p></div>
               <div class="han-component-results" id="hanComponentResults" role="group" aria-label="${component.resultsTitle}"></div>
               <p class="han-component-empty" id="hanComponentEmpty">${component.initialHint}</p>
               <button class="han-component-more" id="hanComponentMore" type="button" hidden>${component.loadMore}</button>
@@ -582,7 +582,7 @@ ${page.steps.map((step) => `            <li>${step}</li>`).join("\n")}
 ${page.faqs.map(([question, answer]) => `          <details><summary>${question}</summary><p>${answer}</p></details>`).join("\n")}
         </section>
         <section class="hanzi-lookup-directory" aria-labelledby="hanLookupDirectoryTitle">
-          <div class="section-heading"><p class="section-kicker">CHARACTER DIRECTORY</p><h2 id="hanLookupDirectoryTitle">${profileUi.directoryLinkTitle}</h2><p class="seo-intro">${profileUi.directoryLinkIntro}</p></div>
+          <div class="section-heading"><h2 id="hanLookupDirectoryTitle">${profileUi.directoryLinkTitle}</h2><p class="seo-intro">${profileUi.directoryLinkIntro}</p></div>
           <nav class="landing-links" aria-label="${profileUi.directoryLinkTitle}">
             <a href="${profilePath(locale)}">${profileUi.dictionary}</a>
 ${profileLinks}

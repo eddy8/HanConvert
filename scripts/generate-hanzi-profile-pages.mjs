@@ -274,11 +274,11 @@ ${buildHeader(locale)}
         <div class="hanzi-directory-signal" aria-hidden="true"><span>学</span><span>學</span><span>国</span><span>國</span></div>
       </section>
       <section class="standalone-tool hanzi-directory-tool" aria-labelledby="hanziSearchTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">SEARCH / READ / WRITE</p><h2 id="hanziSearchTitle">${ui.searchTitle}</h2></div></div>
+        <div class="standalone-tool-head"><div><h2 id="hanziSearchTitle">${ui.searchTitle}</h2></div></div>
 ${buildSearchForm(locale)}
       </section>
       <section class="seo-band hanzi-directory-band" aria-labelledby="hanziListTitle">
-        <div class="section-heading"><p class="section-kicker">CHARACTER DIRECTORY</p><h2 id="hanziListTitle">${ui.listTitle}</h2><p class="seo-intro">${ui.listIntro}</p></div>
+        <div class="section-heading"><h2 id="hanziListTitle">${ui.listTitle}</h2><p class="seo-intro">${ui.listIntro}</p></div>
         <div class="hanzi-directory-grid">${buildProfileCards(locale, profileRecords)}</div>
         <section class="hanzi-directory-explainer" aria-labelledby="hanziHubInfoTitle"><h2 id="hanziHubInfoTitle">${ui.hubInfoTitle}</h2><p>${ui.hubInfo}</p></section>
         <section class="pinyin-faq" aria-labelledby="hanziHubFaqTitle"><h2 id="hanziHubFaqTitle">${ui.hubFaqTitle}</h2>${faq}</section>
@@ -457,7 +457,7 @@ ${buildHeader(locale, profile.slug)}
         <div class="hanzi-profile-hero-glyph" lang="${metadata.lang}" aria-hidden="true">${character}</div>
       </section>
       <section class="standalone-tool hanzi-profile-tool" aria-labelledby="hanziQuickTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">CHARACTER / READING / STRUCTURE</p><h2 id="hanziQuickTitle">${fill(ui.quickTitle, { character })}</h2></div><span class="hanzi-profile-code">${unicodeLabel(character)}</span></div>
+        <div class="standalone-tool-head"><div><h2 id="hanziQuickTitle">${fill(ui.quickTitle, { character })}</h2></div><span class="hanzi-profile-code">${unicodeLabel(character)}</span></div>
         <div class="hanzi-profile-workspace">
           <div class="hanzi-profile-primary"><span class="hanzi-profile-glyph" lang="${metadata.lang}">${character}</span><strong>${escapeHtml(reading)}</strong><p>${escapeHtml(localized.meaning)}</p></div>
           <dl class="hanzi-profile-facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
@@ -471,14 +471,14 @@ ${buildHeader(locale, profile.slug)}
         <div class="hanzi-profile-search"><h3>${ui.searchTitle}</h3>${buildSearchForm(locale, character)}</div>
       </section>
       <section class="seo-band hanzi-profile-band" aria-labelledby="hanziFormsTitle">
-        <section class="hanzi-profile-section" aria-labelledby="hanziFormsTitle"><div class="section-heading"><p class="section-kicker">REGIONAL FORMS</p><h2 id="hanziFormsTitle">${fill(ui.formsTitle, { character })}</h2><p class="seo-intro">${ui.formsIntro}</p></div>${buildFormsTable(locale, profile, recordsByForm)}</section>
-        <section class="hanzi-profile-section" aria-labelledby="hanziWordsTitle"><div class="section-heading"><p class="section-kicker">COMMON WORDS</p><h2 id="hanziWordsTitle">${fill(ui.wordsTitle, { character })}</h2><p class="seo-intro">${ui.wordsIntro}</p></div>${buildWordsTable(locale, profile)}</section>
+        <section class="hanzi-profile-section" aria-labelledby="hanziFormsTitle"><div class="section-heading"><h2 id="hanziFormsTitle">${fill(ui.formsTitle, { character })}</h2><p class="seo-intro">${ui.formsIntro}</p></div>${buildFormsTable(locale, profile, recordsByForm)}</section>
+        <section class="hanzi-profile-section" aria-labelledby="hanziWordsTitle"><div class="section-heading"><h2 id="hanziWordsTitle">${fill(ui.wordsTitle, { character })}</h2><p class="seo-intro">${ui.wordsIntro}</p></div>${buildWordsTable(locale, profile)}</section>
         <section class="hanzi-profile-copy-grid">
-          <article><p class="section-kicker">RADICAL / COMPONENTS</p><h2>${fill(ui.structureTitle, { character })}</h2><p>${escapeHtml(buildStructureText(locale, profile, record))}</p></article>
-          <article><p class="section-kicker">STROKE ORDER / PRACTICE</p><h2>${fill(ui.practiceTitle, { character })}</h2><p>${ui.practiceText}</p><a href="${localizedToolPath(locale, strokeSlug, character)}">${ui.actions.stroke}</a></article>
+          <article><h2>${fill(ui.structureTitle, { character })}</h2><p>${escapeHtml(buildStructureText(locale, profile, record))}</p></article>
+          <article><h2>${fill(ui.practiceTitle, { character })}</h2><p>${ui.practiceText}</p><a href="${localizedToolPath(locale, strokeSlug, character)}">${ui.actions.stroke}</a></article>
         </section>
         <section class="pinyin-faq" aria-labelledby="hanziFaqTitle"><h2 id="hanziFaqTitle">${fill(ui.faqTitle, { character })}</h2>${faqHtml}</section>
-        <section class="hanzi-related-section" aria-labelledby="hanziRelatedTitle"><div class="section-heading"><p class="section-kicker">RELATED CHARACTERS</p><h2 id="hanziRelatedTitle">${ui.relatedTitle}</h2></div><div class="hanzi-directory-grid">${buildProfileCards(locale, profileRecords, profile.slug)}</div></section>
+        <section class="hanzi-related-section" aria-labelledby="hanziRelatedTitle"><div class="section-heading"><h2 id="hanziRelatedTitle">${ui.relatedTitle}</h2></div><div class="hanzi-directory-grid">${buildProfileCards(locale, profileRecords, profile.slug)}</div></section>
         <p class="hanzi-profile-source"><strong>${ui.sourceTitle}：</strong>${ui.sourceText} <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> · <a href="https://www.unicode.org/reports/tr38/">Unicode Unihan</a></p>
       </section>
     </main>

@@ -168,7 +168,7 @@
     <main id="main">
       <section class="tool-hero counter-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">实时统计 · CJK 文字分析 · 浏览器本地处理</p><h1 id="pageTitle">在线字数统计</h1><p class="lede">粘贴或输入文字，即时统计汉字、字符、字节、单词、句子和段落，并查看中日韩文字构成与高频字符。内容仅在浏览器本地分析。</p></div><div class="counter-hero-readout" aria-hidden="true"><span><b>字</b>1,024</span><span><b>A</b>512</span><span><b>8</b>KB</span></div></section>
       <section class="standalone-tool character-counter-tool" aria-labelledby="counterToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">COUNT / SCRIPT / FREQUENCY</p><h2 id="counterToolTitle">输入文本，实时查看字数和字符构成</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>等待输入文本</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="counterToolTitle">输入文本，实时查看字数和字符构成</h2></div><div class="status-pill" id="counterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>等待输入文本</span></div></div>
         <div class="counter-workspace">
           <section class="counter-input-panel" aria-labelledby="counterInputTitle">
             <div class="panel-topline"><h3 id="counterInputTitle">待统计文本</h3><span id="counterInputCount">0 / 3,000,000</span></div>
@@ -210,7 +210,7 @@ CJK text analysis 2026.">加载示例</button><button class="text-button" id="co
           </section>
         </div>
         <div class="counter-detail-grid">
-          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><p class="section-kicker">SCRIPT</p><h3 id="counterBreakdownTitle">文字构成</h3></div><p>按 Unicode 文字系统识别，共用汉字统一计入汉字。</p></div><ul class="counter-category-list">
+          <section class="counter-breakdown-panel" aria-labelledby="counterBreakdownTitle"><div class="counter-detail-head"><div><h3 id="counterBreakdownTitle">文字构成</h3></div><p>按 Unicode 文字系统识别，共用汉字统一计入汉字。</p></div><ul class="counter-category-list">
               <li data-counter-category="han"><span class="counter-category-name">汉字</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="hiragana"><span class="counter-category-name">平假名</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="katakana"><span class="counter-category-name">片假名</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
@@ -220,7 +220,7 @@ CJK text analysis 2026.">加载示例</button><button class="text-button" id="co
               <li data-counter-category="punctuationSymbol"><span class="counter-category-name">标点与符号</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
               <li data-counter-category="other"><span class="counter-category-name">其它字符</span><span class="counter-category-bar" aria-hidden="true"><span></span></span><strong>0</strong><small>0%</small></li>
             </ul></section>
-          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><p class="section-kicker">FREQUENCY</p><h3 id="counterFrequencyTitle">高频字符</h3></div><p>显示出现次数最多的 12 个非空白字符。</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>不统计标点与符号</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">输入文字后会显示字符频次。</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
+          <section class="counter-frequency-panel" aria-labelledby="counterFrequencyTitle"><div class="counter-detail-head"><div><h3 id="counterFrequencyTitle">高频字符</h3></div><p>显示出现次数最多的 12 个非空白字符。</p></div><label class="counter-frequency-toggle"><input id="counterExcludePunctuation" type="checkbox" checked /><span>不统计标点与符号</span></label><p class="counter-frequency-empty" id="counterFrequencyEmpty">输入文字后会显示字符频次。</p><ol class="counter-frequency-list" id="counterFrequency"></ol></section>
         </div>
         <p class="counter-privacy-note">文字统计在当前浏览器中完成。只有导入 DOCX 时才会按需加载公开的文档解析组件，文件内容不会上传。</p>
       </section>

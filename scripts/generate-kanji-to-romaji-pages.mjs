@@ -393,7 +393,7 @@ ${buildHeader(locale)}
     <main id="main">
       <section class="tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="tool-hero-glyphs" aria-hidden="true"><span>漢</span><span>かな</span><span>A</span></div></section>
       <section class="standalone-tool romaji-tool" aria-labelledby="romajiToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">READ / ROMANIZE</p><h2 id="romajiToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="romajiStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.idle}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="romajiToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="romajiStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.idle}</span></div></div>
         <div class="pinyin-options romaji-options">
           <fieldset><legend>${page.formatLabel}</legend><div class="pinyin-format-control romaji-format-control" role="radiogroup" aria-label="${page.formatLabel}">
 ${formatButtons}

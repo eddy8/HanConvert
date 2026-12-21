@@ -179,7 +179,7 @@ ${localeOptions}
     <main id="main">
       <section class="tool-hero stroke-tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="tool-hero-glyphs" aria-hidden="true"><span>永</span><span>1→5</span><span>✎</span></div></section>
       <section class="standalone-tool stroke-order-tool" aria-labelledby="strokeToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">STROKE / PRACTICE</p><h2 id="strokeToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="strokeStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="strokeToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="strokeStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
         <form class="stroke-search" id="strokeSearchForm"><label for="strokeInput">${page.searchLabel}</label><div><input id="strokeInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="${escapeHtml(page.placeholder)}" /><button class="primary-action" type="submit">${page.search}</button></div></form>
         <div class="stroke-quick-row"><span>${page.quick}</span>${sampleCharacters.map((character) => `<button type="button" data-stroke-sample="${character}">${character}</button>`).join("")}</div>
         <div class="stroke-workspace">

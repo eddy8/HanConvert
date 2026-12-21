@@ -27,7 +27,7 @@ export function buildScenarioCluster(locale, category, options = {}) {
   }).join("\n");
   return `      <!-- scenario-pseo-links:start -->
       <section class="scenario-cluster" aria-labelledby="${headingId}">
-        <div><p class="section-kicker">SCENARIO GUIDES</p><h2 id="${headingId}">${escapeHtml(headings[locale][category])}</h2></div>
+        <div><h2 id="${headingId}">${escapeHtml(headings[locale][category])}</h2></div>
         <nav class="scenario-cluster-links" aria-label="${escapeHtml(headings[locale][category])}">
 ${links}
         </nav>

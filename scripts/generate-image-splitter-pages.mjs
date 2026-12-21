@@ -32,7 +32,7 @@ const content = {
     order: "文件编号", orders: { reading: "从左上到右下", instagram: "Instagram 发帖顺序（倒序）" },
     gridNote: "暗色区域会被裁掉。行列不能整除时，相邻两张最多相差 1 像素。",
     longTitle: "把长图切成多段", segmentMode: "每段长度", segmentModes: { a4: "按 A4 纸比例", screen: "按手机屏幕 9:16", pixels: "固定像素高度", count: "平均分成几段" },
-    smartCut: "智能避开文字：切线落在空白行，不把一行字切成两半", longNote: "适合长截图、聊天记录、网页长图打印或转 PDF；“下载 A4 PDF”每段占一页。",
+    smartCut: "自动避开文字：切线落在空白行，不把一行字切成两半", longNote: "适合长截图、聊天记录、网页长图打印或转 PDF；“下载 A4 PDF”每段占一页。",
     posterTitle: "把大图分割到多张纸打印", paper: "纸张", orientation: "方向", orientations: { portrait: "纵向", landscape: "横向" }, posterCols: "横向页数", margin: "页边距（mm）", overlap: "拼接重叠（mm）",
     marks: "打印裁切线和页码（A1、A2…）", posterNote: "按 100% 实际大小打印。重叠区用于对齐粘贴，虚线是上一张纸覆盖到的位置。",
     format: "图片格式", zip: "下载全部（ZIP）", pdf: "下载 PDF", share: "分享 / 存到相册", reset: "重新开始",
@@ -43,7 +43,7 @@ const content = {
     casesTitle: "常见图片分割场景", cases: [["朋友圈、微博九宫格", "把一张照片切成 9 张正方形，按 01–09 顺序选图，发出后在动态里拼回完整画面。"], ["Instagram / Threads 拼图和全景轮播", "主页拼图按倒序编号发布；横向全景图切成 4:5 的多张，左右滑动时画面无缝衔接。"], ["长图打印与海报", "把聊天记录、网页长截图分成 A4 页打印；把孩子的画、地图或海报放大到 4 张、9 张 A4 上拼贴。"]],
     sizesTitle: "常用切图尺寸速查", sizesIntro: "以下是常见用途的推荐设置，切换方式或预设后可在预览中直接核对。",
     sizesHead: ["用途", "推荐设置", "说明"],
-    sizes: [["朋友圈 / 微博九宫格", "3×3，1:1", "每张正方形；原图不小于 3240×3240 px 时，每张可达 1080×1080 px。"], ["Instagram 主页拼图", "3 列 × N 行，3:4 或 4:5", "主页网格以 3:4 显示缩略图，重要内容放在中间；编号选“Instagram 发帖顺序”。"], ["横向全景轮播", "1×2 至 1×10，4:5 或 1:1", "竖图帖子常用 1080×1350 px（4:5），切线两侧画面连续。"], ["长截图打印 / 转 PDF", "长图分段，按 A4 纸比例", "A4 纸为 210×297 mm；开启智能避开文字，避免把一行字切断。"], ["A4 拼接海报", "分割打印，横向 2–4 页", "300 dpi 打印一整张 A4 约需 2480×3508 px；建议不低于 150 dpi。"]],
+    sizes: [["朋友圈 / 微博九宫格", "3×3，1:1", "每张正方形；原图不小于 3240×3240 px 时，每张可达 1080×1080 px。"], ["Instagram 主页拼图", "3 列 × N 行，3:4 或 4:5", "主页网格以 3:4 显示缩略图，重要内容放在中间；编号选“Instagram 发帖顺序”。"], ["横向全景轮播", "1×2 至 1×10，4:5 或 1:1", "竖图帖子常用 1080×1350 px（4:5），切线两侧画面连续。"], ["长截图打印 / 转 PDF", "长图分段，按 A4 纸比例", "A4 纸为 210×297 mm；开启自动避开文字，避免把一行字切断。"], ["A4 拼接海报", "分割打印，横向 2–4 页", "300 dpi 打印一整张 A4 约需 2480×3508 px；建议不低于 150 dpi。"]],
     howTitle: "如何在线分割图片", steps: ["选择、拖入或粘贴要切割的图片。", "选择网格切图、长图分段或分割打印，再挑选预设或调整行列、比例、纸张。", "在预览中检查切线、编号和成品尺寸，点击预览中的某一块可单独下载。", "下载全部切图的 ZIP 或 PDF；手机上可用“分享 / 存到相册”一次保存全部图片。"],
     faqTitle: "图片分割常见问题",
     faqs: [
@@ -51,7 +51,7 @@ const content = {
       ["怎么把一张图片切成九宫格发朋友圈？", "选择“九宫格 3×3”预设（默认 1:1 正方形并居中裁切），在预览中确认保留范围，点击“下载全部（ZIP）”。手机上可点“分享 / 存到相册”。发朋友圈时按文件名 01 到 09 的顺序选图，就能拼回完整画面。"],
       ["Instagram 拼图为什么要倒着发？", "Instagram 主页把最新的帖子放在左上角，所以要从右下角最后一张开始发。把“文件编号”设为“Instagram 发帖顺序”，按 post01、post02… 依次发布即可；每次发满整行（3 的倍数）才不会错位。"],
       ["切出来的每张图为什么相差 1 像素？", "当宽度或高度不能被行数、列数整除时，工具会把多出的像素平均分给各行各列，所以相邻两张最多相差 1 像素。所有小图拼回去正好是原图，不缺也不重复任何像素。"],
-      ["怎么把长图、长截图切成 A4 并转成 PDF？", "切换到“长图分段”，每段长度选“按 A4 纸比例”，保持“智能避开文字”开启，再点“下载 PDF”。每段占一页 A4，切线会尽量落在文字之间的空白行，不会把一行字切成上下两半。"],
+      ["怎么把长图、长截图切成 A4 并转成 PDF？", "切换到“长图分段”，每段长度选“按 A4 纸比例”，保持“自动避开文字”开启，再点“下载 PDF”。每段占一页 A4，切线会尽量落在文字之间的空白行，不会把一行字切成上下两半。"],
       ["怎么把一张图片分割成多张 A4 打印成海报？", "切换到“分割打印”，选择纸张和方向，设置横向页数（例如 3 页），工具会自动算出需要几行，并显示成品尺寸和 dpi。下载 PDF 后用 100%（实际大小）打印，沿裁切线修边，按 A1、A2… 页码对齐重叠区粘贴。"],
       ["打印出来模糊怎么办？", "看结果区的 dpi 数值，建议不低于 150 dpi，低于 100 dpi 近看会明显模糊。可以减少横向页数、把 A3 改为 A4，或换一张分辨率更高的原图；放大打印不会凭空增加细节。"],
       ["免费吗？有水印和数量限制吗？", "完全免费，无需注册，导出的图片不加水印。为保证浏览器稳定，一次最多切 100 张、海报最多 64 页，单张图片不超过 50 MB 或 6400 万像素。"],
@@ -278,7 +278,7 @@ function buildTool(page) {
   const presets = page.presets.map(([size, ratio, label], index) => `<button${index === 0 ? ' class="is-active"' : ""} type="button" data-grid-preset="${size}" data-grid-ratio="${ratio}" aria-pressed="${index === 0}">${label}</button>`).join("");
   const modes = Object.entries(page.modes).map(([mode, label], index) => `<button${index === 0 ? ' class="is-active"' : ""} type="button" role="radio" aria-checked="${index === 0}" data-splitter-mode="${mode}">${label}</button>`).join("");
   return `      <section class="standalone-tool image-splitter-tool" aria-labelledby="splitterToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">SPLIT / PREVIEW / EXPORT</p><h2 id="splitterToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="splitterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.waiting}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="splitterToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="splitterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.waiting}</span></div></div>
         <input class="visually-hidden" id="splitterFileInput" type="file" accept="image/*" />
         <div class="splitter-drop-zone" id="splitterDropZone"><div class="splitter-drop-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><h3>${page.dropTitle}</h3><p>${page.dropBody}</p><div class="splitter-drop-actions"><label class="primary-action" for="splitterFileInput">${page.choose}</label><button class="text-button" id="splitterSample" type="button">${page.sample}</button></div><small>${page.formats}</small></div>
         <div class="splitter-workspace" id="splitterWorkspace" hidden>

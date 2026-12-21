@@ -392,7 +392,7 @@ function renderPage(locale) {
       </section>
 
       <section class="standalone-tool photo-ocr-tool" aria-labelledby="photoToolTitle">
-        <div class="standalone-tool-head"><div><p class="section-kicker">PHOTO / OCR</p><h2 id="photoToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="photoOcrStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.waiting}</span></div></div>
+        <div class="standalone-tool-head"><div><h2 id="photoToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="photoOcrStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.waiting}</span></div></div>
         <div class="photo-ocr-workspace">
           <section class="photo-ocr-panel" id="photoSourcePanel" aria-labelledby="photoSourceTitle">
             <div class="photo-ocr-panel-head"><span class="photo-ocr-step" aria-hidden="true">01</span><div><h3 id="photoSourceTitle">${page.sourceTitle}</h3><p>${page.sourceHint}</p></div></div>

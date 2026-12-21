@@ -25,7 +25,7 @@ export const content = {
     eyebrow: "韩语手写 · 韩文输入 · 浏览器识别",
     heading: "韩语手写识别与韩文手写输入",
     lede: "不会用韩文键盘、看到韩文却打不出来时，在方格里照着写一个韩文字，写完就会自动给出候选。选中后加入输入框，可以连续手写输入一段韩文再一次复制。",
-    toolTitle: "在方格中手写一个韩文字",
+    toolNote: "优先在本机识别", toolTitle: "在方格中手写一个韩文字",
     drawTitle: "手写输入", drawMeta: "一次写一个字", append: "加入输入框", undo: "撤销一笔", clear: "清空重写",
     hint: "默认在浏览器本地识别；本地没有结果或点击“试试远程识别”时，当前笔画坐标会发送到远程识别服务。",
     candidatesTitle: "识别候选", candidatesIntro: "写完一笔就会自动更新，点击最接近的韩文字。", candidateEmpty: "开始书写后，候选韩文字会显示在这里。",
@@ -48,7 +48,7 @@ export const content = {
     eyebrow: "韓文手寫 · 韓文輸入 · 瀏覽器辨識",
     heading: "韓文手寫辨識與線上輸入",
     lede: "不會用韓文鍵盤、看到韓文卻打不出來時，在方格裡照著寫一個韓文字，寫完就會自動提供候選。選取後加入輸入框，可以連續手寫輸入一段韓文再一次複製。",
-    toolTitle: "在方格中手寫一個韓文字",
+    toolNote: "優先在本機辨識", toolTitle: "在方格中手寫一個韓文字",
     drawTitle: "手寫輸入", drawMeta: "一次寫一個字", append: "加入輸入框", undo: "復原一筆", clear: "清除重寫",
     hint: "預設在瀏覽器本機辨識；本機沒有結果或點選「試試遠端辨識」時，目前的筆畫座標會傳送到遠端辨識服務。",
     candidatesTitle: "辨識候選", candidatesIntro: "寫完一筆就會自動更新，點選最接近的韓文字。", candidateEmpty: "開始書寫後，候選韓文字會顯示在這裡。",
@@ -71,7 +71,7 @@ export const content = {
     eyebrow: "KOREAN HANDWRITING · HANGUL INPUT · IN-BROWSER",
     heading: "Korean Handwriting Input",
     lede: "No Korean keyboard? Draw a Hangul syllable in the square and candidates appear as you write. Add each match to the text box to write a whole Korean phrase, then copy it at once.",
-    toolTitle: "Draw one Hangul syllable",
+    toolNote: "On-device recognition first", toolTitle: "Draw one Hangul syllable",
     drawTitle: "Drawing area", drawMeta: "One syllable at a time", append: "Add to text", undo: "Undo stroke", clear: "Clear",
     hint: "Recognition runs in your browser. Only when nothing is found locally, or you choose Try online recognition, are the current stroke coordinates sent to an online recognition service.",
     candidatesTitle: "Hangul candidates", candidatesIntro: "Matches update after every stroke. Select the closest syllable.", candidateEmpty: "Start drawing and candidates appear here automatically.",
@@ -94,7 +94,7 @@ export const content = {
     eyebrow: "韓国語 手書き · ハングル入力 · ブラウザー内認識",
     heading: "韓国語の手書き入力・ハングル手書き検索",
     lede: "韓国語キーボードがなくても、見たハングルをマスに書けば候補がすぐに表示されます。選んだ字を入力欄に追加していけば、韓国語の文章を続けて入力してまとめてコピーできます。",
-    toolTitle: "ハングルを1文字書く",
+    toolNote: "端末での認識を優先", toolTitle: "ハングルを1文字書く",
     drawTitle: "手書き入力", drawMeta: "1回に1文字", append: "入力欄に追加", undo: "1画戻す", clear: "消去",
     hint: "通常はブラウザー内で認識します。ローカルで候補が見つからないときや「オンライン認識を試す」を押したときだけ、筆画の座標をオンライン認識サービスへ送信します。",
     candidatesTitle: "ハングルの候補", candidatesIntro: "1画書くごとに更新されます。最も近い文字を選んでください。", candidateEmpty: "書き始めると、候補がここに自動で表示されます。",
@@ -117,7 +117,7 @@ export const content = {
     eyebrow: "한글 필기 · 손글씨 입력 · 브라우저 인식",
     heading: "한글 필기 인식·손글씨 입력",
     lede: "한글 자판을 쓰기 어려울 때 칸 안에 한 글자를 손으로 쓰면 바로 후보를 보여 줍니다. 고른 글자를 입력란에 이어 붙이면 문장을 손글씨로 입력해 한꺼번에 복사할 수 있습니다.",
-    toolTitle: "칸 안에 한글 한 글자 쓰기",
+    toolNote: "기기 내 인식 우선", toolTitle: "칸 안에 한글 한 글자 쓰기",
     drawTitle: "손글씨 입력", drawMeta: "한 번에 한 글자", append: "입력란에 추가", undo: "한 획 취소", clear: "지우기",
     hint: "기본적으로 브라우저에서 인식합니다. 로컬 후보가 없거나 ‘온라인 인식 시도’를 누를 때만 현재 획 좌표를 온라인 인식 서비스로 보냅니다.",
     candidatesTitle: "한글 후보", candidatesIntro: "획을 쓸 때마다 갱신됩니다. 가장 비슷한 글자를 고르세요.", candidateEmpty: "쓰기 시작하면 후보가 여기에 자동으로 표시됩니다.",
@@ -183,7 +183,7 @@ function buildPage(locale) {
   return `<!doctype html><html lang="${meta.lang}"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#07120f" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="description" content="${escapeHtml(page.description)}" /><title>${escapeHtml(page.title)}</title><link rel="canonical" href="${canonical}" />${alternates}<link rel="alternate" hreflang="x-default" href="${origin}${localPath("zh-CN", slug)}" /><script src="/locale-redirect.js"></script><link rel="stylesheet" href="/styles.min.css" /><script src="/theme.js"></script><script defer src="https://cdn.jsdmirror.cn/gh/barionleg/okanjirec@e036ef26dc307d897653f5b8750a8cb048f042b3/docs/resources/javascript/kanji-canvas.min.js" integrity="sha384-XrcfDF++RCu+q5y34rzWu5oMmUPxapMbAVrEjgq4BgF/SdKDXHT4pCCCh30Wb55D" crossorigin="anonymous"></script><script defer src="/korean-handwriting-recognition.js"></script><!-- seo-schema:start --><script type="application/ld+json">${JSON.stringify(schema(locale, page))}</script><!-- seo-schema:end --></head>
 <body data-tool-page="korean-handwriting-recognition" data-page-slug="${slug}" data-locale="${locale}" data-empty-value="—"${messages}><a class="skip-nav" href="#main">${meta.skip}</a><header class="site-header" aria-label="${meta.header}"><a class="brand" href="${localPath(locale)}" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">한</span><span>JianFan.app</span></a><nav class="top-actions" aria-label="${meta.nav}"><a class="nav-link" href="${localPath(locale)}">${meta.home}</a><label class="language-picker"><span>${meta.language}</span><select id="localeSelect" aria-label="${meta.language}">${localeOptions}</select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav></header>
 <main id="main"><section class="tool-hero handwriting-tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div><div class="handwriting-hero-signal" aria-hidden="true"><span>DRAW</span><strong lang="ko">한</strong><i></i></div></section>
-<section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle"><div class="standalone-tool-head"><div><p class="section-kicker">HANGUL CANVAS / LOCAL FIRST</p><h2 id="handwritingToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="koreanHandwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
+<section class="standalone-tool handwriting-tool" aria-labelledby="handwritingToolTitle"><div class="standalone-tool-head"><div><p class="section-kicker">${page.toolNote}</p><h2 id="handwritingToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="koreanHandwritingStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div></div>
 <div class="handwriting-workspace"><section class="handwriting-draw-panel" aria-labelledby="handwritingDrawTitle"><div class="panel-topline"><h3 id="handwritingDrawTitle">${page.drawTitle}</h3><output>${page.drawMeta}</output></div><div class="handwriting-board"><span class="handwriting-grid-line is-vertical"></span><span class="handwriting-grid-line is-horizontal"></span><span class="handwriting-grid-line is-diagonal-one"></span><span class="handwriting-grid-line is-diagonal-two"></span><canvas id="koreanHandwritingCanvas" aria-label="${escapeHtml(page.drawTitle)}"></canvas></div><div class="handwriting-actions"><button class="primary-action" id="koreanHandwritingAppend" type="button" disabled><span aria-hidden="true">＋</span><span>${page.append}</span></button><button id="koreanHandwritingUndo" type="button"><span aria-hidden="true">↶</span><span>${page.undo}</span></button><button id="koreanHandwritingClear" type="button"><span aria-hidden="true">×</span><span>${page.clear}</span></button></div><div class="handwriting-compose"><div class="handwriting-compose-head"><label for="koreanHandwritingText">${page.composeLabel}</label><button id="koreanHandwritingTextCopy" type="button" disabled>${page.textCopy}</button><button id="koreanHandwritingTextClear" type="button" disabled>${page.textClear}</button></div><input id="koreanHandwritingText" type="text" lang="ko" autocomplete="off" spellcheck="false" maxlength="200" placeholder="${escapeHtml(page.composePlaceholder)}" /></div><p class="handwriting-hint">${page.hint}</p></section>
 <section class="handwriting-match-panel" aria-labelledby="handwritingCandidatesTitle"><div class="panel-topline"><div><h3 id="handwritingCandidatesTitle">${page.candidatesTitle}</h3><p>${page.candidatesIntro}</p></div></div><p class="handwriting-candidate-empty" id="koreanHandwritingCandidateEmpty">${page.candidateEmpty}</p><div class="handwriting-candidates" id="koreanHandwritingCandidates"></div><div class="handwriting-remote-action" id="koreanHandwritingRemoteAction" hidden><span>${page.remoteHint}</span><button id="koreanHandwritingRemote" type="button">${page.remoteAction}</button></div><div class="handwriting-result" id="koreanHandwritingDetail" hidden><strong class="handwriting-result-character" id="koreanHandwritingCharacter" lang="ko">한</strong><div class="handwriting-result-content"><h3>${page.detailTitle}</h3><dl><div><dt>${page.labels.jamo}</dt><dd id="koreanHandwritingJamo" lang="ko"></dd></div><div><dt>${page.labels.roman}</dt><dd id="koreanHandwritingRoman"></dd></div><div><dt>${page.labels.unicode}</dt><dd id="koreanHandwritingUnicode"></dd></div></dl><nav class="handwriting-result-actions"><button class="primary-action" id="koreanHandwritingCopy" type="button">${page.copy}</button></nav></div></div><p class="handwriting-candidate-empty" id="koreanHandwritingDetailEmpty">${page.detailEmpty}</p></section></div></section>
 <section class="seo-band standalone-info" aria-labelledby="handwritingFeatureTitle"><div class="section-heading"><p class="section-kicker">${page.featureKicker}</p><h2 id="handwritingFeatureTitle">${page.featureTitle}</h2><p class="seo-intro">${page.featureIntro}</p></div><div class="handwriting-howto"><h3>${page.stepsName}</h3><ol class="blog-steps">${page.steps.map((step) => `<li>${step}</li>`).join("")}</ol></div><div class="seo-grid">${page.cards.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join("")}</div><section class="pinyin-faq" aria-labelledby="handwritingFaqTitle"><h2 id="handwritingFaqTitle">${page.faqTitle}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</section><p class="section-kicker pinyin-related-kicker">${page.related}</p><nav class="landing-links" aria-label="${page.relatedAria}">${relatedLinks}</nav></section></main><footer class="site-footer"></footer></body></html>`;

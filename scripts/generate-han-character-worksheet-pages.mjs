@@ -486,7 +486,7 @@ ${localeOptions}
 
       <section class="standalone-tool worksheet-tool" aria-labelledby="worksheetToolTitle">
         <div class="standalone-tool-head">
-          <div><p class="section-kicker">WRITE / TRACE / PRINT</p><h2 id="worksheetToolTitle">${page.toolTitle}</h2></div>
+          <div><h2 id="worksheetToolTitle">${page.toolTitle}</h2></div>
           <div class="status-pill" id="worksheetStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.messages.idle}</span></div>
         </div>
         <div class="worksheet-builder">
