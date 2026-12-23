@@ -1487,6 +1487,19 @@ elements.localeSelect.addEventListener("change", () => {
   navigateToLocale(nextLocale);
 });
 
+document.querySelectorAll("[data-usage]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (!elements.inputText.value) {
+      const rows = button.closest(".usage-example").querySelectorAll("tbody th");
+      elements.inputText.value = Array.from(rows, cell => cell.textContent).join("、");
+    }
+    setConfig(button.dataset.usage);
+    elements.inputText.focus({ preventScroll: true });
+    elements.inputText.closest(".converter").scrollIntoView({ block: "start" });
+    scheduleConvert(0, true, true);
+  });
+});
+
 elements.configSelect.addEventListener("change", () => {
   setConfig(elements.configSelect.value);
   scheduleConvert(0);
@@ -1829,6 +1842,14 @@ function getLocalizedPath(locale, pageSlug = "") {
 function setConfig(config) {
   activeConfig = config;
   elements.configSelect.value = config;
+  document.querySelectorAll("[data-usage]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.usage === config));
+  });
+  const summary = elements.configSelect.closest("details")?.querySelector("summary");
+  if (summary) {
+    const basic = elements.modeButtons.some(button => button.dataset.config === config);
+    summary.textContent = basic ? t("advancedSummary") : elements.configSelect.selectedOptions[0]?.textContent || t("advancedSummary");
+  }
   elements.modeButtons.forEach((button) => {
     const isActive = button.dataset.config === config;
     button.classList.toggle("is-active", isActive);

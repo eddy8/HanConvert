@@ -363,6 +363,27 @@
           <a href="#tools-5">テキストツール</a>
         </nav>
       </section>
+      <section class="usage-example" aria-labelledby="usageTitle">
+        <div>
+          <h2 id="usageTitle">台湾の字体と語彙の違い</h2>
+          <p>字体だけを変換すると「软件」は「軟件」になります。台湾で一般的な「軟體」にするには、語彙も変換します。</p>
+          <div class="usage-actions">
+            <button type="button" data-usage="s2tw" aria-describedby="usageHint">台湾の字体に変換</button>
+            <button type="button" data-usage="s2twp" aria-describedby="usageHint">台湾の語彙も反映</button>
+          </div>
+          <p id="usageHint">上の入力欄の文章を変換します。空欄の場合は、表の5語で試せます。</p>
+        </div>
+        <table aria-labelledby="usageTitle">
+          <thead><tr><th scope="col">簡体字</th><th scope="col">字体のみ</th><th scope="col">台湾の表現</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="zh-Hans">软件</th><td lang="zh-Hant">軟件</td><td lang="zh-Hant">軟體</td></tr>
+            <tr><th scope="row" lang="zh-Hans">鼠标</th><td lang="zh-Hant">鼠標</td><td lang="zh-Hant">滑鼠</td></tr>
+            <tr><th scope="row" lang="zh-Hans">视频</th><td lang="zh-Hant">視頻</td><td lang="zh-Hant">影片</td></tr>
+            <tr><th scope="row" lang="zh-Hans">打印机</th><td lang="zh-Hant">打印機</td><td lang="zh-Hant">印表機</td></tr>
+            <tr><th scope="row" lang="zh-Hans">文件夹</th><td lang="zh-Hant">文件夾</td><td lang="zh-Hant">資料夾</td></tr>
+          </tbody>
+        </table>
+      </section>
       <!-- site-tool-directory:end -->
 
       <section class="feature-band" aria-labelledby="featureTitle">
@@ -544,6 +565,13 @@
         </div>
       </nav>
       <!-- site-tool-directory:end -->
+      <nav class="footer-languages" aria-label="表示言語">
+        <a href="/" lang="zh-Hans">简体中文</a>
+        <a href="/zh-tw/" lang="zh-Hant">繁體中文</a>
+        <a href="/en/" lang="en">English</a>
+        <a href="/ja/" lang="ja" aria-current="page">日本語</a>
+        <a href="/ko/" lang="ko">한국어</a>
+      </nav>
       <nav class="footer-links" aria-label="フッター">
         <a href="/ja/about/">JianFan.app について</a>
         <a href="/ja/contact/">お問い合わせ</a>

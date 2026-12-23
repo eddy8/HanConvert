@@ -284,6 +284,34 @@
     if (study.embedded) return;
   }
 
+  // Separate request IDs keep demos out of the user's pad, study card and remote fallback.
+  const demos = new Map();
+  document.querySelectorAll(".glyph-pair").forEach(pair => {
+    const buttons = pair.querySelectorAll("[data-glyph]");
+    const output = pair.querySelector("output");
+    const demo = { output, error: pair.dataset.error };
+    for (const button of buttons) {
+      const id = "glyph-" + button.dataset.glyph;
+      demos.set(id, demo);
+      button.addEventListener("click", () => {
+        for (const item of buttons) {
+          item.setAttribute("aria-pressed", String(button === item));
+          item.querySelectorAll("polyline").forEach(line => line.getAnimations().forEach(animation => animation.cancel()));
+        }
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const points = Array.from(button.querySelectorAll("polyline"), (line, index) => {
+          if (!reduce) line.animate([{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }],
+            { duration: 220, delay: index * 250, fill: "backwards" });
+          return Array.from(line.points, point => [point.x, point.y]);
+        });
+        demo.active = id;
+        output.parentElement.hidden = false;
+        output.textContent = worker && !canvas.classList.contains("is-disabled") ? "…" : demo.error;
+        if (output.textContent === "…") worker.postMessage({ type: "lookup", requestId: id, strokes: points, limit: 5 });
+      });
+    }
+  });
+
   setupLocaleSelector();
   setupCanvas();
   setupControls();
@@ -521,6 +549,13 @@
 
   function handleWorkerMessage(event) {
     const message = event.data || {};
+    const demo = demos.get(message.requestId);
+    if (demo) {
+      if (demo.active !== message.requestId) return;
+      const matches = message.type === "results" ? core.normalizeMatches(message.matches, 5) : [];
+      demo.output.textContent = matches.map(match => match.character).join(" ") || demo.error;
+      return;
+    }
     if (message.type === "ready") {
       workerReady = true;
       if (loader) loader.hidden = true;
@@ -544,6 +579,9 @@
   }
 
   function showWorkerError() {
+    for (const { output, error } of demos.values()) {
+      if (output.textContent === "…") output.textContent = error;
+    }
     workerReady = false;
     if (loader) loader.hidden = true;
     setStatus("error", "error");

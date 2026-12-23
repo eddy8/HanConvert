@@ -8,6 +8,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { taiwanExamples } from "./workbench-examples.mjs";
 import { brandMark, siteFooter } from "./trust-navigation.mjs";
 import { contextualToolLinks, handwritingPrompts } from "./contextual-tool-links-data.mjs";
 import { directoryLocales, directoryMarkerEnd, directoryMarkerStart } from "./site-tool-directory-data.mjs";
@@ -70,6 +71,7 @@ function buildHomeSection(locale) {
     ...content.groups.map(([title], index) => `${indent}    <a href="#tools-${index + 1}">${title}</a>`),
     `${indent}  </nav>`,
     `${indent}</section>`,
+    taiwanExamples(locale),
     `${indent}${directoryMarkerEnd}`
   ].join("\n");
 }
