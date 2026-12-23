@@ -9,6 +9,7 @@ export const directoryLocales = {
   "zh-CN": {
     prefix: "",
     label: "全部工具",
+    search: "搜索工具", close: "关闭", empty: "没有匹配的工具，请换个关键词。",
     homeHeading: "更多汉字工具",
     groups: [
       ["简繁转换", [
@@ -58,6 +59,7 @@ export const directoryLocales = {
   "zh-TW": {
     prefix: "zh-tw/",
     label: "全部工具",
+    search: "搜尋工具", close: "關閉", empty: "找不到符合的工具，請換個關鍵字。",
     homeHeading: "更多漢字工具",
     groups: [
       ["簡繁轉換", [
@@ -107,6 +109,7 @@ export const directoryLocales = {
   en: {
     prefix: "en/",
     label: "All tools",
+    search: "Search tools", close: "Close", empty: "No tools found. Try a different term.",
     homeHeading: "More Chinese, Japanese and Korean character tools",
     groups: [
       ["Chinese converter", [
@@ -156,6 +159,7 @@ export const directoryLocales = {
   ja: {
     prefix: "ja/",
     label: "ツール一覧",
+    search: "ツールを検索", close: "閉じる", empty: "該当するツールがありません。別のキーワードをお試しください。",
     homeHeading: "そのほかの漢字ツール",
     groups: [
       ["簡体字・繁体字", [
@@ -205,6 +209,7 @@ export const directoryLocales = {
   ko: {
     prefix: "ko/",
     label: "전체 도구",
+    search: "도구 검색", close: "닫기", empty: "검색 결과가 없습니다. 다른 검색어를 입력해 보세요.",
     homeHeading: "다른 한자 도구",
     groups: [
       ["간체·번체 변환", [

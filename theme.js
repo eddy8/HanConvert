@@ -65,3 +65,74 @@
     if (event.key === STORAGE_KEY) applyTheme(preferredTheme());
   });
 })();
+
+// The static link still opens the footer directory without dialog support.
+(function () {
+  function setupDirectory() {
+    const trigger = document.querySelector(".tool-index");
+    const directory = document.getElementById("tool-directory");
+    if (!trigger || !directory || typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) return;
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const dialog = document.createElement("dialog");
+      dialog.className = "tool-finder";
+      dialog.setAttribute("aria-labelledby", "finderTitle");
+      const bar = document.createElement("div");
+      bar.className = "finder-bar";
+      const title = document.createElement("h2");
+      title.id = "finderTitle";
+      title.textContent = trigger.textContent;
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = trigger.dataset.close;
+      close.addEventListener("click", () => dialog.close());
+      const input = document.createElement("input");
+      input.type = "search";
+      input.name = "tool";
+      input.autocomplete = "off";
+      input.autofocus = true;
+      input.placeholder = trigger.dataset.search + "…";
+      input.setAttribute("aria-label", trigger.dataset.search);
+      bar.append(title, close, input);
+
+      const list = directory.cloneNode(true);
+      list.removeAttribute("id");
+      list.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+      const empty = document.createElement("p");
+      empty.setAttribute("role", "status");
+      const normalize = (value) => value.normalize("NFKC").toLowerCase().trim();
+      const tools = Array.from(list.querySelectorAll("li"), item => ({
+        item, text: normalize(item.closest(".site-directory-group").querySelector("p").textContent + " " + item.textContent)
+      }));
+      input.addEventListener("input", () => {
+        const terms = normalize(input.value).split(/\s+/);
+        for (const { item, text } of tools) item.hidden = !terms.every(term => text.includes(term));
+        for (const group of list.children) group.hidden = !group.querySelector("li:not([hidden])");
+        empty.textContent = list.querySelector("li:not([hidden])") ? "" : trigger.dataset.empty;
+      });
+      input.addEventListener("keydown", (event) => {
+        if (event.isComposing) return;
+        if (event.key === "Enter") list.querySelector("li:not([hidden]) a")?.click();
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog || event.target.closest("a")) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        dialog.remove();
+        trigger.focus({ preventScroll: true });
+      }, { once: true });
+      const panel = document.createElement("div");
+      panel.append(bar, list, empty);
+      dialog.append(panel);
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+  document.addEventListener("DOMContentLoaded", setupDirectory, { once: true });
+})();

@@ -1,4 +1,3 @@
-import OpenCC from "https://cdn.jsdmirror.cn/npm/opencc-wasm@0.12.0/dist/esm/index.js";
 import {
   CUSTOM_DICTIONARY_STORAGE_KEY,
   MAX_CUSTOM_DICTIONARY_ENTRIES,
@@ -50,12 +49,15 @@ const translations = {
     lede: "粘贴中文，简体和繁体可双向转换。转为繁体时，还可选择台湾正体或香港繁体。",
     workspaceKicker: "转换工作台",
     workspaceTitle: "输入、选择方向、复制结果",
-    statusIdle: "准备加载转换引擎",
-    statusLoading: "正在加载转换引擎",
+    statusManual: "点击转换查看结果",
+    undoClear: "撤销清空",
+    copyDone: "已复制",
+    statusIdle: "等待输入",
+    statusLoading: "正在转换…",
     statusConverting: "正在分段转换大文本",
     statusTextTooLong: "文本太长，请分批处理",
-    statusReady: "转换引擎已就绪",
-    statusError: "引擎加载失败，请检查网络",
+    statusReady: "转换完成",
+    statusError: "转换失败，请检查网络后重试。",
     statusCopied: "已复制结果",
     statusCopyError: "无法自动复制。已选中结果，请使用浏览器的复制功能。",
     statusDownloaded: "已下载 TXT",
@@ -193,12 +195,15 @@ const translations = {
     lede: "貼上中文即可繁簡互轉。簡體轉繁體時，可選用台灣正體或香港繁體。",
     workspaceKicker: "轉換工作台",
     workspaceTitle: "輸入、選擇方向、複製結果",
-    statusIdle: "準備載入轉換引擎",
-    statusLoading: "正在載入轉換引擎",
+    statusManual: "按一下轉換即可查看結果",
+    undoClear: "復原清除",
+    copyDone: "已複製",
+    statusIdle: "等待輸入",
+    statusLoading: "轉換中…",
     statusConverting: "正在分段轉換大型文字",
     statusTextTooLong: "文字太長，請分批處理",
-    statusReady: "轉換引擎已就緒",
-    statusError: "引擎載入失敗，請檢查網路",
+    statusReady: "轉換完成",
+    statusError: "轉換失敗，請檢查網路後重試。",
     statusCopied: "已複製結果",
     statusCopyError: "無法自動複製。已選取結果，請使用瀏覽器的複製功能。",
     statusDownloaded: "已下載 TXT",
@@ -336,12 +341,15 @@ const translations = {
     lede: "Convert between Simplified and Traditional Chinese. For Traditional Chinese, choose the standard, Taiwan, or Hong Kong variant.",
     workspaceKicker: "Conversion workspace",
     workspaceTitle: "Input, choose a direction, copy the result",
-    statusIdle: "Ready to load converter",
-    statusLoading: "Loading converter",
+    statusManual: "Select Convert to see the result",
+    undoClear: "Undo clear",
+    copyDone: "Copied",
+    statusIdle: "Waiting for text",
+    statusLoading: "Converting…",
     statusConverting: "Converting large text in chunks",
     statusTextTooLong: "Text is too long. Please split it into batches.",
-    statusReady: "Converter ready",
-    statusError: "Could not load the engine. Check your network.",
+    statusReady: "Converted",
+    statusError: "Conversion failed. Check your connection and try again.",
     statusCopied: "Result copied",
     statusCopyError: "Could not copy automatically. The result is selected; use your browser’s Copy command.",
     statusDownloaded: "TXT downloaded",
@@ -479,12 +487,15 @@ const translations = {
     lede: "中国語の簡体字と繁体字を相互に変換できます。繁体字に変換する際は、台湾・香港の字体も選べます。",
     workspaceKicker: "変換ワークスペース",
     workspaceTitle: "入力、方向選択、結果コピー",
-    statusIdle: "変換エンジンを読み込む準備ができました",
-    statusLoading: "変換エンジンを読み込み中",
+    statusManual: "変換ボタンを押してください",
+    undoClear: "元に戻す",
+    copyDone: "コピー済み",
+    statusIdle: "入力待ち",
+    statusLoading: "変換中…",
     statusConverting: "大きなテキストを分割して変換中",
     statusTextTooLong: "テキストが長すぎます。分割して処理してください。",
-    statusReady: "変換エンジンの準備ができました",
-    statusError: "エンジンを読み込めません。ネットワークを確認してください。",
+    statusReady: "変換しました",
+    statusError: "変換できませんでした。接続を確認して再試行してください。",
     statusCopied: "結果をコピーしました",
     statusCopyError: "自動でコピーできませんでした。選択された結果をブラウザーのコピー機能でコピーしてください。",
     statusDownloaded: "TXT をダウンロードしました",
@@ -622,12 +633,15 @@ const translations = {
     lede: "중국어 간체와 번체를 양방향으로 변환할 수 있습니다. 번체로 바꿀 때는 대만식과 홍콩식 표기도 선택할 수 있습니다.",
     workspaceKicker: "변환 작업대",
     workspaceTitle: "입력, 방향 선택, 결과 복사",
-    statusIdle: "변환 엔진을 불러올 준비가 되었습니다",
-    statusLoading: "변환 엔진을 불러오는 중",
+    statusManual: "변환 버튼을 눌러 주세요",
+    undoClear: "지우기 취소",
+    copyDone: "복사됨",
+    statusIdle: "입력 대기 중",
+    statusLoading: "변환 중…",
     statusConverting: "큰 텍스트를 나누어 변환하는 중",
     statusTextTooLong: "텍스트가 너무 깁니다. 나누어 처리하세요.",
-    statusReady: "변환 엔진 준비 완료",
-    statusError: "엔진을 불러오지 못했습니다. 네트워크를 확인하세요.",
+    statusReady: "변환 완료",
+    statusError: "변환하지 못했습니다. 네트워크 연결을 확인하고 다시 시도하세요.",
     statusCopied: "결과를 복사했습니다",
     statusCopyError: "자동으로 복사하지 못했습니다. 선택된 결과를 브라우저의 복사 기능으로 복사하세요.",
     statusDownloaded: "TXT를 다운로드했습니다",
@@ -1432,6 +1446,18 @@ const elements = {
 };
 
 const converterCache = new Map();
+let enginePromise;
+
+function loadEngine() {
+  // Keep editing, locale navigation and file import usable if the CDN is offline.
+  enginePromise ??= import("https://cdn.jsdmirror.cn/npm/opencc-wasm@0.12.0/dist/esm/index.js")
+    .then(module => module.default)
+    .catch(error => {
+      enginePromise = null;
+      throw error;
+    });
+  return enginePromise;
+}
 const activePageSlug = getActivePageSlug();
 let activeLocale = getInitialLocale();
 let activeConfig =
@@ -1440,6 +1466,8 @@ let activeConfig =
   "s2t";
 let conversionToken = 0;
 let convertTimer;
+let copyTimer;
+let clearedText = "";
 let currentStatusKey = "statusIdle";
 let currentStatusType = "idle";
 let customDictionaryEntries = loadCustomDictionaryEntries();
@@ -1472,16 +1500,12 @@ elements.modeButtons.forEach((button) => {
 });
 
 elements.inputText.addEventListener("input", () => {
-  updateCounts();
-  if (elements.autoConvert.checked) {
-    scheduleConvert();
-  }
+  scheduleConvert(260, elements.autoConvert.checked);
 });
 
 elements.autoConvert.addEventListener("change", () => {
-  if (elements.autoConvert.checked) {
-    scheduleConvert(0);
-  }
+  if (elements.autoConvert.checked) scheduleConvert(0);
+  else if (elements.outputText.getAttribute("aria-busy") === "true") scheduleConvert(0, false);
 });
 
 elements.customDictionaryForm.addEventListener("submit", (event) => {
@@ -1523,13 +1547,13 @@ elements.fileDrop.addEventListener("drop", (event) => {
   handleFiles(event.dataTransfer.files);
 });
 
-elements.convertButton.addEventListener("click", () => scheduleConvert(0));
+elements.convertButton.addEventListener("click", () => scheduleConvert(0, true, true));
 
 elements.clearButton.addEventListener("click", () => {
-  elements.inputText.value = "";
-  elements.outputText.value = "";
-  clearJapaneseComparison();
-  updateCounts();
+  const previous = elements.inputText.value;
+  elements.inputText.value = clearedText;
+  clearedText = previous;
+  scheduleConvert(0, elements.autoConvert.checked);
   elements.inputText.focus();
 });
 
@@ -1541,8 +1565,8 @@ elements.sampleButton.addEventListener("click", () => {
 
 elements.swapButton.addEventListener("click", () => {
   const previousOutput = elements.outputText.value;
-  elements.outputText.value = elements.inputText.value;
-  elements.inputText.value = previousOutput;
+  // A direction change must never replace an unconverted draft with an empty result.
+  if (previousOutput) elements.inputText.value = previousOutput;
   setConfig(getReverseConfig(activeConfig));
   updateCounts();
   scheduleConvert(0);
@@ -1550,10 +1574,19 @@ elements.swapButton.addEventListener("click", () => {
 
 elements.copyButton.addEventListener("click", async () => {
   if (!elements.outputText.value) return;
+  const token = conversionToken;
   try {
     await navigator.clipboard.writeText(elements.outputText.value);
+    if (token !== conversionToken) return;
     setStatus("statusCopied", "ready");
+    elements.copyButton.textContent = t("copyDone");
+    window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      elements.copyButton.textContent = t("copy");
+      if (currentStatusKey === "statusCopied") setStatus("statusReady", "ready");
+    }, 1800);
   } catch {
+    if (token !== conversionToken) return;
     elements.outputText.focus({ preventScroll: true });
     elements.outputText.select();
     setStatus("statusCopyError", "error");
@@ -1807,30 +1840,38 @@ function setConfig(config) {
   clearJapaneseComparison();
 }
 
-function scheduleConvert(delay = 260) {
+function scheduleConvert(delay = 260, run = true, reveal = false) {
+  // Invalidate in-flight work before the debounce interval, including manual edits.
+  const token = ++conversionToken;
   window.clearTimeout(convertTimer);
-  convertTimer = window.setTimeout(convertText, delay);
+  window.clearTimeout(copyTimer);
+  elements.copyButton.textContent = t("copy");
+  elements.outputText.value = "";
+  clearJapaneseComparison();
+  const hasText = Boolean(elements.inputText.value.trim());
+  if (elements.inputText.value) clearedText = "";
+  elements.clearButton.textContent = t(clearedText ? "undoClear" : "clear");
+  elements.clearButton.disabled = !elements.inputText.value && !clearedText;
+  elements.convertButton.disabled = !hasText;
+  updateCounts();
+  if (!hasText || !run) {
+    setStatus(hasText ? "statusManual" : "statusIdle");
+    return;
+  }
+  setStatus("statusLoading");
+  convertTimer = window.setTimeout(() => convertText(token, reveal), delay);
 }
 
 async function getConverter(config) {
+  const OpenCC = await loadEngine();
   if (!converterCache.has(config)) {
     converterCache.set(config, OpenCC.Converter({ config }));
   }
-  return converterCache.get(config);
+  return { OpenCC, converter: await converterCache.get(config) };
 }
 
-async function convertText() {
+async function convertText(token, reveal) {
   const input = elements.inputText.value;
-  const token = ++conversionToken;
-
-  if (!input.trim()) {
-    elements.outputText.value = "";
-    clearJapaneseComparison();
-    updateCounts();
-    setStatus("statusIdle");
-    return;
-  }
-
   if (input.length > MAX_INPUT_CHARACTERS) {
     elements.outputText.value = "";
     clearJapaneseComparison();
@@ -1839,14 +1880,15 @@ async function convertText() {
     return;
   }
 
-  setStatus("statusLoading");
-
   try {
-    const converter = await getConverter(activeConfig);
+    const { OpenCC, converter } = await getConverter(activeConfig);
+    if (token !== conversionToken) return;
     const customConversion = prepareCustomDictionaryConversion(OpenCC, customDictionaryEntries, input);
     const result = await convertWithChunks(converter, customConversion.text, token);
     if (token !== conversionToken) return;
-    elements.outputText.value = await customConversion.restore(result);
+    const restored = await customConversion.restore(result);
+    if (token !== conversionToken) return;
+    elements.outputText.value = restored;
     if (isJapaneseComparisonMode()) {
       currentJapaneseComparison = analyzeCharacterChanges(customConversion.text, result);
       currentJapaneseRestore = customConversion.restore;
@@ -1856,8 +1898,13 @@ async function convertText() {
     }
     updateCounts();
     setStatus("statusReady", "ready");
+    if (reveal && window.matchMedia("(max-width: 900px)").matches) {
+      elements.outputText.closest(".result-panel").scrollIntoView({ block: "nearest" });
+    }
   } catch (error) {
+    if (token !== conversionToken) return;
     console.error(error);
+    converterCache.delete(activeConfig);
     clearJapaneseComparison();
     setStatus("statusError", "error");
   }
@@ -1948,6 +1995,8 @@ function renderJapaneseComparison(analysis = null, restore = (value) => value) {
 }
 
 function updateCounts() {
+  elements.copyButton.disabled = !elements.outputText.value;
+  elements.downloadButton.disabled = !elements.outputText.value;
   elements.inputCount.textContent = elements.inputText.value.length;
   elements.outputCount.textContent = elements.outputText.value.length;
 }
@@ -2013,6 +2062,11 @@ function yieldToBrowser() {
 function setStatus(key, type = "idle") {
   currentStatusKey = key;
   currentStatusType = type;
+  elements.outputText.setAttribute("aria-busy", String(key === "statusLoading" || key === "statusConverting"));
+  elements.engineStatus.dataset.state = key;
+  const feedback = document.getElementById("resultFeedback");
+  feedback.textContent = type === "error" || key === "statusDownloaded" ? t(key) : "";
+  feedback.classList.toggle("is-error", type === "error");
   elements.engineStatus.classList.toggle("is-ready", type === "ready");
   elements.engineStatus.classList.toggle("is-error", type === "error");
   elements.engineStatus.lastElementChild.textContent = t(key);
@@ -2187,7 +2241,7 @@ async function convertChineseTextForAgent(value, config = "s2t") {
   }
   if (!text) return "";
 
-  const converter = await getConverter(config);
+  const { converter } = await getConverter(config);
   const output = [];
   for (const chunk of splitTextForConversion(text)) {
     output.push(await converter(chunk));

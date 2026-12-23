@@ -82,7 +82,7 @@
       <a class="brand" id="homeBrand" href="/ko/" aria-label="JianFan.app">
         <span class="brand-mark" aria-hidden="true">漢</span>
         <span class="brand-text">JianFan.app</span>
-      </a>
+      </a><a class="tool-index" href="#tool-directory" data-search="도구 검색" data-close="닫기" data-empty="검색 결과가 없습니다. 다른 검색어를 입력해 보세요.">전체 도구</a>
 
       <nav class="top-actions" aria-label="주요 탐색">
         <a class="nav-link" id="homeLink" href="/ko/" data-i18n="homeLink">홈</a>
@@ -124,7 +124,7 @@
           </div>
           <div class="status-pill" id="engineStatus" role="status" aria-live="polite">
             <span class="status-dot"></span>
-            <span data-i18n="statusIdle">변환 엔진을 불러올 준비가 되었습니다</span>
+            <span data-i18n="statusIdle">입력 대기 중</span>
           </div>
         </div>
 
@@ -249,26 +249,27 @@
             <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="변환할 중국어 텍스트를 붙여 넣거나 입력하세요..." aria-labelledby="inputTitle"></textarea>
             <div class="panel-actions">
               <button class="text-button" id="sampleButton" type="button" data-i18n="sample">예시</button>
-              <button class="text-button" id="clearButton" type="button" data-i18n="clear">지우기</button>
+              <button class="text-button" id="clearButton" type="button" disabled data-i18n="clear">지우기</button>
             </div>
           </section>
 
           <div class="center-controls" aria-label="변환 작업" role="group">
-            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="입력과 결과 바꾸기">
+            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel,title:swapLabel" aria-label="입력과 결과 바꾸기" title="입력과 결과 바꾸기">
               ⇄
             </button>
-            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">변환</button>
+            <button class="primary-action" id="convertButton" type="button" disabled data-i18n="convert">변환</button>
           </div>
 
           <section class="text-panel result-panel" aria-labelledby="outputTitle">
             <div class="panel-topline">
               <h3 id="outputTitle" data-i18n="outputTitle">결과</h3>
               <span id="outputCount">0</span>
+              <button class="text-button" id="copyButton" type="button" disabled data-i18n="copy">복사</button>
             </div>
             <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="변환된 텍스트가 여기에 표시됩니다" aria-labelledby="outputTitle"></textarea>
             <div class="panel-actions">
-              <button class="text-button" id="copyButton" type="button" data-i18n="copy">복사</button>
-              <button class="text-button" id="downloadButton" type="button" data-i18n="download">TXT 다운로드</button>
+              <span id="resultFeedback"></span>
+              <button class="text-button" id="downloadButton" type="button" disabled data-i18n="download">TXT 다운로드</button>
             </div>
           </section>
         </div>
@@ -407,7 +408,7 @@
         <a class="footer-top" href="#top">맨 위로<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="전체 도구">
+      <nav class="site-directory" id="tool-directory" aria-label="전체 도구">
         <div class="site-directory-group">
           <p class="site-directory-title">간체·번체 변환</p>
           <ul>

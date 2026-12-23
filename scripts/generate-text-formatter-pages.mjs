@@ -25,6 +25,7 @@ const content = {
     eyebrow: "文本整理 · 隐藏字符检测 · 浏览器本地处理",
     heading: "在线文本格式化工具",
     lede: "整理从 PDF、PPT、CAJ 或网页复制的文本，清理多余空格与断行，并检测可见编码层面的 AI 文本水印。原文不会上传。",
+    settingsTitle: "格式设置",
     toolTitle: "粘贴文本，选择规则后格式化",
     inputTitle: "原始文本", outputTitle: "格式化结果", placeholder: "在这里粘贴需要整理的文本...",
     run: "开始格式化", sample: "加载示例", clear: "清空", importFile: "导入文本", copy: "复制结果", reuse: "继续编辑", download: "下载 TXT",
@@ -70,6 +71,7 @@ const content = {
     eyebrow: "文字整理 · 隱藏字元偵測 · 瀏覽器本機處理",
     heading: "線上文字格式化工具",
     lede: "整理從 PDF、PPT、CAJ 或網頁複製的文字，清除多餘空格與斷行，並偵測編碼層級可辨識的 AI 文字浮水印。原文不會上傳。",
+    settingsTitle: "格式設定",
     toolTitle: "貼上文字，選擇規則後格式化",
     inputTitle: "原始文字", outputTitle: "格式化結果", placeholder: "在這裡貼上需要整理的文字...",
     run: "開始格式化", sample: "載入範例", clear: "清除", importFile: "匯入文字", copy: "複製結果", reuse: "繼續編輯", download: "下載 TXT",
@@ -115,6 +117,7 @@ const content = {
     eyebrow: "TEXT CLEANUP · HIDDEN CHARACTER SCAN · LOCAL PROCESSING",
     heading: "Online Text Formatter",
     lede: "Clean text copied from PDF, PowerPoint, CAJ files or web pages. Fix unwanted spaces and line breaks, then detect removable Unicode-based AI text watermarks without uploading your text.",
+    settingsTitle: "Formatting options",
     toolTitle: "Paste text, choose rules, and format",
     inputTitle: "Original text", outputTitle: "Formatted result", placeholder: "Paste the text you want to clean...",
     run: "Format text", sample: "Load sample", clear: "Clear", importFile: "Import text", copy: "Copy result", reuse: "Edit result", download: "Download TXT",
@@ -160,6 +163,7 @@ const content = {
     eyebrow: "文章整形 · 不可視文字チェック · ブラウザー内処理",
     heading: "テキスト整形ツール",
     lede: "PDF・PowerPoint・CAJ・Webページからコピーした文章の不要な改行や空白を整え、Unicodeに埋め込まれた検出可能なAI文章の透かしを削除します。文章は送信されません。",
+    settingsTitle: "書式設定",
     toolTitle: "文章を貼り付け、ルールを選んで整形",
     inputTitle: "整形前の文章", outputTitle: "整形結果", placeholder: "整形したい文章を貼り付けてください...",
     run: "テキストを整形", sample: "サンプル", clear: "クリア", importFile: "ファイルを開く", copy: "結果をコピー", reuse: "結果を再編集", download: "TXTを保存",
@@ -205,6 +209,7 @@ const content = {
     eyebrow: "텍스트 정리 · 숨은 문자 검사 · 브라우저 처리",
     heading: "온라인 텍스트 정리기",
     lede: "PDF, PowerPoint, CAJ, 웹페이지에서 복사한 글의 불필요한 공백과 줄바꿈을 정리하고 Unicode에 숨은 AI 텍스트 워터마크를 검사합니다. 텍스트는 업로드하지 않습니다.",
+    settingsTitle: "서식 설정",
     toolTitle: "텍스트를 붙여 넣고 규칙을 선택하세요",
     inputTitle: "원본 텍스트", outputTitle: "정리 결과", placeholder: "정리할 텍스트를 붙여 넣으세요...",
     run: "텍스트 정리", sample: "예시 불러오기", clear: "지우기", importFile: "텍스트 가져오기", copy: "결과 복사", reuse: "결과 다시 편집", download: "TXT 저장",
@@ -328,10 +333,13 @@ ${schema}
       <section class="tool-hero formatter-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">${page.eyebrow}</p><h1 id="pageTitle">${page.heading}</h1><p class="lede">${page.lede}</p></div></section>
       <section class="standalone-tool text-formatter-tool" aria-labelledby="formatterToolTitle">
         <div class="standalone-tool-head"><div><h2 id="formatterToolTitle">${page.toolTitle}</h2></div><div class="status-pill" id="formatterStatus" role="status" aria-live="polite"><span class="status-dot"></span><span>${page.status.idle}</span></div></div>
-        <div class="formatter-settings">
-          <fieldset><legend>${page.basicTitle}</legend><div class="formatter-option-grid"><label class="formatter-select-option" for="formatterLineMode"><span>${page.lineModeLabel}</span><select id="formatterLineMode">${lineModes}</select></label>${option(locale, "trimLines", true)}${option(locale, "collapseSpaces", true)}${option(locale, "reduceBlankLines", true)}${option(locale, "repairHyphenation", false, " disabled")}${option(locale, "removeHanSpaces")}${option(locale, "addHanLatinSpaces")}${option(locale, "fixEnglishQuotes", true)}${option(locale, "useCjkPunctuation")}${option(locale, "decodeUrls")}</div></fieldset>
-          <fieldset><legend>${page.watermarkTitle}</legend><div class="formatter-option-grid formatter-watermark-options">${option(locale, "removeBasicInvisible", true)}${option(locale, "normalizeSpecialSpaces", true)}</div><details class="formatter-risk-options"><summary>${page.advancedTitle}</summary><p>${page.advancedWarning}</p><div class="formatter-option-grid">${option(locale, "removeJoiners")}${option(locale, "removeVariationSelectors")}${option(locale, "removeBidiControls")}${option(locale, "removeTags")}${option(locale, "normalizeConfusables")}</div></details></fieldset>
-        </div>
+        <details class="formatter-preferences">
+          <summary>${page.settingsTitle}<span id="formatterSelection"></span></summary>
+          <div class="formatter-settings">
+            <fieldset><legend>${page.basicTitle}</legend><div class="formatter-option-grid"><label class="formatter-select-option" for="formatterLineMode"><span>${page.lineModeLabel}</span><select id="formatterLineMode">${lineModes}</select></label>${option(locale, "trimLines", true)}${option(locale, "collapseSpaces", true)}${option(locale, "reduceBlankLines", true)}${option(locale, "repairHyphenation", false, " disabled")}${option(locale, "removeHanSpaces")}${option(locale, "addHanLatinSpaces")}${option(locale, "fixEnglishQuotes", true)}${option(locale, "useCjkPunctuation")}${option(locale, "decodeUrls")}</div></fieldset>
+            <fieldset><legend>${page.watermarkTitle}</legend><div class="formatter-option-grid formatter-watermark-options">${option(locale, "removeBasicInvisible", true)}${option(locale, "normalizeSpecialSpaces", true)}</div><details class="formatter-risk-options"><summary>${page.advancedTitle}</summary><p>${page.advancedWarning}</p><div class="formatter-option-grid">${option(locale, "removeJoiners")}${option(locale, "removeVariationSelectors")}${option(locale, "removeBidiControls")}${option(locale, "removeTags")}${option(locale, "normalizeConfusables")}</div></details></fieldset>
+          </div>
+        </details>
         <div class="formatter-workspace">
           <section class="formatter-text-panel" aria-labelledby="formatterInputTitle"><div class="panel-topline"><h3 id="formatterInputTitle">${page.inputTitle}</h3><span><b id="formatterInputCount">0</b> / 3,000,000</span></div><textarea id="formatterInput" aria-labelledby="formatterInputTitle" spellcheck="false" placeholder="${escapeHtml(page.placeholder)}"></textarea><div class="formatter-panel-actions"><div><button class="text-button" id="formatterSample" type="button" data-sample="${sample}">${page.sample}</button><button class="text-button" id="formatterClear" type="button">${page.clear}</button></div><label class="formatter-file-button" for="formatterFile">${page.importFile}<input id="formatterFile" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json" /></label></div></section>
           <section class="formatter-text-panel formatter-output-panel" aria-labelledby="formatterOutputTitle"><div class="panel-topline"><h3 id="formatterOutputTitle">${page.outputTitle}</h3><div class="formatter-view-toggle" role="group" aria-label="${page.diffTitle}"><button type="button" id="formatterViewResult" aria-pressed="true">${page.viewLabels[0]}</button><button type="button" id="formatterViewDiff" aria-pressed="false" disabled>${page.viewLabels[1]}</button></div><span id="formatterOutputCount">0</span></div><textarea id="formatterOutput" aria-labelledby="formatterOutputTitle" readonly spellcheck="false"></textarea><div class="formatter-diff-view" id="formatterDiff" role="region" aria-labelledby="formatterDiffTitle" tabindex="0" hidden></div><div class="formatter-panel-actions"><div><button class="text-button" id="formatterReuse" type="button">${page.reuse}</button><button class="text-button" id="formatterDownload" type="button">${page.download}</button></div><button class="text-button" id="formatterCopy" type="button">${page.copy}</button></div></section>

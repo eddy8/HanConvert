@@ -176,7 +176,7 @@
   <body data-tool-page="chinese-to-zhuyin" data-page-slug="chinese-to-zhuyin" data-locale="en">
     <script type="application/json" id="zhuyinMessages">{"idle":"Waiting for Chinese or Pinyin","ready":"Zhuyin ready","readyAdjusted":"Zhuyin ready; {count} characters use Taiwan readings","pinyinReady":"Pinyin converted to Zhuyin","copied":"Result copied","copyFailed":"Automatic copy failed. Please copy manually.","error":"The Zhuyin component failed to load. Refresh the page.","tooLong":"Text is limited to {limit} characters","downloaded":"Zhuyin image downloaded","previewEmpty":"Enter Chinese to preview Zhuyin beside each character.","pinyinPreview":"You entered Pinyin, so only the Zhuyin text is shown. Enter Chinese characters to see the layout preview.","mainlandTag":"Mainland"}</script>
     <a class="skip-nav" href="#main">Skip to main content</a>
-    <header class="site-header" aria-label="Site header"><a class="brand" href="/en/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><nav class="top-actions" aria-label="Primary navigation"><a class="nav-link" href="/en/">Home</a><label class="language-picker"><span>Language</span><select id="localeSelect" aria-label="Language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en" selected>English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav></header>
+    <header class="site-header" aria-label="Site header"><a class="brand" href="/en/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><a class="tool-index" href="#tool-directory" data-search="Search tools" data-close="Close" data-empty="No tools found. Try a different term.">All tools</a><nav class="top-actions" aria-label="Primary navigation"><a class="nav-link" href="/en/">Home</a><label class="language-picker"><span>Language</span><select id="localeSelect" aria-label="Language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en" selected>English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav></header>
     <main id="main">
       <section class="tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">Zhuyin · Bopomofo · Taiwan Mandarin</p><h1 id="pageTitle">Chinese to Zhuyin (Bopomofo) Converter</h1><p class="lede">Paste Chinese characters, words, or whole paragraphs to get Zhuyin with tone marks, shown in the Taiwan textbook layout with Bopomofo beside each character. Switch between Taiwan and Mainland readings and click any character to change its pronunciation.</p></div><div class="tool-hero-glyphs zhuyin-hero-glyphs" aria-hidden="true"><span>ㄅ</span><span>ㄆ</span><span>ㄇ</span></div></section>
       <section class="standalone-tool pinyin-tool zhuyin-tool" aria-labelledby="zhuyinToolTitle">
@@ -205,7 +205,7 @@
         <a class="footer-top" href="#top">Back to top<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="All tools">
+      <nav class="site-directory" id="tool-directory" aria-label="All tools">
         <div class="site-directory-group">
           <p class="site-directory-title">Chinese converter</p>
           <ul>

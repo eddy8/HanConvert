@@ -17,10 +17,10 @@
 
 .zhuyin-options .zhuyin-choice button small {
   max-width: 100%;
-  overflow: hidden;
+  min-width: 0;
   font-family: var(--font-print-tc);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 @media (max-width: 1180px) {
