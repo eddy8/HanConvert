@@ -192,6 +192,39 @@
           </button>
         </div>
 
+        <div class="editor-grid">
+          <section class="text-panel" aria-labelledby="inputTitle">
+            <div class="panel-topline">
+              <h3 id="inputTitle" data-i18n="inputTitle">原文</h3>
+              <span id="inputCount">0</span>
+            </div>
+            <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="在這裡貼上或輸入需要轉換的中文..." aria-labelledby="inputTitle"></textarea>
+            <div class="panel-actions">
+              <button class="text-button" id="sampleButton" type="button" data-i18n="sample">範例</button>
+              <button class="text-button" id="clearButton" type="button" data-i18n="clear">清空</button>
+            </div>
+          </section>
+
+          <div class="center-controls" aria-label="轉換操作" role="group">
+            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="交換輸入和結果">
+              ⇄
+            </button>
+            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">轉換</button>
+          </div>
+
+          <section class="text-panel result-panel" aria-labelledby="outputTitle">
+            <div class="panel-topline">
+              <h3 id="outputTitle" data-i18n="outputTitle">結果</h3>
+              <span id="outputCount">0</span>
+            </div>
+            <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="轉換後的文字會顯示在這裡" aria-labelledby="outputTitle"></textarea>
+            <div class="panel-actions">
+              <button class="text-button" id="copyButton" type="button" data-i18n="copy">複製</button>
+              <button class="text-button" id="downloadButton" type="button" data-i18n="download">下載 TXT</button>
+            </div>
+          </section>
+        </div>
+
         <div class="converter-option-grid">
           <details class="advanced-options">
             <summary data-i18n="advancedSummary">更多地區和專業選項</summary>
@@ -288,39 +321,6 @@
           </label>
           <p class="file-status" id="fileImportStatus" role="status" aria-live="polite"></p>
         </section>
-
-        <div class="editor-grid">
-          <section class="text-panel" aria-labelledby="inputTitle">
-            <div class="panel-topline">
-              <h3 id="inputTitle" data-i18n="inputTitle">原文</h3>
-              <span id="inputCount">0</span>
-            </div>
-            <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="在這裡貼上或輸入需要轉換的中文..." aria-labelledby="inputTitle"></textarea>
-            <div class="panel-actions">
-              <button class="text-button" id="sampleButton" type="button" data-i18n="sample">範例</button>
-              <button class="text-button" id="clearButton" type="button" data-i18n="clear">清空</button>
-            </div>
-          </section>
-
-          <div class="center-controls" aria-label="轉換操作" role="group">
-            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="交換輸入和結果">
-              ⇄
-            </button>
-            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">轉換</button>
-          </div>
-
-          <section class="text-panel result-panel" aria-labelledby="outputTitle">
-            <div class="panel-topline">
-              <h3 id="outputTitle" data-i18n="outputTitle">結果</h3>
-              <span id="outputCount">0</span>
-            </div>
-            <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="轉換後的文字會顯示在這裡" aria-labelledby="outputTitle"></textarea>
-            <div class="panel-actions">
-              <button class="text-button" id="copyButton" type="button" data-i18n="copy">複製</button>
-              <button class="text-button" id="downloadButton" type="button" data-i18n="download">下載 TXT</button>
-            </div>
-          </section>
-        </div>
       </section>
 
       <section class="feature-band" aria-labelledby="featureTitle">

@@ -755,11 +755,51 @@ ${buildScenarioCluster(locale, "kanji")}
 </html>`;
 }
 
+// Keep the original readings searchable alongside the localized symbol names.
+const symbolLabels = {
+  "iteration": ["重复符", "重複符", "Repeat", "踊り字", "반복 부호"],
+  "voiced-iteration": ["浊音重复符", "濁音重複符", "Voiced repeat", "濁点付き踊り字", "탁음 반복"],
+  "period": ["句号", "句號", "Period", "句点", "마침표"],
+  "open-bracket": ["左引号", "左引號", "Open quote", "かぎ括弧開き", "여는 낫표"],
+  "close-bracket": ["右引号", "右引號", "Close quote", "かぎ括弧閉じ", "닫는 낫표"],
+  "comma": ["顿号", "頓號", "Comma", "読点", "모점"],
+  "middle-dot": ["中点", "中點", "Middle dot", "中黒", "가운뎃점"],
+  "long-vowel": ["长音符", "長音符", "Long vowel", "長音符", "장음 부호"],
+  "voiced-mark": ["浊点", "濁點", "Dakuten", "濁点", "탁점"],
+  "semi-voiced-mark": ["半浊点", "半濁點", "Handakuten", "半濁点", "반탁점"],
+  "iteration-mark": ["汉字重复符", "漢字重複符", "Kanji repeat", "同の字点", "한자 반복"],
+  "shime": ["截止符", "截止符", "Shime", "しめ", "시메"],
+  "zero": ["零", "零", "Zero", "ゼロ", "영"],
+  "katakana-iteration": ["片假名重复符", "片假名重複符", "Kana repeat", "片仮名の踊り字", "가타카나 반복"],
+  "voiced-katakana-iteration": ["浊音重复符", "濁音重複符", "Voiced repeat", "濁点付き踊り字", "탁음 반복"],
+  "wave-dash": ["波浪号", "波浪號", "Wave dash", "波ダッシュ", "물결표"],
+  "double-corner-open": ["左双引号", "左雙引號", "Open double quote", "二重かぎ開き", "여는 겹낫표"],
+  "double-corner-close": ["右双引号", "右雙引號", "Close double quote", "二重かぎ閉じ", "닫는 겹낫표"],
+  "lenticular-open": ["左方头括号", "左方頭括號", "Open bracket", "隅付き開き", "여는 괄호"],
+  "lenticular-close": ["右方头括号", "右方頭括號", "Close bracket", "隅付き閉じ", "닫는 괄호"],
+  "postal-mark": ["邮政标记", "郵遞符號", "Postal mark", "郵便記号", "우편 기호"],
+  "reference-mark": ["注释符", "註記符號", "Note", "米印", "참고 표시"],
+  "ditto-mark": ["同上符", "同上符號", "Ditto", "同じく", "같음표"],
+  "congratulations": ["祝贺", "祝賀", "Congrats", "祝い", "축하"],
+  "secret": ["保密", "機密", "Secret", "マル秘", "비밀"],
+  "reiwa": ["令和", "令和", "Reiwa", "令和", "레이와"],
+  "heisei": ["平成", "平成", "Heisei", "平成", "헤이세이"],
+  "showa": ["昭和", "昭和", "Shōwa", "昭和", "쇼와"],
+  "taisho": ["大正", "大正", "Taishō", "大正", "다이쇼"],
+  "meiji": ["明治", "明治", "Meiji", "明治", "메이지"],
+  "hot-spring": ["温泉", "溫泉", "Hot spring", "温泉", "온천"],
+  "shrine": ["鸟居", "鳥居", "Torii", "鳥居", "도리이"]
+};
+
 function buildCharacterButtons(locale) {
+  const column = ["zh-CN", "zh-TW", "en", "ja", "ko"].indexOf(locale);
+  const aliases = { "corner-open": "open-bracket", "corner-close": "close-bracket" };
   const copyWord = locales[locale].copyWord;
-  return JAPANESE_CHARACTER_CATEGORIES.flatMap((category) => category.entries.map((entry) =>
-    `            <button class="japanese-character-button" type="button" data-category="${category.id}" data-character="${escapeHtml(entry.character)}" data-reading="${escapeHtml(entry.reading)}" aria-label="${copyWord} ${escapeHtml(entry.character)} ${escapeHtml(entry.reading)}"><span>${escapeHtml(entry.character)}</span><small>${escapeHtml(entry.reading)}</small></button>`
-  )).join("\n");
+  return JAPANESE_CHARACTER_CATEGORIES.flatMap((category) => category.entries.map((entry) => {
+    const key = aliases[entry.reading] ?? entry.reading;
+    const name = escapeHtml(symbolLabels[key]?.[column] ?? entry.reading);
+    return `            <button class="japanese-character-button" type="button" data-category="${category.id}" data-character="${escapeHtml(entry.character)}" data-reading="${escapeHtml(entry.reading)}" aria-label="${copyWord} ${escapeHtml(entry.character)} ${name}"><span>${escapeHtml(entry.character)}</span><small>${name}</small></button>`;
+  })).join("\n");
 }
 
 function buildCharacterPage(locale, slug, content) {

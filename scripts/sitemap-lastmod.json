@@ -56,8 +56,8 @@
     "lastmod": "2026-12-21"
   },
   "chinese-japanese-kanji-comparison/index.html": {
-    "hash": "7a4dbd58689e0026",
-    "lastmod": "2026-12-21"
+    "hash": "d0b9b0373d9698cd",
+    "lastmod": "2026-12-23"
   },
   "chinese-stroke-order/index.html": {
     "hash": "bdef617c2eafce7c",
@@ -76,8 +76,8 @@
     "lastmod": "2026-12-16"
   },
   "csv-chinese-converter/index.html": {
-    "hash": "cba1ca08f4849a55",
-    "lastmod": "2026-12-21"
+    "hash": "f652199e43e48b64",
+    "lastmod": "2026-12-23"
   },
   "data-sources/index.html": {
     "hash": "81227b3b51b9fa6d",
@@ -100,8 +100,8 @@
     "lastmod": "2026-12-21"
   },
   "en/chinese-japanese-kanji-comparison/index.html": {
-    "hash": "f568fb301cca719e",
-    "lastmod": "2026-12-21"
+    "hash": "4b06e6c0c34f2b78",
+    "lastmod": "2026-12-23"
   },
   "en/chinese-stroke-order/index.html": {
     "hash": "5584d668d9c95db8",
@@ -120,16 +120,16 @@
     "lastmod": "2026-12-16"
   },
   "en/csv-chinese-converter/index.html": {
-    "hash": "f0f5cc716c0c7fa4",
-    "lastmod": "2026-12-21"
+    "hash": "ce9cb1c874a2ff98",
+    "lastmod": "2026-12-23"
   },
   "en/data-sources/index.html": {
     "hash": "6d26582337063c92",
     "lastmod": "2026-12-16"
   },
   "en/excel-chinese-converter/index.html": {
-    "hash": "80bf1ed291f36e64",
-    "lastmod": "2026-12-21"
+    "hash": "b21981b62de5b439",
+    "lastmod": "2026-12-23"
   },
   "en/file-text-converter/index.html": {
     "hash": "f3c8280d3387c47b",
@@ -144,8 +144,8 @@
     "lastmod": "2026-12-21"
   },
   "en/hanzi-tracing-worksheet/index.html": {
-    "hash": "e4c75a8c645f8531",
-    "lastmod": "2026-12-21"
+    "hash": "f403aa8a514d6f9c",
+    "lastmod": "2026-12-23"
   },
   "en/hanzi/ai/index.html": {
     "hash": "9dfe1d838b143d01",
@@ -172,8 +172,8 @@
     "lastmod": "2026-12-21"
   },
   "en/hong-kong-traditional/index.html": {
-    "hash": "ba41e0e052bfaf16",
-    "lastmod": "2026-12-21"
+    "hash": "e8b0d250d117d3d4",
+    "lastmod": "2026-12-23"
   },
   "en/image-redaction/index.html": {
     "hash": "d39f46d54ec293f2",
@@ -188,8 +188,8 @@
     "lastmod": "2026-12-21"
   },
   "en/japanese-characters/index.html": {
-    "hash": "9487bf46ec058d3e",
-    "lastmod": "2026-12-21"
+    "hash": "01afb094d9de784d",
+    "lastmod": "2026-12-23"
   },
   "en/japanese-chinese-kanji-converter/index.html": {
     "hash": "ade734f056749219",
@@ -208,12 +208,12 @@
     "lastmod": "2026-12-21"
   },
   "en/japanese-kanji-to-simplified-chinese/index.html": {
-    "hash": "6014e8a60bd326f1",
-    "lastmod": "2026-12-21"
+    "hash": "033f5baefa418ec1",
+    "lastmod": "2026-12-23"
   },
   "en/japanese-kanji-to-traditional-chinese/index.html": {
-    "hash": "85f9762c59050b05",
-    "lastmod": "2026-12-21"
+    "hash": "b4b2f81ea14d09ff",
+    "lastmod": "2026-12-23"
   },
   "en/japanese-stroke-order/index.html": {
     "hash": "87f6275f6d0fc8a0",
@@ -244,44 +244,44 @@
     "lastmod": "2026-12-21"
   },
   "en/mi-zi-ge-worksheet/index.html": {
-    "hash": "638e3cc21dee5646",
-    "lastmod": "2026-12-21"
+    "hash": "eb535c21d418e4cf",
+    "lastmod": "2026-12-23"
   },
   "en/password-generator/index.html": {
     "hash": "825ffc9c69d77816",
     "lastmod": "2026-11-25"
   },
   "en/pdf-chinese-converter/index.html": {
-    "hash": "4902f3b7af515512",
-    "lastmod": "2026-12-21"
+    "hash": "a2284ffc9b44f7b2",
+    "lastmod": "2026-12-23"
   },
   "en/photo-chinese-character-recognition/index.html": {
     "hash": "47212bac2cb1e8a5",
     "lastmod": "2026-12-21"
   },
   "en/pinyin-hanzi-worksheet/index.html": {
-    "hash": "32bbda38b811c6cf",
-    "lastmod": "2026-12-21"
+    "hash": "3f71df530fc6a34f",
+    "lastmod": "2026-12-23"
   },
   "en/privacy/index.html": {
     "hash": "34107833800540f6",
     "lastmod": "2026-12-16"
   },
   "en/simplified-chinese-to-japanese-kanji/index.html": {
-    "hash": "72589aa16aee2573",
-    "lastmod": "2026-12-21"
+    "hash": "4532da17f92cbc12",
+    "lastmod": "2026-12-23"
   },
   "en/simplified-to-traditional/index.html": {
-    "hash": "a941987f8b95c3f7",
-    "lastmod": "2026-12-21"
+    "hash": "2ac3db42f7922cf2",
+    "lastmod": "2026-12-23"
   },
   "en/stroke-order-worksheet/index.html": {
-    "hash": "a8366a2c151bfc27",
-    "lastmod": "2026-12-21"
+    "hash": "bff7501303895e4e",
+    "lastmod": "2026-12-23"
   },
   "en/taiwan-traditional/index.html": {
-    "hash": "7c28059d26f77f14",
-    "lastmod": "2026-12-21"
+    "hash": "e15c32b2dd743021",
+    "lastmod": "2026-12-23"
   },
   "en/terms/index.html": {
     "hash": "782fadc2eb1a813f",
@@ -292,32 +292,32 @@
     "lastmod": "2026-12-21"
   },
   "en/tian-zi-ge-worksheet/index.html": {
-    "hash": "5bd2b77d998df7ae",
-    "lastmod": "2026-12-21"
+    "hash": "bcfa9743e95dce22",
+    "lastmod": "2026-12-23"
   },
   "en/traditional-chinese-to-japanese-kanji/index.html": {
-    "hash": "7d897b4e4962a7c2",
-    "lastmod": "2026-12-21"
+    "hash": "37d408a7c61e66dd",
+    "lastmod": "2026-12-23"
   },
   "en/traditional-to-simplified/index.html": {
-    "hash": "4a569bc95337773c",
-    "lastmod": "2026-12-21"
+    "hash": "ed3e915d8c41d426",
+    "lastmod": "2026-12-23"
   },
   "en/txt-chinese-converter/index.html": {
     "hash": "ba0853a8818de28f",
     "lastmod": "2026-12-21"
   },
   "en/word-chinese-converter/index.html": {
-    "hash": "f488d36e3cba5ff8",
-    "lastmod": "2026-12-21"
+    "hash": "f663ccf3db66c581",
+    "lastmod": "2026-12-23"
   },
   "en/word-to-txt/index.html": {
     "hash": "227d713008d76389",
     "lastmod": "2026-12-21"
   },
   "excel-chinese-converter/index.html": {
-    "hash": "98dcc417ffc6c7d3",
-    "lastmod": "2026-12-21"
+    "hash": "339ba986a69ef34a",
+    "lastmod": "2026-12-23"
   },
   "file-text-converter/index.html": {
     "hash": "5b7ef37d5b63ba37",
@@ -332,8 +332,8 @@
     "lastmod": "2026-12-21"
   },
   "hanzi-tracing-worksheet/index.html": {
-    "hash": "745a53fe935e4d01",
-    "lastmod": "2026-12-21"
+    "hash": "874aeadf61aa1d50",
+    "lastmod": "2026-12-23"
   },
   "hanzi/ai/index.html": {
     "hash": "0f985364fce25ece",
@@ -360,8 +360,8 @@
     "lastmod": "2026-12-21"
   },
   "hong-kong-traditional/index.html": {
-    "hash": "018b227b43d81b22",
-    "lastmod": "2026-12-21"
+    "hash": "abff25fc5cbb4757",
+    "lastmod": "2026-12-23"
   },
   "image-redaction/index.html": {
     "hash": "40a84bb5d96809b3",
@@ -392,8 +392,8 @@
     "lastmod": "2026-12-21"
   },
   "ja/chinese-japanese-kanji-comparison/index.html": {
-    "hash": "a2baf087407b03dd",
-    "lastmod": "2026-12-21"
+    "hash": "29287eecc8ee0bcc",
+    "lastmod": "2026-12-23"
   },
   "ja/chinese-stroke-order/index.html": {
     "hash": "1b1f6682dc1d72f6",
@@ -412,16 +412,16 @@
     "lastmod": "2026-12-16"
   },
   "ja/csv-chinese-converter/index.html": {
-    "hash": "ff2f64a8df74a5ce",
-    "lastmod": "2026-12-21"
+    "hash": "75c82892a3fd26c7",
+    "lastmod": "2026-12-23"
   },
   "ja/data-sources/index.html": {
     "hash": "81bbba6da1e99514",
     "lastmod": "2026-12-16"
   },
   "ja/excel-chinese-converter/index.html": {
-    "hash": "37e59555f3d4409b",
-    "lastmod": "2026-12-21"
+    "hash": "404cb51a7e2838d1",
+    "lastmod": "2026-12-23"
   },
   "ja/file-text-converter/index.html": {
     "hash": "5fe2c8b08794729b",
@@ -436,8 +436,8 @@
     "lastmod": "2026-12-21"
   },
   "ja/hanzi-tracing-worksheet/index.html": {
-    "hash": "98a4b247b7103c66",
-    "lastmod": "2026-12-21"
+    "hash": "465108d63a867630",
+    "lastmod": "2026-12-23"
   },
   "ja/hanzi/ai/index.html": {
     "hash": "71a7fc197f70ca3b",
@@ -464,8 +464,8 @@
     "lastmod": "2026-12-21"
   },
   "ja/hong-kong-traditional/index.html": {
-    "hash": "6872f960780e142b",
-    "lastmod": "2026-12-21"
+    "hash": "51df540b366b5eae",
+    "lastmod": "2026-12-23"
   },
   "ja/image-redaction/index.html": {
     "hash": "981d8d41ead0164e",
@@ -480,8 +480,8 @@
     "lastmod": "2026-12-21"
   },
   "ja/japanese-characters/index.html": {
-    "hash": "7911a8ab7b81168c",
-    "lastmod": "2026-12-21"
+    "hash": "0d40ca5592e6ef23",
+    "lastmod": "2026-12-23"
   },
   "ja/japanese-chinese-kanji-converter/index.html": {
     "hash": "18a289f5ee7be9c4",
@@ -500,12 +500,12 @@
     "lastmod": "2026-12-21"
   },
   "ja/japanese-kanji-to-simplified-chinese/index.html": {
-    "hash": "b1aaba91da614ebb",
-    "lastmod": "2026-12-21"
+    "hash": "e65f655e42ad0712",
+    "lastmod": "2026-12-23"
   },
   "ja/japanese-kanji-to-traditional-chinese/index.html": {
-    "hash": "66c9ce5b3a462445",
-    "lastmod": "2026-12-21"
+    "hash": "30c6eef53b208031",
+    "lastmod": "2026-12-23"
   },
   "ja/japanese-stroke-order/index.html": {
     "hash": "3fd43ac0c234c31b",
@@ -536,44 +536,44 @@
     "lastmod": "2026-12-21"
   },
   "ja/mi-zi-ge-worksheet/index.html": {
-    "hash": "38401d0a03c25a63",
-    "lastmod": "2026-12-21"
+    "hash": "db6184db13c6be9e",
+    "lastmod": "2026-12-23"
   },
   "ja/password-generator/index.html": {
     "hash": "a57350476c77c7da",
     "lastmod": "2026-11-25"
   },
   "ja/pdf-chinese-converter/index.html": {
-    "hash": "3bbc6024f69be571",
-    "lastmod": "2026-12-21"
+    "hash": "c855af70358cc559",
+    "lastmod": "2026-12-23"
   },
   "ja/photo-chinese-character-recognition/index.html": {
     "hash": "8c344ae56bc759b1",
     "lastmod": "2026-12-21"
   },
   "ja/pinyin-hanzi-worksheet/index.html": {
-    "hash": "0c2b2266a819526d",
-    "lastmod": "2026-12-21"
+    "hash": "a2983acf8edc2d52",
+    "lastmod": "2026-12-23"
   },
   "ja/privacy/index.html": {
     "hash": "5360f1427b1570f6",
     "lastmod": "2026-12-16"
   },
   "ja/simplified-chinese-to-japanese-kanji/index.html": {
-    "hash": "5ea3df56e5b1407e",
-    "lastmod": "2026-12-21"
+    "hash": "090ec2bb53b687c9",
+    "lastmod": "2026-12-23"
   },
   "ja/simplified-to-traditional/index.html": {
-    "hash": "c68698d1aae67c1f",
-    "lastmod": "2026-12-21"
+    "hash": "7dd9b12f11b53c02",
+    "lastmod": "2026-12-23"
   },
   "ja/stroke-order-worksheet/index.html": {
-    "hash": "31c653396466ef53",
-    "lastmod": "2026-12-21"
+    "hash": "0f0746a45e92907d",
+    "lastmod": "2026-12-23"
   },
   "ja/taiwan-traditional/index.html": {
-    "hash": "567cbc8e3dd4030a",
-    "lastmod": "2026-12-21"
+    "hash": "d2f18ef2fee250b1",
+    "lastmod": "2026-12-23"
   },
   "ja/terms/index.html": {
     "hash": "afc8180dc69b8f61",
@@ -584,32 +584,32 @@
     "lastmod": "2026-12-21"
   },
   "ja/tian-zi-ge-worksheet/index.html": {
-    "hash": "4618d0593be342d1",
-    "lastmod": "2026-12-21"
+    "hash": "999ec5d9954e3eca",
+    "lastmod": "2026-12-23"
   },
   "ja/traditional-chinese-to-japanese-kanji/index.html": {
-    "hash": "388b1dc3f8a4e73a",
-    "lastmod": "2026-12-21"
+    "hash": "9784b4d14e47bc69",
+    "lastmod": "2026-12-23"
   },
   "ja/traditional-to-simplified/index.html": {
-    "hash": "8f3c3aa8fe69a549",
-    "lastmod": "2026-12-21"
+    "hash": "e8301aa6bcf877af",
+    "lastmod": "2026-12-23"
   },
   "ja/txt-chinese-converter/index.html": {
     "hash": "d9eab0500bec555f",
     "lastmod": "2026-12-21"
   },
   "ja/word-chinese-converter/index.html": {
-    "hash": "b446202fbdb7f7d8",
-    "lastmod": "2026-12-21"
+    "hash": "f8aad155efd2f952",
+    "lastmod": "2026-12-23"
   },
   "ja/word-to-txt/index.html": {
     "hash": "8201e645cf5fa261",
     "lastmod": "2026-12-21"
   },
   "japanese-characters/index.html": {
-    "hash": "98d661db9b9d8a0b",
-    "lastmod": "2026-12-21"
+    "hash": "3931bad1d1e287db",
+    "lastmod": "2026-12-23"
   },
   "japanese-chinese-kanji-converter/index.html": {
     "hash": "67493f81bce638fa",
@@ -628,12 +628,12 @@
     "lastmod": "2026-12-21"
   },
   "japanese-kanji-to-simplified-chinese/index.html": {
-    "hash": "7695a8288fc3ee73",
-    "lastmod": "2026-12-21"
+    "hash": "04d9429cbdb6c33b",
+    "lastmod": "2026-12-23"
   },
   "japanese-kanji-to-traditional-chinese/index.html": {
-    "hash": "d7f2cc1e23c372ea",
-    "lastmod": "2026-12-21"
+    "hash": "f05d5ac98f7bb858",
+    "lastmod": "2026-12-23"
   },
   "japanese-stroke-order/index.html": {
     "hash": "7b978fe14f7a6e8b",
@@ -664,8 +664,8 @@
     "lastmod": "2026-12-21"
   },
   "ko/chinese-japanese-kanji-comparison/index.html": {
-    "hash": "d09fed8497adb48f",
-    "lastmod": "2026-12-21"
+    "hash": "7077b6ec7f1c9e32",
+    "lastmod": "2026-12-23"
   },
   "ko/chinese-stroke-order/index.html": {
     "hash": "96124b3289647615",
@@ -684,16 +684,16 @@
     "lastmod": "2026-12-16"
   },
   "ko/csv-chinese-converter/index.html": {
-    "hash": "d5595164b2aeaab9",
-    "lastmod": "2026-12-21"
+    "hash": "1bd32359ef9e9be7",
+    "lastmod": "2026-12-23"
   },
   "ko/data-sources/index.html": {
     "hash": "8edc368aca1ab157",
     "lastmod": "2026-12-16"
   },
   "ko/excel-chinese-converter/index.html": {
-    "hash": "b5b35e6f48c1b257",
-    "lastmod": "2026-12-21"
+    "hash": "86cb399f2d5a3ba2",
+    "lastmod": "2026-12-23"
   },
   "ko/file-text-converter/index.html": {
     "hash": "4d40c800bbdae9f3",
@@ -708,8 +708,8 @@
     "lastmod": "2026-12-21"
   },
   "ko/hanzi-tracing-worksheet/index.html": {
-    "hash": "3c9d65de46760c4c",
-    "lastmod": "2026-12-21"
+    "hash": "3403d10088d985f9",
+    "lastmod": "2026-12-23"
   },
   "ko/hanzi/ai/index.html": {
     "hash": "857d4368eb375ff2",
@@ -736,8 +736,8 @@
     "lastmod": "2026-12-21"
   },
   "ko/hong-kong-traditional/index.html": {
-    "hash": "b0046e6e58266405",
-    "lastmod": "2026-12-21"
+    "hash": "2baaba4d64ac556c",
+    "lastmod": "2026-12-23"
   },
   "ko/image-redaction/index.html": {
     "hash": "9a7f9640034b86ba",
@@ -752,8 +752,8 @@
     "lastmod": "2026-12-21"
   },
   "ko/japanese-characters/index.html": {
-    "hash": "2db09a17f66e14d7",
-    "lastmod": "2026-12-21"
+    "hash": "6574d4234a3db82a",
+    "lastmod": "2026-12-23"
   },
   "ko/japanese-chinese-kanji-converter/index.html": {
     "hash": "a7268f004d94a752",
@@ -772,12 +772,12 @@
     "lastmod": "2026-12-21"
   },
   "ko/japanese-kanji-to-simplified-chinese/index.html": {
-    "hash": "2fa39f8817dc8ea3",
-    "lastmod": "2026-12-21"
+    "hash": "5ce3a806d42d6c90",
+    "lastmod": "2026-12-23"
   },
   "ko/japanese-kanji-to-traditional-chinese/index.html": {
-    "hash": "72dc667f9fc96308",
-    "lastmod": "2026-12-21"
+    "hash": "2147b6f0e015e8af",
+    "lastmod": "2026-12-23"
   },
   "ko/japanese-stroke-order/index.html": {
     "hash": "2d7f7d2e93ea5c09",
@@ -808,44 +808,44 @@
     "lastmod": "2026-12-21"
   },
   "ko/mi-zi-ge-worksheet/index.html": {
-    "hash": "1bc401e3af034244",
-    "lastmod": "2026-12-21"
+    "hash": "20b88f6a73aa6870",
+    "lastmod": "2026-12-23"
   },
   "ko/password-generator/index.html": {
     "hash": "7ca0d4d93c6fba23",
     "lastmod": "2026-11-25"
   },
   "ko/pdf-chinese-converter/index.html": {
-    "hash": "8d866a9f939de6d2",
-    "lastmod": "2026-12-21"
+    "hash": "fbcacf6334ba34f1",
+    "lastmod": "2026-12-23"
   },
   "ko/photo-chinese-character-recognition/index.html": {
     "hash": "8f1246b50624dbf9",
     "lastmod": "2026-12-21"
   },
   "ko/pinyin-hanzi-worksheet/index.html": {
-    "hash": "3d8f137a1a1438e7",
-    "lastmod": "2026-12-21"
+    "hash": "05e18a5b3f669056",
+    "lastmod": "2026-12-23"
   },
   "ko/privacy/index.html": {
     "hash": "3f3ffc50ac2101e9",
     "lastmod": "2026-12-16"
   },
   "ko/simplified-chinese-to-japanese-kanji/index.html": {
-    "hash": "648c33a380482611",
-    "lastmod": "2026-12-21"
+    "hash": "4edf42e8d2ab4ebd",
+    "lastmod": "2026-12-23"
   },
   "ko/simplified-to-traditional/index.html": {
-    "hash": "31bc8e22bdedb9b5",
-    "lastmod": "2026-12-21"
+    "hash": "598278834a72115a",
+    "lastmod": "2026-12-23"
   },
   "ko/stroke-order-worksheet/index.html": {
-    "hash": "a91f795e9aab1b2e",
-    "lastmod": "2026-12-21"
+    "hash": "be0d36eb307e5667",
+    "lastmod": "2026-12-23"
   },
   "ko/taiwan-traditional/index.html": {
-    "hash": "ca24ce32a873ea52",
-    "lastmod": "2026-12-21"
+    "hash": "e5c3a6a87591e995",
+    "lastmod": "2026-12-23"
   },
   "ko/terms/index.html": {
     "hash": "cdc564925660d0d4",
@@ -856,24 +856,24 @@
     "lastmod": "2026-12-21"
   },
   "ko/tian-zi-ge-worksheet/index.html": {
-    "hash": "e3460d3b8dc579b7",
-    "lastmod": "2026-12-21"
+    "hash": "d03c3aa78895de53",
+    "lastmod": "2026-12-23"
   },
   "ko/traditional-chinese-to-japanese-kanji/index.html": {
-    "hash": "b6bb1f95ca3a3888",
-    "lastmod": "2026-12-21"
+    "hash": "1ffc02d5eed896e9",
+    "lastmod": "2026-12-23"
   },
   "ko/traditional-to-simplified/index.html": {
-    "hash": "7e919f12d454a9fb",
-    "lastmod": "2026-12-21"
+    "hash": "6eba0649212d025e",
+    "lastmod": "2026-12-23"
   },
   "ko/txt-chinese-converter/index.html": {
     "hash": "66d3ab24cb79eb8a",
     "lastmod": "2026-12-21"
   },
   "ko/word-chinese-converter/index.html": {
-    "hash": "625a45505b201bdc",
-    "lastmod": "2026-12-21"
+    "hash": "9ee2a6e4e63a5fd1",
+    "lastmod": "2026-12-23"
   },
   "ko/word-to-txt/index.html": {
     "hash": "777ed88bf1b22d67",
@@ -896,44 +896,44 @@
     "lastmod": "2026-12-21"
   },
   "mi-zi-ge-worksheet/index.html": {
-    "hash": "ef4797349aca6064",
-    "lastmod": "2026-12-21"
+    "hash": "cf959190c89e93f0",
+    "lastmod": "2026-12-23"
   },
   "password-generator/index.html": {
     "hash": "90333a81ad413bae",
     "lastmod": "2026-11-25"
   },
   "pdf-chinese-converter/index.html": {
-    "hash": "fe2ed3f6f4cec8ef",
-    "lastmod": "2026-12-21"
+    "hash": "d1e1a87529d4aca0",
+    "lastmod": "2026-12-23"
   },
   "photo-chinese-character-recognition/index.html": {
     "hash": "45c19c531b1ba3e5",
     "lastmod": "2026-12-21"
   },
   "pinyin-hanzi-worksheet/index.html": {
-    "hash": "8ea4d307c29693fb",
-    "lastmod": "2026-12-21"
+    "hash": "a36dc35c451778b5",
+    "lastmod": "2026-12-23"
   },
   "privacy/index.html": {
     "hash": "5006455ac91b76bb",
     "lastmod": "2026-12-16"
   },
   "simplified-chinese-to-japanese-kanji/index.html": {
-    "hash": "d734e7c7897de13d",
-    "lastmod": "2026-12-21"
+    "hash": "f008481d35e7df1f",
+    "lastmod": "2026-12-23"
   },
   "simplified-to-traditional/index.html": {
-    "hash": "eedde04e6078832b",
-    "lastmod": "2026-12-21"
+    "hash": "6fdc7110d72db3b5",
+    "lastmod": "2026-12-23"
   },
   "stroke-order-worksheet/index.html": {
-    "hash": "e1d37b7423050f5e",
-    "lastmod": "2026-12-21"
+    "hash": "039533a4992a2bca",
+    "lastmod": "2026-12-23"
   },
   "taiwan-traditional/index.html": {
-    "hash": "53c2895473a2e3da",
-    "lastmod": "2026-12-21"
+    "hash": "b53ba031691acccc",
+    "lastmod": "2026-12-23"
   },
   "terms/index.html": {
     "hash": "39b68fb21e1bc81c",
@@ -944,24 +944,24 @@
     "lastmod": "2026-12-21"
   },
   "tian-zi-ge-worksheet/index.html": {
-    "hash": "5a7f284b0692d0f5",
-    "lastmod": "2026-12-21"
+    "hash": "63de430c038f9afd",
+    "lastmod": "2026-12-23"
   },
   "traditional-chinese-to-japanese-kanji/index.html": {
-    "hash": "5e30c18479ff2f44",
-    "lastmod": "2026-12-21"
+    "hash": "237a10bdd5f34753",
+    "lastmod": "2026-12-23"
   },
   "traditional-to-simplified/index.html": {
-    "hash": "8f18e62a084022e6",
-    "lastmod": "2026-12-21"
+    "hash": "596e70ecababdd79",
+    "lastmod": "2026-12-23"
   },
   "txt-chinese-converter/index.html": {
     "hash": "6e9940bcf5d99952",
     "lastmod": "2026-12-21"
   },
   "word-chinese-converter/index.html": {
-    "hash": "0821f492f432413c",
-    "lastmod": "2026-12-21"
+    "hash": "c0a2277912a92738",
+    "lastmod": "2026-12-23"
   },
   "word-spelling/index.html": {
     "hash": "d038f0756d384cdd",
@@ -988,8 +988,8 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/chinese-japanese-kanji-comparison/index.html": {
-    "hash": "16c74c612764894b",
-    "lastmod": "2026-12-21"
+    "hash": "6a0951cebecbbf62",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/chinese-stroke-order/index.html": {
     "hash": "e84e0647e02c1925",
@@ -1008,16 +1008,16 @@
     "lastmod": "2026-12-16"
   },
   "zh-tw/csv-chinese-converter/index.html": {
-    "hash": "165e878e197608f7",
-    "lastmod": "2026-12-21"
+    "hash": "1fc05973d99c7891",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/data-sources/index.html": {
     "hash": "7abb6cf2a26226c6",
     "lastmod": "2026-12-16"
   },
   "zh-tw/excel-chinese-converter/index.html": {
-    "hash": "b29e2a6f123ca1eb",
-    "lastmod": "2026-12-21"
+    "hash": "104cb68e1c588754",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/file-text-converter/index.html": {
     "hash": "57149f2ff56cb0af",
@@ -1032,8 +1032,8 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/hanzi-tracing-worksheet/index.html": {
-    "hash": "c49de5b2e9cb563f",
-    "lastmod": "2026-12-21"
+    "hash": "c8c25bfc28d0de9e",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/hanzi/ai/index.html": {
     "hash": "40d848ed76354a6e",
@@ -1060,8 +1060,8 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/hong-kong-traditional/index.html": {
-    "hash": "9f7ff01268ce99a0",
-    "lastmod": "2026-12-21"
+    "hash": "87994687c7534194",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/image-redaction/index.html": {
     "hash": "e832be942dcb766d",
@@ -1076,8 +1076,8 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/japanese-characters/index.html": {
-    "hash": "e1c6d3cb06a82358",
-    "lastmod": "2026-12-21"
+    "hash": "4d19b2e00fb29ccd",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/japanese-chinese-kanji-converter/index.html": {
     "hash": "66af63eb30ce1924",
@@ -1096,12 +1096,12 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/japanese-kanji-to-simplified-chinese/index.html": {
-    "hash": "308d19437017fac1",
-    "lastmod": "2026-12-21"
+    "hash": "8e5a0d50d73f06e6",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/japanese-kanji-to-traditional-chinese/index.html": {
-    "hash": "1b86a9bda9737e04",
-    "lastmod": "2026-12-21"
+    "hash": "da1e30248f24b9b8",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/japanese-stroke-order/index.html": {
     "hash": "727d824cbc863350",
@@ -1132,44 +1132,44 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/mi-zi-ge-worksheet/index.html": {
-    "hash": "35cefa0567460881",
-    "lastmod": "2026-12-21"
+    "hash": "df6a9c4bda9b9a16",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/password-generator/index.html": {
     "hash": "2dc53e80862955c9",
     "lastmod": "2026-11-25"
   },
   "zh-tw/pdf-chinese-converter/index.html": {
-    "hash": "0c8d32c9e1523161",
-    "lastmod": "2026-12-21"
+    "hash": "10d560bb1fddaffe",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/photo-chinese-character-recognition/index.html": {
     "hash": "9d683a2b62a2335e",
     "lastmod": "2026-12-21"
   },
   "zh-tw/pinyin-hanzi-worksheet/index.html": {
-    "hash": "95b7cb3a18fffac5",
-    "lastmod": "2026-12-21"
+    "hash": "a107d13184030e38",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/privacy/index.html": {
     "hash": "307388d9aa890f3f",
     "lastmod": "2026-12-16"
   },
   "zh-tw/simplified-chinese-to-japanese-kanji/index.html": {
-    "hash": "f755402993d34c3a",
-    "lastmod": "2026-12-21"
+    "hash": "e3970b2b5d027192",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/simplified-to-traditional/index.html": {
-    "hash": "585a42af88621bb2",
-    "lastmod": "2026-12-21"
+    "hash": "587bac7011f19af7",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/stroke-order-worksheet/index.html": {
-    "hash": "a223e1bede24b320",
-    "lastmod": "2026-12-21"
+    "hash": "d8996219cdc4bf7a",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/taiwan-traditional/index.html": {
-    "hash": "21c6fcb83a100e10",
-    "lastmod": "2026-12-21"
+    "hash": "fe495eeca0ead7fb",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/terms/index.html": {
     "hash": "987706c1de5e9d6e",
@@ -1180,24 +1180,24 @@
     "lastmod": "2026-12-21"
   },
   "zh-tw/tian-zi-ge-worksheet/index.html": {
-    "hash": "7ef4e9d3c03a9ae2",
-    "lastmod": "2026-12-21"
+    "hash": "bc007432e593f1c4",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/traditional-chinese-to-japanese-kanji/index.html": {
-    "hash": "845a6d81f0134978",
-    "lastmod": "2026-12-21"
+    "hash": "0b6ed79878eec2f4",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/traditional-to-simplified/index.html": {
-    "hash": "a1f423060328c98d",
-    "lastmod": "2026-12-21"
+    "hash": "f3638d358f4fe46e",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/txt-chinese-converter/index.html": {
     "hash": "1fb6910115e1ff85",
     "lastmod": "2026-12-21"
   },
   "zh-tw/word-chinese-converter/index.html": {
-    "hash": "2b6bbee813e34f66",
-    "lastmod": "2026-12-21"
+    "hash": "c30027793fcf32d8",
+    "lastmod": "2026-12-23"
   },
   "zh-tw/word-to-txt/index.html": {
     "hash": "d3e49ef701be9d18",
