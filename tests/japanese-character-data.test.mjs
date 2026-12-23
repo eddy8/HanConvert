@@ -32,3 +32,23 @@ test("filters by character, normalized width, or reading", () => {
   assert.ok(filterJapaneseCharacters(halfwidth, "fu").some((entry) => entry.character === "ﾌ"));
   assert.ok(filterJapaneseCharacters(halfwidth, "フ").some((entry) => entry.character === "ﾌ"));
 });
+
+test("symbol search accepts the displayed name and the original search key", () => {
+  const symbol = { character: "ゞ", reading: "voiced-iteration", label: "浊音重复符" };
+  for (const query of ["浊音", "voiced-iteration", "ゞ"]) {
+    assert.deepEqual(filterJapaneseCharacters([symbol], query), [symbol]);
+  }
+});
+
+test("localized character buttons expose readable symbol names in text and accessible labels", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const prefix of ["", "zh-tw/", "en/", "ja/", "ko/"]) {
+    const page = await readFile(new URL("../" + prefix + "japanese-characters/index.html", import.meta.url), "utf8");
+    const symbols = [...page.matchAll(/data-reading="([^"]*-[^"]*)" aria-label="([^"]+)"><span>[^<]+<\/span><small>([^<]+)<\/small>/g)];
+    assert.ok(symbols.length > 0);
+    for (const [, key, accessibleName, label] of symbols) {
+      assert.notEqual(key, label, prefix + key);
+      assert.ok(accessibleName.endsWith(label), prefix + key);
+    }
+  }
+});

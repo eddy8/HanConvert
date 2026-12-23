@@ -325,6 +325,12 @@ function setupCharacterCopy() {
   const resultCount = document.querySelector("#characterResultCount");
   const template = resultCount.dataset.template;
   const recent = [];
+  const entries = buttons.map((button) => ({
+    character: button.dataset.character,
+    reading: button.dataset.reading,
+    label: button.querySelector("small").textContent
+  }));
+
   let activeCategory = "all";
 
   setStatus("idle");
@@ -349,14 +355,11 @@ function setupCharacterCopy() {
   });
 
   function applyFilters() {
-    const searchableEntries = buttons
-      .filter((button) => activeCategory === "all" || button.dataset.category === activeCategory)
-      .map((button) => ({ character: button.dataset.character, reading: button.dataset.reading }));
-    const matches = new Set(filterJapaneseCharacters(searchableEntries, search.value).map((entry) => `${entry.character}\u0000${entry.reading}`));
+    const matches = new Set(filterJapaneseCharacters(entries, search.value));
     let count = 0;
-    buttons.forEach((button) => {
+    buttons.forEach((button, index) => {
       const categoryMatches = activeCategory === "all" || button.dataset.category === activeCategory;
-      const searchMatches = matches.has(`${button.dataset.character}\u0000${button.dataset.reading}`);
+      const searchMatches = matches.has(entries[index]);
       button.hidden = !(categoryMatches && searchMatches);
       if (!button.hidden) count += 1;
     });

@@ -59,7 +59,7 @@ export const JAPANESE_CHARACTER_CATEGORIES = [
 export function filterJapaneseCharacters(entries, queryValue) {
   const query = normalizeSearch(queryValue);
   if (!query) return [...entries];
-  return entries.filter((entry) => normalizeSearch(`${entry.character} ${entry.reading}`).includes(query));
+  return entries.filter((entry) => normalizeSearch(`${entry.character} ${entry.reading} ${entry.label ?? ""}`).includes(query));
 }
 
 function normalizeSearch(value) {

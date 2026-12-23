@@ -162,13 +162,19 @@
   }
 
   function showMirrorBanner() {
+    const insertBanner = (banner) => {
+      const skip = document.querySelector(".skip-nav");
+      if (skip) skip.after(banner);
+      else document.body.prepend(banner);
+    };
+
     const renderBanner = () => {
       if (document.getElementById("mirrorSpeedBanner")) return;
 
       const style = document.createElement("style");
       style.textContent = `
         .mirror-speed-banner {
-          position: fixed;
+          position: absolute;
           top: 0;
           right: 0;
           left: 0;
@@ -178,7 +184,7 @@
           justify-content: center;
           gap: 14px;
           min-height: 46px;
-          padding: 6px 18px;
+          padding: 0 18px;
           border-bottom: 1px solid var(--line);
           background: var(--bg-2);
           color: var(--ink-soft);
@@ -186,30 +192,25 @@
           font-size: 14px;
           line-height: 1.35;
         }
-        .mirror-speed-banner strong {
-          color: var(--ink);
-          font-weight: 600;
-        }
         .mirror-speed-banner a {
           flex: 0 0 auto;
-          min-height: 30px;
-          padding: 6px 12px;
-          border: 1px solid var(--line);
-          border-radius: 8px;
-          background: var(--surface);
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          padding-inline: 6px;
           color: var(--ink);
           font-weight: 600;
-          text-decoration: none;
+          text-underline-offset: 3px;
         }
         .mirror-speed-banner button {
           display: grid;
           flex: 0 0 auto;
-          width: 30px;
-          height: 30px;
+          width: 44px;
+          height: 44px;
           place-items: center;
-          border: 1px solid var(--line);
-          border-radius: 999px;
-          background: var(--bg);
+          border: 0;
+          border-radius: 50%;
+          background: transparent;
           color: var(--ink-soft);
           cursor: pointer;
           font: inherit;
@@ -222,36 +223,47 @@
         @media (max-width: 680px) {
           .mirror-speed-banner {
             gap: 8px;
-            justify-content: flex-start;
-            padding: 6px 12px;
+            justify-content: space-between;
+            padding: 0 8px;
             font-size: 13px;
           }
           .mirror-speed-banner span {
-            flex: 1 1 auto;
+            display: none;
           }
         }
       `;
 
+      const lang = document.documentElement.lang?.toLowerCase();
+      const labels = {
+        "zh-cn": ["访问缓慢？", "访问中国大陆镜像", "关闭镜像提示"],
+        "zh-tw": ["載入緩慢嗎？", "前往中國大陸鏡像站", "關閉鏡像站提示"],
+        en: ["Slow connection?", "Open mainland China mirror", "Dismiss mirror notice"],
+        ja: ["読み込みが遅い場合は", "中国本土向けミラーサイトを開く", "ミラーサイトの案内を閉じる"],
+        ko: ["접속이 느린가요?", "중국 본토용 미러 사이트 열기", "미러 사이트 안내 닫기"]
+      };
+      const [prompt, action, dismiss] = labels[lang === "zh-hant" ? "zh-tw" : lang] || labels[lang?.split("-")[0]] || labels["zh-cn"];
       const banner = document.createElement("div");
       banner.id = "mirrorSpeedBanner";
       banner.className = "mirror-speed-banner";
       banner.setAttribute("role", "region");
-      banner.setAttribute("aria-label", "中国大陆镜像访问提示");
+      banner.setAttribute("aria-label", action);
 
       const message = document.createElement("span");
-      message.innerHTML = "<strong>网站访问慢？</strong> 可以使用中国大陆镜像地址，加载速度更快。";
+      message.textContent = prompt;
 
       const link = document.createElement("a");
       link.href = "https://jf.soushula.com";
-      link.textContent = "访问中国大陆镜像";
+      link.textContent = action;
       link.target = "_blank";
 
       const closeButton = document.createElement("button");
       closeButton.type = "button";
-      closeButton.setAttribute("aria-label", "关闭中国大陆镜像访问提示");
+      closeButton.setAttribute("aria-label", dismiss);
       closeButton.textContent = "×";
+      let observer;
       closeButton.addEventListener("click", () => {
         localStorage.setItem("jianfan-mirror-banner-dismissed", "1");
+        observer?.disconnect();
         banner.remove();
         releaseMirrorBannerSpace();
       });
@@ -259,14 +271,17 @@
       banner.append(message, link, closeButton);
       document.head.append(style);
       // The head script runs before <body> exists; attach to <html> so the banner paints with the first frame.
-      if (document.body) document.body.prepend(banner);
+      if (document.body) insertBanner(banner);
       else document.documentElement.append(banner);
 
       const syncHeight = () => {
         document.documentElement.style.setProperty("--mirror-banner-height", `${banner.offsetHeight}px`);
       };
       syncHeight();
-      if (typeof ResizeObserver === "function") new ResizeObserver(syncHeight).observe(banner);
+      if (typeof ResizeObserver === "function") {
+        observer = new ResizeObserver(syncHeight);
+        observer.observe(banner);
+      }
     };
 
     renderBanner();
@@ -277,7 +292,7 @@
         "DOMContentLoaded",
         () => {
           const banner = document.getElementById("mirrorSpeedBanner");
-          if (banner && document.body && banner.parentNode !== document.body) document.body.prepend(banner);
+          if (banner && document.body) insertBanner(banner);
         },
         { once: true }
       );

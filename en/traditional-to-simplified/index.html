@@ -192,6 +192,39 @@
           </button>
         </div>
 
+        <div class="editor-grid">
+          <section class="text-panel" aria-labelledby="inputTitle">
+            <div class="panel-topline">
+              <h3 id="inputTitle" data-i18n="inputTitle">Original</h3>
+              <span id="inputCount">0</span>
+            </div>
+            <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Paste or type Chinese text here..." aria-labelledby="inputTitle"></textarea>
+            <div class="panel-actions">
+              <button class="text-button" id="sampleButton" type="button" data-i18n="sample">Sample</button>
+              <button class="text-button" id="clearButton" type="button" data-i18n="clear">Clear</button>
+            </div>
+          </section>
+
+          <div class="center-controls" aria-label="Conversion actions" role="group">
+            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="Swap input and result">
+              ⇄
+            </button>
+            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">Convert</button>
+          </div>
+
+          <section class="text-panel result-panel" aria-labelledby="outputTitle">
+            <div class="panel-topline">
+              <h3 id="outputTitle" data-i18n="outputTitle">Result</h3>
+              <span id="outputCount">0</span>
+            </div>
+            <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="Converted text appears here" aria-labelledby="outputTitle"></textarea>
+            <div class="panel-actions">
+              <button class="text-button" id="copyButton" type="button" data-i18n="copy">Copy</button>
+              <button class="text-button" id="downloadButton" type="button" data-i18n="download">Download TXT</button>
+            </div>
+          </section>
+        </div>
+
         <div class="converter-option-grid">
           <details class="advanced-options">
             <summary data-i18n="advancedSummary">More regional and specialist options</summary>
@@ -288,39 +321,6 @@
           </label>
           <p class="file-status" id="fileImportStatus" role="status" aria-live="polite"></p>
         </section>
-
-        <div class="editor-grid">
-          <section class="text-panel" aria-labelledby="inputTitle">
-            <div class="panel-topline">
-              <h3 id="inputTitle" data-i18n="inputTitle">Original</h3>
-              <span id="inputCount">0</span>
-            </div>
-            <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Paste or type Chinese text here..." aria-labelledby="inputTitle"></textarea>
-            <div class="panel-actions">
-              <button class="text-button" id="sampleButton" type="button" data-i18n="sample">Sample</button>
-              <button class="text-button" id="clearButton" type="button" data-i18n="clear">Clear</button>
-            </div>
-          </section>
-
-          <div class="center-controls" aria-label="Conversion actions" role="group">
-            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="Swap input and result">
-              ⇄
-            </button>
-            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">Convert</button>
-          </div>
-
-          <section class="text-panel result-panel" aria-labelledby="outputTitle">
-            <div class="panel-topline">
-              <h3 id="outputTitle" data-i18n="outputTitle">Result</h3>
-              <span id="outputCount">0</span>
-            </div>
-            <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="Converted text appears here" aria-labelledby="outputTitle"></textarea>
-            <div class="panel-actions">
-              <button class="text-button" id="copyButton" type="button" data-i18n="copy">Copy</button>
-              <button class="text-button" id="downloadButton" type="button" data-i18n="download">Download TXT</button>
-            </div>
-          </section>
-        </div>
       </section>
 
       <section class="feature-band" aria-labelledby="featureTitle">

@@ -22,11 +22,11 @@ const parentMarkerPattern = /\s*<!-- scenario-pseo-links:start -->[\s\S]*?<!-- s
 const lastModified = "2026-08-27";
 
 const categoryLabels = Object.freeze({
-  "zh-CN": Object.freeze({ file: "文件处理", kanji: "中日字形转换", worksheet: "练习纸制作", specific: "场景要点" }),
-  "zh-TW": Object.freeze({ file: "檔案處理", kanji: "日中字形轉換", worksheet: "練習紙製作", specific: "情境重點" }),
-  en: Object.freeze({ file: "File processing", kanji: "Chinese-Japanese glyph conversion", worksheet: "Worksheet creation", specific: "Task-specific guidance" }),
-  ja: Object.freeze({ file: "ファイル処理", kanji: "日中漢字の字形変換", worksheet: "練習プリント作成", specific: "用途別のポイント" }),
-  ko: Object.freeze({ file: "파일 처리", kanji: "일본·중국 한자 변환", worksheet: "연습지 만들기", specific: "작업별 핵심 안내" })
+  "zh-CN": Object.freeze({ file: "文件处理", kanji: "中日字形转换", worksheet: "练习纸制作", usage: "适用情况", limits: "注意事项", specific: "场景要点" }),
+  "zh-TW": Object.freeze({ file: "檔案處理", kanji: "日中字形轉換", worksheet: "練習紙製作", usage: "適用情境", limits: "注意事項", specific: "情境重點" }),
+  en: Object.freeze({ file: "File processing", kanji: "Chinese-Japanese glyph conversion", worksheet: "Worksheet creation", usage: "When to use it", limits: "What to watch for", specific: "Task-specific guidance" }),
+  ja: Object.freeze({ file: "ファイル処理", kanji: "日中漢字の字形変換", worksheet: "練習プリント作成", usage: "用途と特徴", limits: "注意点", specific: "用途別のポイント" }),
+  ko: Object.freeze({ file: "파일 처리", kanji: "일본·중국 한자 변환", worksheet: "연습지 만들기", usage: "활용 방법", limits: "유의 사항", specific: "작업별 핵심 안내" })
 });
 
 function escapeHtml(value) {
@@ -146,6 +146,12 @@ function buildPage(locale, scenario) {
   const metadata = SCENARIO_LOCALES[locale];
   const ui = SCENARIO_UI[locale];
   const page = scenario.localized[locale];
+  const labels = categoryLabels[locale];
+  const preserveTxt = scenario.slug === "txt-chinese-converter";
+  const usage = [preserveTxt ? page.name : labels.usage, page.specific];
+  const local = [ui.localTitle, ui.localBody];
+  const limits = [preserveTxt ? ui.boundaryTitle : labels.limits, page.limit];
+  const facts = preserveTxt ? [usage, local, limits] : [limits, usage, local];
   const canonical = canonicalUrl(locale, scenario.slug);
   const parentRoute = `/${metadata.prefix}${SCENARIO_CATEGORY_PARENTS[scenario.category]}/`;
   const faqs = faqItems(locale, scenario);
@@ -193,9 +199,7 @@ ${alternates(scenario.slug)}
       <section class="scenario-guide" id="scenarioGuide" aria-labelledby="scenarioGuideTitle">
         <div class="section-heading"><p class="section-kicker">${categoryLabels[locale].specific}</p><h2 id="scenarioGuideTitle">${ui.overview}</h2></div>
         <div class="scenario-fact-grid">
-          <article><h3>${escapeHtml(page.name)}</h3><p>${escapeHtml(page.specific)}</p></article>
-          <article><h3>${ui.localTitle}</h3><p>${ui.localBody}</p></article>
-          <article><h3>${ui.boundaryTitle}</h3><p>${escapeHtml(page.limit)}</p></article>
+${facts.map(([heading, text]) => `          <article><h3>${escapeHtml(heading)}</h3><p>${escapeHtml(text)}</p></article>`).join("\n")}
         </div>
         <a class="scenario-tool-banner" href="${toolLink}"><span>${escapeHtml(page.name)}</span><strong>${ui.openTool} →</strong></a>
       </section>
