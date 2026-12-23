@@ -7,6 +7,15 @@
 - Desktop browsers are the primary usage environment, but every public page must remain usable on mobile.
 - Prefer client-side processing. Clearly disclose any feature that sends data to a remote API.
 
+## Site Design
+
+- Before creating or changing any page, component, or visual style, read [DESIGN.md](./DESIGN.md). Use it as the default visual specification for JianFan across all five locales, including shared navigation, tool panels, article pages, and footers.
+- Apply the warm cream surfaces, coral primary actions, serif display headings, and sans-serif interface typography through the shared variables and components in `styles.css`. Reuse existing theme and locale-specific font choices. After editing the stylesheet, run `node scripts/minify-static-assets.mjs`.
+- Keep JianFan's logo and identity. Adapt the reference's marketing examples to the actual tool or reading task. Preserve compact workspaces, accessible contrast, legible CJK characters, and usable mobile controls. Keep the primary tool visible on the first desktop screen.
+- To avoid a generic AI-generated look, review every UI change against [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) and its [web-applicable Quick Reference](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/quick-reference.md). Keep `DESIGN.md` as the visual baseline. Use typography, spacing, and contrast to clarify the task. Avoid redundant eyebrow labels, numbered marketing cards, and purely decorative effects. Preserve meaningful step numbers and interaction feedback.
+- For visual changes, preserve localized copy, TDK, structured data, and functional labels unless the task explicitly includes content changes. Check the result in both themes and at desktop and mobile widths.
+- The local reference is an unmodified snapshot of [VoltAgent's Claude design analysis](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/claude/DESIGN.md) under the [MIT license](./DESIGN.LICENSE). Keep JianFan-specific adaptations here. Review upstream changes before updating the snapshot.
+
 ## Localization
 
 - Write the initial visible copy and SEO content directly into every localized static `index.html` file. Do not rely on JavaScript to translate or replace it after page load.
