@@ -831,7 +831,15 @@
     }
   }
 
+  const preferences = document.querySelector(".formatter-preferences");
+  const selection = document.getElementById("formatterSelection");
+  function summarizeOptions() {
+    const count = Array.from(elements.optionInputs).filter(input => input.checked && !input.disabled).length;
+    selection.textContent = [elements.lineMode.selectedOptions[0].textContent, "+" + formatNumber(count)].join(" · ");
+  }
+
   loadOptions();
+  preferences.open = window.matchMedia("(min-width: 1024px)").matches;
   try {
     if (localStorage.getItem(viewKey) === "result") preferredView = "result";
   } catch {
@@ -840,6 +848,7 @@
   elements.viewResult.addEventListener("click", () => chooseView("result"));
   elements.viewDiff.addEventListener("click", () => chooseView("diff"));
   syncHyphenationState();
+  summarizeOptions();
   renderCounts();
   elements.format.addEventListener("click", runFormatter);
   elements.sample.addEventListener("click", () => {
@@ -871,6 +880,7 @@
   });
   const onOptionChange = () => {
     syncHyphenationState();
+    summarizeOptions();
     saveOptions();
     if (elements.input.value) scheduleFormatter(0);
   };

@@ -52,7 +52,7 @@ export function buildDirectory(locale, currentSlug, indent) {
   ].join("\n"));
   return [
     `${indent}${directoryMarkerStart}`,
-    `${indent}<nav class="site-directory" aria-label="${content.label}">`,
+    `${indent}<nav class="site-directory" id="tool-directory" aria-label="${content.label}">`,
     ...groups,
     `${indent}</nav>`,
     `${indent}${directoryMarkerEnd}`
@@ -88,8 +88,11 @@ export function applyDirectory(source, relativePath) {
   const { locale, isHome } = pageContext(relativePath);
   let html = applyFooter(source, relativePath);
   if (html === null) return null;
-  html = html.replace(/<header class="site-header"[^>]*>[\s\S]*?<\/header>/u,
-    header => header.replace(/<span class="brand-mark"[^>]*>[\s\S]*?<\/span>/u, brandMark));
+  const { label, search, close, empty } = directoryLocales[locale];
+  const shortcut = `<a class="tool-index" href="#tool-directory" data-search="${search}" data-close="${close}" data-empty="${empty}">${label}</a>`;
+  html = html.replace(/<header class="site-header"[^>]*>[\s\S]*?<\/header>/u, header => header
+    .replace(/<span class="brand-mark"[^>]*>[\s\S]*?<\/span>/u, brandMark)
+    .replace(/(<a class="brand"[^>]*>[\s\S]*?<\/a>)(?:<a class="tool-index"[^>]*>.*?<\/a>)?/u, (_, brand) => brand + shortcut));
   // Home shortcuts point to the same directory as every other page.
   const anchor = /(\n[ \t]*<\/section>\n)(\n[ \t]*<section class="feature-band")/;
   html = html.replace(/<main\b[\s\S]*?<\/main>/u, main => main.replace(blockPattern, ""));

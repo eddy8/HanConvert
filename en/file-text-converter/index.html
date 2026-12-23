@@ -82,7 +82,7 @@
       <a class="brand" id="homeBrand" href="/en/" aria-label="JianFan.app">
         <span class="brand-mark" aria-hidden="true">漢</span>
         <span class="brand-text">JianFan.app</span>
-      </a>
+      </a><a class="tool-index" href="#tool-directory" data-search="Search tools" data-close="Close" data-empty="No tools found. Try a different term.">All tools</a>
 
       <nav class="top-actions" aria-label="Primary navigation">
         <a class="nav-link" id="homeLink" href="/en/" data-i18n="homeLink">Home</a>
@@ -124,7 +124,7 @@
           </div>
           <div class="status-pill" id="engineStatus" role="status" aria-live="polite">
             <span class="status-dot"></span>
-            <span data-i18n="statusIdle">Ready to load converter</span>
+            <span data-i18n="statusIdle">Waiting for text</span>
           </div>
         </div>
 
@@ -249,26 +249,27 @@
             <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="Paste or type Chinese text here..." aria-labelledby="inputTitle"></textarea>
             <div class="panel-actions">
               <button class="text-button" id="sampleButton" type="button" data-i18n="sample">Sample</button>
-              <button class="text-button" id="clearButton" type="button" data-i18n="clear">Clear</button>
+              <button class="text-button" id="clearButton" type="button" disabled data-i18n="clear">Clear</button>
             </div>
           </section>
 
           <div class="center-controls" aria-label="Conversion actions" role="group">
-            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="Swap input and result">
+            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel,title:swapLabel" aria-label="Swap input and result" title="Swap input and result">
               ⇄
             </button>
-            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">Convert</button>
+            <button class="primary-action" id="convertButton" type="button" disabled data-i18n="convert">Convert</button>
           </div>
 
           <section class="text-panel result-panel" aria-labelledby="outputTitle">
             <div class="panel-topline">
               <h3 id="outputTitle" data-i18n="outputTitle">Result</h3>
               <span id="outputCount">0</span>
+              <button class="text-button" id="copyButton" type="button" disabled data-i18n="copy">Copy</button>
             </div>
             <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="Converted text appears here" aria-labelledby="outputTitle"></textarea>
             <div class="panel-actions">
-              <button class="text-button" id="copyButton" type="button" data-i18n="copy">Copy</button>
-              <button class="text-button" id="downloadButton" type="button" data-i18n="download">Download TXT</button>
+              <span id="resultFeedback"></span>
+              <button class="text-button" id="downloadButton" type="button" disabled data-i18n="download">Download TXT</button>
             </div>
           </section>
         </div>
@@ -372,7 +373,7 @@
         <a class="footer-top" href="#top">Back to top<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="All tools">
+      <nav class="site-directory" id="tool-directory" aria-label="All tools">
         <div class="site-directory-group">
           <p class="site-directory-title">Chinese converter</p>
           <ul>

@@ -176,7 +176,7 @@
   <body data-tool-page="chinese-to-zhuyin" data-page-slug="chinese-to-zhuyin" data-locale="zh-TW">
     <script type="application/json" id="zhuyinMessages">{"idle":"等待輸入國字或拼音","ready":"注音轉換完成","readyAdjusted":"注音轉換完成，{count} 個字已依臺灣讀音標注","pinyinReady":"已把拼音轉成注音","copied":"已複製結果","copyFailed":"無法自動複製，請手動複製","error":"注音元件載入失敗，請重新整理頁面","tooLong":"文字不能超過 {limit} 個字元","downloaded":"注音圖片已下載","previewEmpty":"輸入國字後，這裡會顯示注音在字右側的排版。","pinyinPreview":"輸入的是拼音，已在右側輸出注音文字；輸入國字才會顯示排版預覽。","mainlandTag":"大陸讀音"}</script>
     <a class="skip-nav" href="#main">跳到主要內容</a>
-    <header class="site-header" aria-label="網站頁首"><a class="brand" href="/zh-tw/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><nav class="top-actions" aria-label="主要導覽"><a class="nav-link" href="/zh-tw/">網站首頁</a><label class="language-picker"><span>介面語言</span><select id="localeSelect" aria-label="介面語言"><option value="zh-CN">简体中文</option><option value="zh-TW" selected>繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav></header>
+    <header class="site-header" aria-label="網站頁首"><a class="brand" href="/zh-tw/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><a class="tool-index" href="#tool-directory" data-search="搜尋工具" data-close="關閉" data-empty="找不到符合的工具，請換個關鍵字。">全部工具</a><nav class="top-actions" aria-label="主要導覽"><a class="nav-link" href="/zh-tw/">網站首頁</a><label class="language-picker"><span>介面語言</span><select id="localeSelect" aria-label="介面語言"><option value="zh-CN">简体中文</option><option value="zh-TW" selected>繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav></header>
     <main id="main">
       <section class="tool-hero" aria-labelledby="pageTitle"><div><p class="section-kicker">國字注音 · 教育部國語讀音 · 破音字</p><h1 id="pageTitle">國字注音產生器：漢字轉注音符號</h1><p class="lede">貼上國字、詞語或整篇文章，即時產生注音符號，並以課本常見的「注音在字右側」排版預覽。可切換臺灣國語或大陸普通話讀音，點選任一字修改破音字。</p></div><div class="tool-hero-glyphs zhuyin-hero-glyphs" aria-hidden="true"><span>ㄅ</span><span>ㄆ</span><span>ㄇ</span></div></section>
       <section class="standalone-tool pinyin-tool zhuyin-tool" aria-labelledby="zhuyinToolTitle">
@@ -205,7 +205,7 @@
         <a class="footer-top" href="#top">回到頂端<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="全部工具">
+      <nav class="site-directory" id="tool-directory" aria-label="全部工具">
         <div class="site-directory-group">
           <p class="site-directory-title">簡繁轉換</p>
           <ul>

@@ -191,7 +191,7 @@
     <script type="application/json" id="photoOcrMessages">{"waiting":"画像を選択してください","processingImage":"画像をトリミング・圧縮しています","imageReady":"画像の準備ができました","compressionFailed":"処理後の画像が2 MBを超えています。撮り直すか、別の画像を選んでください","emptyImage":"画像が空です。別の画像を選んでください","sourceTooLarge":"元画像は24 MB以下にしてください","unsupportedImage":"PNG、JPEG、WebP、HEIC、HEIF画像を使用してください","imageSelected":"画像を選択しました","emptyPreviewTitle":"撮影または画像を選択","emptyPreviewBody":"カメラ、写真ライブラリ、パソコンの画像に対応","uploading":"画像を送信して認識しています","recognizing":"画像の漢字を認識しています…","recognizedCharacter":"「{character}」と認識しました","recognizedText":"中国語テキストを認識しました","noText":"利用できる漢字テキストが返されませんでした","timeout":"認識がタイムアウトしました。通信を確認してもう一度お試しください","networkError":"認識サービスに接続できません。通信を確認してもう一度お試しください","authError":"認識サービスの認証に失敗しました","uploadTooLarge":"処理後の画像が2 MBを超えています。撮り直すか、別の画像を選んでください","rateLimited":"認識回数が上限に達しました。しばらくしてからもう一度お試しください","serviceUnavailable":"認識サービスを一時的に利用できません。後でもう一度お試しください","resultEmpty":"画像を選び、「画像の漢字を認識」を押してください。","resultSummary":"漢字を {count} 文字認識しました","selectCharacter":"漢字「{character}」を調べる","copiedText":"認識結果をコピーしました","copiedCharacter":"「{character}」をコピーしました","copiedPinyin":"ピンインをコピーしました","speaking":"読み上げ中","speechFinished":"読み上げが終わりました","speechStopped":"読み上げを停止しました","speechUnavailable":"このブラウザーまたは端末で使える中国語の音声がありません","stopSpeaking":"読み上げを停止","copyFailed":"自動コピーに失敗しました。文字を選択してコピーしてください","recognitionFailed":"認識に失敗しました"}</script>
     <a class="skip-nav" href="#main">メインコンテンツへ移動</a>
     <header class="site-header" aria-label="サイトヘッダー">
-      <a class="brand" href="/ja/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a>
+      <a class="brand" href="/ja/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><a class="tool-index" href="#tool-directory" data-search="ツールを検索" data-close="閉じる" data-empty="該当するツールがありません。別のキーワードをお試しください。">ツール一覧</a>
       <nav class="top-actions" aria-label="メインナビゲーション"><a class="nav-link" href="/ja/">ホーム</a><label class="language-picker"><span>表示言語</span><select id="localeSelect" aria-label="表示言語"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja" selected>日本語</option><option value="ko">한국어</option></select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav>
     </header>
 
@@ -240,7 +240,7 @@
         <a class="footer-top" href="#top">ページ上部へ<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="ツール一覧">
+      <nav class="site-directory" id="tool-directory" aria-label="ツール一覧">
         <div class="site-directory-group">
           <p class="site-directory-title">簡体字・繁体字</p>
           <ul>

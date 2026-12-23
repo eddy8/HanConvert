@@ -199,7 +199,7 @@
     <script type="application/json" id="photoOcrMessages">{"waiting":"Waiting for an image","processingImage":"Cropping and compressing the image","imageReady":"Image ready for recognition","compressionFailed":"The processed image is larger than 2 MB. Take another photo or choose a different image","emptyImage":"The image is empty. Choose another file","sourceTooLarge":"The original image must be 24 MB or smaller","unsupportedImage":"Use a PNG, JPEG, WebP, HEIC or HEIF image","imageSelected":"Image selected","emptyPreviewTitle":"Take or choose a photo","emptyPreviewBody":"Use the camera, photo library or a desktop image","uploading":"Uploading and recognizing the image","recognizing":"Recognizing Chinese characters…","recognizedCharacter":"Recognized as “{character}”","recognizedText":"Chinese text recognized","noText":"No usable Chinese text was returned","timeout":"Recognition timed out. Check your connection and try again","networkError":"Could not reach the recognition service. Check your connection and try again","authError":"Recognition service authorization failed","uploadTooLarge":"The processed image is larger than 2 MB. Take another photo or choose a different image","rateLimited":"Too many recognition requests. Try again later","serviceUnavailable":"Recognition is temporarily unavailable. Try again later","resultEmpty":"Choose an image, then select “Recognize Chinese characters”.","resultSummary":"{count} Chinese characters recognized","selectCharacter":"Look up Chinese character {character}","copiedText":"Extracted text copied","copiedCharacter":"Copied “{character}”","copiedPinyin":"Pinyin copied","speaking":"Reading aloud","speechFinished":"Finished reading","speechStopped":"Reading stopped","speechUnavailable":"No Chinese voice is available in this browser or device","stopSpeaking":"Stop reading","copyFailed":"Automatic copy failed. Select and copy the text directly","recognitionFailed":"Recognition failed"}</script>
     <a class="skip-nav" href="#main">Skip to main content</a>
     <header class="site-header" aria-label="Site header">
-      <a class="brand" href="/en/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a>
+      <a class="brand" href="/en/" aria-label="JianFan.app"><span class="brand-mark" aria-hidden="true">漢</span><span>JianFan.app</span></a><a class="tool-index" href="#tool-directory" data-search="Search tools" data-close="Close" data-empty="No tools found. Try a different term.">All tools</a>
       <nav class="top-actions" aria-label="Primary navigation"><a class="nav-link" href="/en/">Home</a><label class="language-picker"><span>Language</span><select id="localeSelect" aria-label="Language"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en" selected>English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"></button></nav>
     </header>
 
@@ -248,7 +248,7 @@
         <a class="footer-top" href="#top">Back to top<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="All tools">
+      <nav class="site-directory" id="tool-directory" aria-label="All tools">
         <div class="site-directory-group">
           <p class="site-directory-title">Chinese converter</p>
           <ul>

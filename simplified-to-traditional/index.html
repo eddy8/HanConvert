@@ -131,7 +131,7 @@
       <a class="brand" id="homeBrand" href="/" aria-label="JianFan.app">
         <span class="brand-mark" aria-hidden="true">漢</span>
         <span class="brand-text">JianFan.app</span>
-      </a>
+      </a><a class="tool-index" href="#tool-directory" data-search="搜索工具" data-close="关闭" data-empty="没有匹配的工具，请换个关键词。">全部工具</a>
 
       <nav class="top-actions" aria-label="主要导航">
         <a class="nav-link" id="homeLink" href="/" data-i18n="homeLink">网站首页</a>
@@ -173,7 +173,7 @@
           </div>
           <div class="status-pill" id="engineStatus" role="status" aria-live="polite">
             <span class="status-dot"></span>
-            <span data-i18n="statusIdle">准备加载转换引擎</span>
+            <span data-i18n="statusIdle">等待输入</span>
           </div>
         </div>
 
@@ -201,26 +201,27 @@
             <textarea id="inputText" spellcheck="false" data-i18n-attr="placeholder:inputPlaceholder" placeholder="在这里粘贴或输入需要转换的中文..." aria-labelledby="inputTitle"></textarea>
             <div class="panel-actions">
               <button class="text-button" id="sampleButton" type="button" data-i18n="sample">示例</button>
-              <button class="text-button" id="clearButton" type="button" data-i18n="clear">清空</button>
+              <button class="text-button" id="clearButton" type="button" disabled data-i18n="clear">清空</button>
             </div>
           </section>
 
           <div class="center-controls" aria-label="转换操作" role="group">
-            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel" title="Swap" aria-label="交换输入和结果">
+            <button class="icon-button" id="swapButton" type="button" data-i18n-attr="aria-label:swapLabel,title:swapLabel" aria-label="交换输入和结果" title="交换输入和结果">
               ⇄
             </button>
-            <button class="primary-action" id="convertButton" type="button" data-i18n="convert">转换</button>
+            <button class="primary-action" id="convertButton" type="button" disabled data-i18n="convert">转换</button>
           </div>
 
           <section class="text-panel result-panel" aria-labelledby="outputTitle">
             <div class="panel-topline">
               <h3 id="outputTitle" data-i18n="outputTitle">结果</h3>
               <span id="outputCount">0</span>
+              <button class="text-button" id="copyButton" type="button" disabled data-i18n="copy">复制</button>
             </div>
             <textarea id="outputText" readonly spellcheck="false" data-i18n-attr="placeholder:outputPlaceholder" placeholder="转换后的文本会显示在这里" aria-labelledby="outputTitle"></textarea>
             <div class="panel-actions">
-              <button class="text-button" id="copyButton" type="button" data-i18n="copy">复制</button>
-              <button class="text-button" id="downloadButton" type="button" data-i18n="download">下载 TXT</button>
+              <span id="resultFeedback"></span>
+              <button class="text-button" id="downloadButton" type="button" disabled data-i18n="download">下载 TXT</button>
             </div>
           </section>
         </div>
@@ -430,7 +431,7 @@
         <a class="footer-top" href="#top">返回顶部<span aria-hidden="true">↑</span></a>
       </div>
       <!-- site-tool-directory:start -->
-      <nav class="site-directory" aria-label="全部工具">
+      <nav class="site-directory" id="tool-directory" aria-label="全部工具">
         <div class="site-directory-group">
           <p class="site-directory-title">简繁转换</p>
           <ul>

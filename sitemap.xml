@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jianfan.app/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/" />
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/" />
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/" />
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/" />
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/" />
@@ -307,7 +307,7 @@
 
   <url>
     <loc>https://jianfan.app/file-text-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/file-text-converter/" />
@@ -319,7 +319,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/file-text-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/file-text-converter/" />
@@ -331,7 +331,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/file-text-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/file-text-converter/" />
@@ -343,7 +343,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/file-text-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/file-text-converter/" />
@@ -355,7 +355,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/file-text-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/file-text-converter/" />
@@ -368,7 +368,7 @@
 
   <url>
     <loc>https://jianfan.app/japanese-kanji-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/japanese-kanji-converter/" />
@@ -380,7 +380,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/japanese-kanji-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/japanese-kanji-converter/" />
@@ -392,7 +392,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/japanese-kanji-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/japanese-kanji-converter/" />
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/japanese-kanji-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/japanese-kanji-converter/" />
@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/japanese-kanji-converter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/japanese-kanji-converter/" />
@@ -3223,7 +3223,7 @@
   <!-- text-formatter-tool:start -->
   <url>
     <loc>https://jianfan.app/text-formatter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/text-formatter/" />
@@ -3235,7 +3235,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/zh-tw/text-formatter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/text-formatter/" />
@@ -3247,7 +3247,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/en/text-formatter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/text-formatter/" />
@@ -3259,7 +3259,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ja/text-formatter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/text-formatter/" />
@@ -3271,7 +3271,7 @@
   </url>
   <url>
     <loc>https://jianfan.app/ko/text-formatter/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jianfan.app/text-formatter/" />
