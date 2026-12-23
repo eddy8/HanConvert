@@ -363,6 +363,27 @@
           <a href="#tools-5">텍스트 도구</a>
         </nav>
       </section>
+      <section class="usage-example" aria-labelledby="usageTitle">
+        <div>
+          <h2 id="usageTitle">대만식 글자와 어휘의 차이</h2>
+          <p>글자만 바꾸면 ‘软件’는 ‘軟件’이 됩니다. 대만에서 흔히 쓰는 ‘軟體’로 바꾸려면 어휘도 함께 변환하세요.</p>
+          <div class="usage-actions">
+            <button type="button" data-usage="s2tw" aria-describedby="usageHint">대만식 글자로 변환</button>
+            <button type="button" data-usage="s2twp" aria-describedby="usageHint">대만식 어휘도 변환</button>
+          </div>
+          <p id="usageHint">위에 입력한 글을 변환합니다. 입력란이 비어 있으면 표에 있는 다섯 단어로 보여 드립니다.</p>
+        </div>
+        <table aria-labelledby="usageTitle">
+          <thead><tr><th scope="col">간체자</th><th scope="col">글자만 변환</th><th scope="col">대만식 표현</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" lang="zh-Hans">软件</th><td lang="zh-Hant">軟件</td><td lang="zh-Hant">軟體</td></tr>
+            <tr><th scope="row" lang="zh-Hans">鼠标</th><td lang="zh-Hant">鼠標</td><td lang="zh-Hant">滑鼠</td></tr>
+            <tr><th scope="row" lang="zh-Hans">视频</th><td lang="zh-Hant">視頻</td><td lang="zh-Hant">影片</td></tr>
+            <tr><th scope="row" lang="zh-Hans">打印机</th><td lang="zh-Hant">打印機</td><td lang="zh-Hant">印表機</td></tr>
+            <tr><th scope="row" lang="zh-Hans">文件夹</th><td lang="zh-Hant">文件夾</td><td lang="zh-Hant">資料夾</td></tr>
+          </tbody>
+        </table>
+      </section>
       <!-- site-tool-directory:end -->
 
       <section class="feature-band" aria-labelledby="featureTitle">
@@ -544,6 +565,13 @@
         </div>
       </nav>
       <!-- site-tool-directory:end -->
+      <nav class="footer-languages" aria-label="인터페이스 언어">
+        <a href="/" lang="zh-Hans">简体中文</a>
+        <a href="/zh-tw/" lang="zh-Hant">繁體中文</a>
+        <a href="/en/" lang="en">English</a>
+        <a href="/ja/" lang="ja">日本語</a>
+        <a href="/ko/" lang="ko" aria-current="page">한국어</a>
+      </nav>
       <nav class="footer-links" aria-label="바닥글">
         <a href="/ko/about/">소개</a>
         <a href="/ko/contact/">문의</a>

@@ -24,6 +24,25 @@ const footerCopy = {
   ko: ["중국어·일본어·한국어 문자 도구", "맨 위로"]
 };
 
+const languages = {
+  "zh-CN": ["zh-Hans", "简体中文"], "zh-TW": ["zh-Hant", "繁體中文"],
+  en: ["en", "English"], ja: ["ja", "日本語"], ko: ["ko", "한국어"]
+};
+
+function languageLinks(locale, slug) {
+  // The blog and error page have no translated counterparts.
+  if (slug === "404" || slug === "blog" || slug.startsWith("blog/")) return "";
+  const path = slug ? slug + "/" : "";
+  const links = Object.entries(languages).map(([key, [lang, name]]) => {
+    const current = key === locale ? ' aria-current="page"' : "";
+    return `        <a href="/${directoryLocales[key].prefix}${path}" lang="${lang}"${current}>${name}</a>`;
+  });
+  return `
+      <nav class="footer-languages" aria-label="${accessibilityLabels[locale].language}">
+${links.join("\n")}
+      </nav>`;
+}
+
 export function siteFooter(locale, currentSlug, directory) {
   const prefix = directoryLocales[locale].prefix;
   const [description, top] = footerCopy[locale];
@@ -41,7 +60,7 @@ export function siteFooter(locale, currentSlug, directory) {
         <p>${description}</p>
         <a class="footer-top" href="#top">${top}<span aria-hidden="true">↑</span></a>
       </div>
-${directory}
+${directory}${languageLinks(locale, currentSlug)}
       <nav class="footer-links" aria-label="${accessibilityLabels[locale].footer}">
 ${links.join("\n")}
       </nav>
