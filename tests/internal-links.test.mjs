@@ -85,12 +85,28 @@ function collectFirstPartyUrls(value, output) {
 }
 
 test("essential site icon assets exist", async () => {
-  const iconPaths = ["favicon.svg", "favicon.ico", "apple-touch-icon.png"];
+  const iconPaths = ["favicon.svg", "favicon.ico", "apple-touch-icon.svg", "apple-touch-icon.png"];
   await Promise.all(iconPaths.map((iconPath) => access(path.join(projectRoot, iconPath))));
 
   const ico = await readFile(path.join(projectRoot, "favicon.ico"));
-  assert.deepEqual([...ico.subarray(0, 6)], [0, 0, 1, 0, 1, 0]);
-  assert.equal(ico.subarray(22, 30).toString("hex"), "89504e470d0a1a0a");
+  const sizes = [16, 32, 48, 64];
+  assert.deepEqual([...ico.subarray(0, 6)], [0, 0, 1, 0, sizes.length, 0]);
+  function checkPng(png, size) {
+    assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+    assert.equal(png.subarray(-8, -4).toString("ascii"), "IEND");
+  }
+  for (const [index, size] of sizes.entries()) {
+    const entry = 6 + index * 16;
+    assert.equal(ico[entry], size);
+    assert.equal(ico[entry + 1], size);
+    const length = ico.readUInt32LE(entry + 8);
+    const offset = ico.readUInt32LE(entry + 12);
+    assert.ok(offset + length <= ico.length);
+    checkPng(ico.subarray(offset, offset + length), size);
+  }
+  checkPng(await readFile(path.join(projectRoot, "apple-touch-icon.png")), 180);
 });
 
 test("every static internal link and asset target exists", async () => {

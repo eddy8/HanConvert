@@ -163,7 +163,11 @@ export function localizeConverterHtml(source, relativePath, data) {
     /<([a-z][\w-]*)([^>]*\bdata-i18n="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/gi,
     (_, tag, attributes, key) => {
       if (!(key in dictionary)) throw new Error(`${relativePath}: missing translation key ${key}`);
-      return `<${tag}${attributes}>${escapeText(dictionary[key])}</${tag}>`;
+      let content = escapeText(dictionary[key]);
+      if (!slug && tag === "h1" && key === "title" && locale.startsWith("zh")) {
+        content = content.replace(/：(.+)$/, '<span class="title-directions"><span>：</span>$1</span>');
+      }
+      return `<${tag}${attributes}>${content}</${tag}>`;
     }
   );
 

@@ -1,26 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="JianFan.app">
-  <defs>
-    <linearGradient id="bg" x1="18" y1="14" x2="164" y2="170" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#12352c"/>
-      <stop offset="0.54" stop-color="#07120f"/>
-      <stop offset="1" stop-color="#18130a"/>
-    </linearGradient>
-    <linearGradient id="mark" x1="38" y1="34" x2="142" y2="146" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#40f2b0"/>
-      <stop offset="1" stop-color="#ffcc66"/>
-    </linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect width="180" height="180" rx="40" fill="url(#bg)"/>
-  <path d="M43 42h94v96H43z" fill="none" stroke="url(#mark)" stroke-width="7"/>
-  <path d="M60 112c22-32 50-47 82-43" fill="none" stroke="url(#mark)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
-  <path d="M130 59l16 12-18 9" fill="none" stroke="#ffcc66" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="68" y="85" fill="#eefcf5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="50" font-weight="800" text-anchor="middle">简</text>
-  <text x="112" y="128" fill="#ffdd8f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="50" font-weight="800" text-anchor="middle">繁</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="JianFan.app">
+  <rect width="180" height="180" fill="#b3432e"/>
+  <rect x="13" y="13" width="154" height="154" rx="29" fill="none" stroke="#fff8ea" stroke-width="2.5"/>
+  <g fill="#fff8ea" transform="rotate(-3 90 90)">
+    <path d="M38 36q25 4 21 16c-2 6-9 6-12 0q-3-8-10-14ZM27 63q25 2 22 15c-1 6-9 7-12 1q-4-9-11-14ZM27 108q10 1 14-7l25-49 3 1-19 55q-2 6 1 16c5 13 2 22-6 22-6 0-8-5-7-12q4-20-11-23Z"/>
+    <path d="M61 44h74l7-8 10 10-2 3H66ZM82 29l15 4-4 4v31l-11 3ZM115 29l15 4-4 4v29l-11 4Z"/>
+    <path d="M88 59h32v5H88ZM70 72l12 5h48l5-6 12 8-5 4v17l-11 3v-4H81v3l-11 3ZM81 81v14h50V81Z" fill-rule="evenodd"/>
+    <path d="M64 108h68l7-7 10 10-2 2H68ZM56 120h81l7-8 10 10-2 3H60Z"/>
+    <path d="M100 62h12l-1 32q0 22-7 33-11 17-51 23l-1-3q32-10 42-26 6-9 6-29Z"/>
+    <path d="M110 122q13 13 45 15v3q-8 1-11 10-26-6-38-27Z"/>
+  </g>
 </svg>
